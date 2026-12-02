@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T08:05:14.359Z",
+  "generatedAt": "2026-12-02T15:11:13.991Z",
   "output": "public/images/manifest/operator-assets-audit.json",
   "options": {
     "apiBase": "https://arknights-recruit-api.molly27molly.workers.dev",
@@ -22,8 +22,8 @@
     "operators": 441,
     "avatars": {
       "total": 441,
-      "existing": 438,
-      "missing": 3
+      "existing": 441,
+      "missing": 0
     },
     "factions": {
       "total": 45,
@@ -37,8 +37,8 @@
     },
     "portraits": {
       "total": 1383,
-      "existing": 1375,
-      "missing": 8
+      "existing": 1383,
+      "missing": 0
     },
     "items": {
       "total": 87,
@@ -47,8 +47,8 @@
     },
     "skills": {
       "total": 918,
-      "existing": 911,
-      "missing": 7
+      "existing": 918,
+      "missing": 0
     },
     "modules": {
       "total": 515,
@@ -57,33 +57,12 @@
     }
   },
   "missing": {
-    "avatars": [
-      "public/images/operators/avatars/char_4152_morphs.png",
-      "public/images/operators/avatars/char_4241_renatu.png",
-      "public/images/operators/avatars/char_4240_roland.png"
-    ],
+    "avatars": [],
     "factions": [],
     "classes": [],
-    "portraits": [
-      "public/images/operators/portraits/char_4152_morphs_1.png",
-      "public/images/operators/portraits/char_4152_morphs_2.png",
-      "public/images/operators/portraits/char_188_helage_snow_9-b47b8fe1.png",
-      "public/images/operators/portraits/char_4241_renatu_1.png",
-      "public/images/operators/portraits/char_4241_renatu_2.png",
-      "public/images/operators/portraits/char_4203_kichi_epoque_61-55c15b4e.png",
-      "public/images/operators/portraits/char_4240_roland_1.png",
-      "public/images/operators/portraits/char_4240_roland_2.png"
-    ],
+    "portraits": [],
     "items": [],
-    "skills": [
-      "public/images/skills/skchr_morphs_1.png",
-      "public/images/skills/skchr_morphs_2.png",
-      "public/images/skills/skchr_morphs_3.png",
-      "public/images/skills/skchr_renatu_1.png",
-      "public/images/skills/skchr_renatu_2.png",
-      "public/images/skills/skchr_roland_1.png",
-      "public/images/skills/skchr_roland_2.png"
-    ],
+    "skills": [],
     "modules": [
       "public/images/modules/uniequip_002_veen.png",
       "public/images/modules/uniequip_002_tanya.png",
@@ -2646,9 +2625,8 @@
         "label": "莫菲丝",
         "publicPath": "/images/operators/avatars/char_4152_morphs.png",
         "relativePath": "public/images/operators/avatars/char_4152_morphs.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
-          "https://media.prts.wiki/5/5a/%E5%A4%B4%E5%83%8F_%E8%8E%AB%E8%8F%B2%E4%B8%9D.png",
           "https://arknights-recruit-api.molly27molly.workers.dev/api/recruit/image?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyuanyan3060%2FArknightsGameResource%2Fmain%2Favatar%2Fchar_4152_morphs.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FArknightsAssets%2FArknightsAssets%2Fcn%2Fassets%2Ftorappu%2Fdynamicassets%2Farts%2Fcharavatars%2Fchar_4152_morphs.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FAceship%2FArknight-Images%2Fmain%2Favatars%2Fchar_4152_morphs.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FPuppiizSunniiz%2FArknight-Images%2Fmain%2Favatars%2Fchar_4152_morphs.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/avatar/char_4152_morphs.png",
           "https://cdn.jsdelivr.net/gh/ArknightsAssets/ArknightsAssets@cn/assets/torappu/dynamicassets/arts/charavatars/char_4152_morphs.png",
@@ -3774,9 +3752,8 @@
         "label": "初旬",
         "publicPath": "/images/operators/avatars/char_4241_renatu.png",
         "relativePath": "public/images/operators/avatars/char_4241_renatu.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
-          "https://media.prts.wiki/8/82/%E5%A4%B4%E5%83%8F_%E5%88%9D%E6%97%AC.png",
           "https://arknights-recruit-api.molly27molly.workers.dev/api/recruit/image?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyuanyan3060%2FArknightsGameResource%2Fmain%2Favatar%2Fchar_4241_renatu.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FArknightsAssets%2FArknightsAssets%2Fcn%2Fassets%2Ftorappu%2Fdynamicassets%2Farts%2Fcharavatars%2Fchar_4241_renatu.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FAceship%2FArknight-Images%2Fmain%2Favatars%2Fchar_4241_renatu.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FPuppiizSunniiz%2FArknight-Images%2Fmain%2Favatars%2Fchar_4241_renatu.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/avatar/char_4241_renatu.png",
           "https://cdn.jsdelivr.net/gh/ArknightsAssets/ArknightsAssets@cn/assets/torappu/dynamicassets/arts/charavatars/char_4241_renatu.png",
@@ -6650,9 +6627,8 @@
         "label": "罗兰",
         "publicPath": "/images/operators/avatars/char_4240_roland.png",
         "relativePath": "public/images/operators/avatars/char_4240_roland.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
-          "https://media.prts.wiki/7/7a/%E5%A4%B4%E5%83%8F_%E7%BD%97%E5%85%B0.png",
           "https://arknights-recruit-api.molly27molly.workers.dev/api/recruit/image?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyuanyan3060%2FArknightsGameResource%2Fmain%2Favatar%2Fchar_4240_roland.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FArknightsAssets%2FArknightsAssets%2Fcn%2Fassets%2Ftorappu%2Fdynamicassets%2Farts%2Fcharavatars%2Fchar_4240_roland.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FAceship%2FArknight-Images%2Fmain%2Favatars%2Fchar_4240_roland.png&alt=https%3A%2F%2Fraw.githubusercontent.com%2FPuppiizSunniiz%2FArknight-Images%2Fmain%2Favatars%2Fchar_4240_roland.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/avatar/char_4240_roland.png",
           "https://cdn.jsdelivr.net/gh/ArknightsAssets/ArknightsAssets@cn/assets/torappu/dynamicassets/arts/charavatars/char_4240_roland.png",
@@ -22794,7 +22770,7 @@
         "label": "莫菲丝 - 莫菲丝 Elite 1",
         "publicPath": "/images/operators/portraits/char_4152_morphs_1.png",
         "relativePath": "public/images/operators/portraits/char_4152_morphs_1.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4152_morphs_1.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4152_morphs_1.png",
@@ -22839,7 +22815,7 @@
         "label": "莫菲丝 - 莫菲丝 Elite 2",
         "publicPath": "/images/operators/portraits/char_4152_morphs_2.png",
         "relativePath": "public/images/operators/portraits/char_4152_morphs_2.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4152_morphs_2.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4152_morphs_2.png",
@@ -23694,7 +23670,7 @@
         "label": "赫拉格 - 赫拉格 - 严霜之下",
         "publicPath": "/images/operators/portraits/char_188_helage_snow_9-b47b8fe1.png",
         "relativePath": "public/images/operators/portraits/char_188_helage_snow_9-b47b8fe1.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_188_helage_snow%239.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_188_helage_snow%239.png",
@@ -27774,7 +27750,7 @@
         "label": "初旬 - 初旬 Elite 1",
         "publicPath": "/images/operators/portraits/char_4241_renatu_1.png",
         "relativePath": "public/images/operators/portraits/char_4241_renatu_1.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4241_renatu_1.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4241_renatu_1.png",
@@ -27819,7 +27795,7 @@
         "label": "初旬 - 初旬 Elite 2",
         "publicPath": "/images/operators/portraits/char_4241_renatu_2.png",
         "relativePath": "public/images/operators/portraits/char_4241_renatu_2.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4241_renatu_2.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4241_renatu_2.png",
@@ -28724,7 +28700,7 @@
         "label": "吉星 - 吉星 - 幻梦奇境",
         "publicPath": "/images/operators/portraits/char_4203_kichi_epoque_61-55c15b4e.png",
         "relativePath": "public/images/operators/portraits/char_4203_kichi_epoque_61-55c15b4e.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4203_kichi_epoque%2361.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4203_kichi_epoque%2361.png",
@@ -39899,7 +39875,7 @@
         "label": "罗兰 - 罗兰 Elite 1",
         "publicPath": "/images/operators/portraits/char_4240_roland_1.png",
         "relativePath": "public/images/operators/portraits/char_4240_roland_1.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4240_roland_1.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4240_roland_1.png",
@@ -39944,7 +39920,7 @@
         "label": "罗兰 - 罗兰 Elite 2",
         "publicPath": "/images/operators/portraits/char_4240_roland_2.png",
         "relativePath": "public/images/operators/portraits/char_4240_roland_2.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4240_roland_2.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4240_roland_2.png",
@@ -72253,7 +72229,7 @@
         "label": "群星高高挂",
         "publicPath": "/images/skills/skchr_morphs_1.png",
         "relativePath": "public/images/skills/skchr_morphs_1.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/skills/skchr_morphs_1.png",
           "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/skills/skchr_morphs_1.png",
@@ -72285,7 +72261,7 @@
         "label": "闹钟静悄悄",
         "publicPath": "/images/skills/skchr_morphs_2.png",
         "relativePath": "public/images/skills/skchr_morphs_2.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/skills/skchr_morphs_2.png",
           "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/skills/skchr_morphs_2.png",
@@ -72317,7 +72293,7 @@
         "label": "美梦无尽时",
         "publicPath": "/images/skills/skchr_morphs_3.png",
         "relativePath": "public/images/skills/skchr_morphs_3.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/skills/skchr_morphs_3.png",
           "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/skills/skchr_morphs_3.png",
@@ -76221,7 +76197,7 @@
         "label": "无接触救助",
         "publicPath": "/images/skills/skchr_renatu_1.png",
         "relativePath": "public/images/skills/skchr_renatu_1.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/skills/skchr_renatu_1.png",
           "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/skills/skchr_renatu_1.png",
@@ -76253,7 +76229,7 @@
         "label": "标志重捕法",
         "publicPath": "/images/skills/skchr_renatu_2.png",
         "relativePath": "public/images/skills/skchr_renatu_2.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/skills/skchr_renatu_2.png",
           "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/skills/skchr_renatu_2.png",
@@ -76637,7 +76613,7 @@
         "label": "循心之所向",
         "publicPath": "/images/skills/skchr_roland_1.png",
         "relativePath": "public/images/skills/skchr_roland_1.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/skills/skchr_roland_1.png",
           "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/skills/skchr_roland_1.png",
@@ -76669,7 +76645,7 @@
         "label": "行无涯之路",
         "publicPath": "/images/skills/skchr_roland_2.png",
         "relativePath": "public/images/skills/skchr_roland_2.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/skills/skchr_roland_2.png",
           "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/skills/skchr_roland_2.png",
