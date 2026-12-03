@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { optimizeOperatorImage } from './operator-image-variants.mjs';
 
 const DEFAULT_AUDIT_PATH = 'public/images/manifest/operator-assets-audit.json';
 const DEFAULT_MANIFEST_PATH = 'public/images/manifest/operator-assets.json';
@@ -154,6 +155,7 @@ function sha256(buffer) {
 
 async function fetchImage(url) {
   const response = await fetch(url, {
+    signal: AbortSignal.timeout(30_000),
     headers: {
       accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
       'user-agent': 'ArknightMusicWeb asset sync',
@@ -271,7 +273,14 @@ async function main() {
     const exists = await fileExists(normalizeRelativePath(record.relativePath));
     const assetKey = getAssetKey(record);
     if (!options.overwrite && exists) {
-      manifest.assets[bucketName][assetKey] = await buildExistingManifestEntry(record);
+      const previous = manifest.assets[bucketName][assetKey];
+      const entry = await buildExistingManifestEntry(record);
+      entry.variants = previous?.variants;
+      entry.sourceUrl = previous?.sourceUrl || '';
+      if (previous?.hash === entry.hash) entry.syncedAt = previous.syncedAt;
+      manifest.assets[bucketName][assetKey] = !options.dryRun && ['avatars', 'portraits'].includes(bucketName)
+        ? await optimizeOperatorImage(entry, bucketName, projectRoot)
+        : entry;
       continue;
     }
     delete manifest.assets[bucketName][assetKey];
@@ -327,7 +336,10 @@ async function main() {
     image.hash = sha256(image.buffer);
     image.size = image.buffer.length;
     await writeAsset(record, image);
-    manifest.assets[bucketName][assetKey] = buildManifestEntry(record, image);
+    const entry = buildManifestEntry(record, image);
+    manifest.assets[bucketName][assetKey] = ['avatars', 'portraits'].includes(bucketName)
+      ? await optimizeOperatorImage(entry, bucketName, projectRoot)
+      : entry;
     result.synced += 1;
   }
 

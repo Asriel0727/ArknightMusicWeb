@@ -678,20 +678,30 @@ async function auditPortraits(options, operators) {
   const uniquePortraits = uniqueBy(portraits, (portrait) => `${portrait.operatorId}:${portrait.portraitId}`);
 
   const records = await Promise.all(
-    uniquePortraits.map((portrait) => buildAssetRecord({
-      type: 'portrait',
-      id: portrait.portraitId,
-      label: `${portrait.operatorName} - ${portrait.name}`,
-      relativePath: path.join('public/images/operators/portraits', `${safeAssetName(portrait.portraitId)}.png`),
-      sourceUrls: portrait.sourceUrls,
-      extra: {
-        operatorId: portrait.operatorId,
-        skinId: portrait.skinId,
-        portraitId: portrait.portraitId,
-        category: portrait.category,
-        phase: portrait.phase,
-      },
-    }))
+    uniquePortraits.map(async (portrait) => {
+      const record = await buildAssetRecord({
+        type: 'portrait',
+        id: portrait.portraitId,
+        label: `${portrait.operatorName} - ${portrait.name}`,
+        relativePath: path.join('public/images/operators/portraits', `${safeAssetName(portrait.portraitId)}.png`),
+        sourceUrls: portrait.sourceUrls,
+        extra: {
+          operatorId: portrait.operatorId,
+          skinId: portrait.skinId,
+          portraitId: portrait.portraitId,
+          category: portrait.category,
+          phase: portrait.phase,
+        },
+      });
+      // PRTS names its base / E2 art by operator name and 1 / 2, not game IDs.
+      // Costume names are ambiguous, so retain their existing game-ID sources.
+      if (!record.exists && portrait.category !== 'skin' && portrait.operatorName) {
+        const phase = portrait.phase === 2 ? 2 : 1;
+        const prtsUrl = await fetchPrtsFileUrl(`文件:立绘 ${portrait.operatorName} ${phase}.png`);
+        if (prtsUrl) record.sourceUrls.unshift(prtsUrl);
+      }
+      return record;
+    })
   );
 
   return { records, errors };

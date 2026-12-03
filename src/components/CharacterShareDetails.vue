@@ -1,12 +1,12 @@
 <template>
   <article class="shared-operator" v-if="character">
     <section class="shared-art-panel">
-      <ImageViewer ref="portraitViewer" :src="currentPortraitUrl"
+      <ImageViewer ref="portraitViewer" :src="currentPortraitUrl" :original-src="currentOriginalPortraitUrl"
         :alt="`${character.name} — ${portraits[portraitIndex]?.name || ''}`"
         :portraits="viewerPortraits" :selected-index="portraitIndex" @select="portraitIndex = $event" />
       <div class="shared-art" v-if="currentPortraitUrl">
         <img :src="currentPortraitUrl" :alt="character.name" decoding="async" fetchpriority="high"
-          @click="portraitViewer?.open()" style="cursor: zoom-in">
+          @error="handlePortraitError" @click="portraitViewer?.open()" style="cursor: zoom-in">
       </div>
       <div class="shared-identity">
         <span class="shared-rarity">{{ rarityStars }}★</span>
@@ -22,7 +22,7 @@
         <button v-for="(portrait, index) in portraits" :key="portrait.skinId || portrait.portraitId || index"
           type="button" :class="{ active: portraitIndex === index }" :title="portrait.name"
           @click="portraitIndex = index">
-          <img :src="getPortraitUrl(portrait)" :alt="portrait.name" loading="lazy">
+          <img :src="getPortraitUrl(portrait, 'thumbnail')" :alt="portrait.name" loading="lazy">
         </button>
       </div>
     </section>
@@ -74,7 +74,7 @@ import ImageViewer from './ImageViewer.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { getProxyImageUrl } from '../services/api.js';
-import { getLocalSkillIconUrl, loadOperatorAssetManifest } from '../services/operatorAssetManifest.js';
+import { getLocalSkillIconUrl, getLocalOperatorPortraitUrl, loadOperatorAssetManifest } from '../services/operatorAssetManifest.js';
 
 const props = defineProps({
   character: { type: Object, required: true },
@@ -97,16 +97,22 @@ const skills = computed(() => props.character?.skills || []);
 const selectedSkill = computed(() => skills.value[skillIndex.value] || null);
 const latestPhase = computed(() => props.character?.phases?.at(-1) || null);
 
-const getPortraitUrl = (portrait) => {
-  const url = portrait?.urls?.[0] || '';
+const getPortraitUrl = (portrait, variant = 'display') => {
+  if (!manifestReady.value) return '';
+  const url = getLocalOperatorPortraitUrl(props.character.id, portrait?.portraitId, variant)
+    || portrait?.urls?.[0] || '';
   return url ? getProxyImageUrl(url) : '';
 };
+const displayFailed = ref(false);
 const getPortraitId = (portrait, index) => String(portrait?.portraitId || portrait?.skinId || index);
-const currentPortraitUrl = computed(() => getPortraitUrl(portraits.value[portraitIndex.value]));
+const currentPortraitUrl = computed(() => getPortraitUrl(portraits.value[portraitIndex.value], displayFailed.value ? 'original' : 'display'));
+const currentOriginalPortraitUrl = computed(() => getPortraitUrl(portraits.value[portraitIndex.value], 'original'));
+const handlePortraitError = () => { displayFailed.value = true; };
+watch([() => props.character.id, portraitIndex, manifestReady], () => { displayFailed.value = false; });
 const viewerPortraits = computed(() => portraits.value.map((portrait, index) => ({
   id: getPortraitId(portrait, index),
   name: portrait.name,
-  src: getPortraitUrl(portrait),
+  src: getPortraitUrl(portrait, 'thumbnail'),
 })));
 const getSkillIcon = (skill) => {
   void manifestReady.value;
@@ -131,7 +137,9 @@ watch(portraitIndex, (index) => {
 }, { immediate: true });
 
 onMounted(() => {
-  loadOperatorAssetManifest().then(() => { manifestReady.value = true; }).catch(() => {});
+  loadOperatorAssetManifest().catch((error) => {
+    console.warn('Operator asset manifest load failed:', error);
+  }).finally(() => { manifestReady.value = true; });
 });
 </script>
 

@@ -31,7 +31,7 @@ export async function loadOperatorAssetManifest() {
   if (operatorAssetManifest) return operatorAssetManifest;
 
   if (!manifestPromise) {
-    manifestPromise = fetch(withAppBase(MANIFEST_PATH), { cache: 'force-cache' })
+    manifestPromise = fetch(withAppBase(MANIFEST_PATH), { cache: 'no-cache' })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Failed to load operator assets manifest: ${response.status}`);
@@ -58,13 +58,13 @@ export function getOperatorAssetManifest() {
 export function getLocalOperatorAvatarUrl(operatorId) {
   if (!operatorId || !operatorAssetManifest) return '';
   const entry = operatorAssetManifest.assets?.avatars?.[operatorId];
-  return normalizePublicPath(entry);
+  return normalizePublicPath(entry?.variants?.display || entry);
 }
 
-export function getLocalOperatorPortraitUrl(operatorId, portraitId) {
+export function getLocalOperatorPortraitUrl(operatorId, portraitId, variant = 'original') {
   if (!operatorId || !portraitId || !operatorAssetManifest) return '';
   const entry = operatorAssetManifest.assets?.portraits?.[`${operatorId}:${portraitId}`];
-  return normalizePublicPath(entry);
+  return normalizePublicPath(entry?.variants?.[variant] || entry);
 }
 
 export function getLocalItemIconUrl(iconId) {

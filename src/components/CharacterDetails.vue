@@ -42,7 +42,7 @@
 
     <section class="operator-game-stage">
       <div class="operator-art-zone">
-        <ImageViewer ref="portraitViewer" :src="currentPortraitUrl"
+        <ImageViewer ref="portraitViewer" :src="currentPortraitUrl" :original-src="currentOriginalPortraitUrl"
           :alt="`${character.name} — ${allPortraits[currentPortraitIndex]?.name || ''}`"
           :portraits="viewerPortraits" :selected-index="currentPortraitIndex"
           @select="selectPortrait" @error="handlePortraitError" />
@@ -599,6 +599,7 @@ import { useI18n } from 'vue-i18n';
 import { getCharacterAvatarUrls, getCharacterPortraitUrls, getProxyImageUrl } from '../services/api.js';
 import {
   getLocalOperatorAvatarUrl,
+  getLocalOperatorPortraitUrl,
   getLocalModuleIconUrl,
   getLocalSkillIconUrl,
   loadOperatorAssetManifest,
@@ -1027,6 +1028,7 @@ onMounted(() => {
       assetManifestVersion.value += 1;
     })
     .catch((error) => {
+      assetManifestVersion.value += 1;
       console.warn('Operator asset manifest load failed:', error);
     });
   loadUserCharacterLists().catch(() => {});
@@ -1065,6 +1067,7 @@ const allPortraits = computed(() => {
       ? [`${operatorId}_1`, `${operatorId}#1`]
       : [];
     const urls = [...new Set([
+      getLocalOperatorPortraitUrl(operatorId, portraitId, 'display'),
       ...getCharacterPortraitUrls(operatorId, portraitId, fallbackIds),
       ...(Array.isArray(portrait?.urls) ? portrait.urls : []),
     ].filter(Boolean))];
@@ -1083,12 +1086,16 @@ const allPortraits = computed(() => {
     name: t('character.portraitFallback'),
     portraitId: fallbackPortraitId,
     urls: operatorId
-      ? getCharacterPortraitUrls(operatorId, fallbackPortraitId, [`${operatorId}_1+`, `${operatorId}#1`])
+      ? [...new Set([
+        getLocalOperatorPortraitUrl(operatorId, fallbackPortraitId, 'display'),
+        ...getCharacterPortraitUrls(operatorId, fallbackPortraitId, [`${operatorId}_1+`, `${operatorId}#1`]),
+      ].filter(Boolean))]
       : [],
   }];
 });
 
 const currentPortraitUrl = computed(() => {
+  if (!assetManifestVersion.value) return '';
   const portrait = allPortraits.value[currentPortraitIndex.value];
   if (!portrait || !portrait.urls?.length) return '';
   const url = portrait.urls[currentPortraitUrlIndex.value] || portrait.urls[0] || '';
@@ -1096,9 +1103,18 @@ const currentPortraitUrl = computed(() => {
 });
 
 const getPortraitPreviewUrl = (portrait) => {
-  const url = portrait?.urls?.[0] || '';
+  if (!assetManifestVersion.value) return '';
+  const url = getLocalOperatorPortraitUrl(props.character.id, portrait?.portraitId, 'thumbnail')
+    || portrait?.urls?.[0] || '';
   return url ? getProxyImageUrl(url) : '';
 };
+
+const currentOriginalPortraitUrl = computed(() => {
+  if (!assetManifestVersion.value) return '';
+  const portrait = allPortraits.value[currentPortraitIndex.value];
+  const url = getLocalOperatorPortraitUrl(props.character.id, portrait?.portraitId);
+  return url ? getProxyImageUrl(url) : currentPortraitUrl.value;
+});
 
 const viewerPortraits = computed(() => allPortraits.value.map((portrait, index) => ({
   id: portrait.portraitId || portrait.skinId || String(index),
@@ -1252,6 +1268,8 @@ const portraitFailedDataUrl = () => {
 };
 
 const handlePortraitError = (event) => {
+  // A late error from the previous outfit must not advance the new outfit's URL.
+  if (event.target.getAttribute('src') !== currentPortraitUrl.value) return;
   const failedUrl = event.target.src;
   const portrait = allPortraits.value[currentPortraitIndex.value];
   if (portrait && portrait.urls) {

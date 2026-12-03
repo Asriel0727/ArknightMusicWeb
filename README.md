@@ -95,7 +95,15 @@ npm run dev
 | Worker 語法檢查 | `node --check worker/index.js` |
 | 檢查幹員本機資產 | `npm run assets:audit` |
 | 同步幹員本機資產 | `npm run assets:sync` |
+| 產生幹員 WebP 主圖與縮圖 | `npm run assets:optimize` |
 | 同步角色 EP metadata | `npm run character-eps:sync` |
+
+幹員圖片保留原始 PNG，另產生 256px WebP 縮圖及最長邊 1440px 的 WebP 主立繪。
+詳情頁和分享頁使用主圖；服裝切換使用縮圖，開啟放大檢視時才載入原圖。
+`assets:sync -- --type avatars` / `portraits` 會自動產生衍生圖；既有素材可執行
+`npm run assets:optimize` 批次補齊，重跑會沿用已完成的檔案。圖片檔名含來源雜湊，原圖更新後會換用新網址。
+缺少的頭像及初始／精二立繪會由 `assets:audit -- --include-portraits` 查詢 PRTS 作為優先下載來源；
+時裝立繪仍沿用遊戲 ID 圖床，避免名稱比對錯誤。產生後需一併部署 `public/images` 和 manifest 才會生效。
 
 ## 設定與機密資料
 

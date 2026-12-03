@@ -31,7 +31,7 @@
           @wheel.prevent="onWheel" @pointerdown="pointerDown" @pointermove="pointerMove"
           @pointerup="pointerEnd" @pointercancel="pointerEnd" @lostpointercapture="pointerEnd">
           <p v-if="failed" role="status">{{ t('character.portraitLoadFailed') }}</p>
-          <img v-else-if="isOpen" :key="src" :src="src" :alt="alt" draggable="false" @error="onError"
+          <img v-else-if="isOpen" :key="activeSrc" :src="activeSrc" :alt="alt" draggable="false" @error="onError"
             :style="{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})` }">
         </div>
       </div>
@@ -41,11 +41,12 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps({
   src: { type: String, default: '' },
+  originalSrc: { type: String, default: '' },
   alt: { type: String, default: '' },
   portraits: { type: Array, default: () => [] },
   selectedIndex: { type: Number, default: 0 },
@@ -60,6 +61,8 @@ const scale = ref(1);
 const offset = ref({ x: 0, y: 0 });
 const failed = ref(false);
 const isOpen = ref(false);
+const originalFailed = ref(false);
+const activeSrc = computed(() => !originalFailed.value && props.originalSrc ? props.originalSrc : props.src);
 const pointers = new Map();
 let previousOverflow;
 
@@ -86,6 +89,7 @@ function open() {
   if (!props.src || dialog.value?.open) return;
   reset();
   failed.value = false;
+  originalFailed.value = false;
   isOpen.value = true;
   dialog.value.showModal();
   previousOverflow = document.body.style.overflow;
@@ -152,15 +156,20 @@ function pointerEnd(event) {
 
 function onError(event) {
   // Ignore an error from an image that was replaced by a newer selection.
-  if (event.target.getAttribute('src') !== props.src) return;
+  if (event.target.getAttribute('src') !== activeSrc.value) return;
+  if (!originalFailed.value && props.originalSrc && props.originalSrc !== props.src) {
+    originalFailed.value = true;
+    return;
+  }
   failed.value = true;
   emit('error', event);
 }
 
-watch(() => props.src, (src) => {
+watch([() => props.src, () => props.originalSrc], ([src]) => {
   // Keep the camera position when changing outfits or trying a fallback URL.
   pointers.clear();
   failed.value = false;
+  originalFailed.value = false;
   if (!src) close();
 });
 onBeforeUnmount(() => { close(); pointers.clear(); });
