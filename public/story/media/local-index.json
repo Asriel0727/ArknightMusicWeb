@@ -12968,6 +12968,156 @@
       "sourceUrl": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_m04ojo_loop.mp3",
       "bytes": 4476594,
       "sha256": "22d6d118d0c5664a1757bf473f2274c12f5f384dc51dfeb24308fdf031c869f4"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_3.mp3": {
+      "path": "media/audio/a6bd87f74ddd03b14f2e48aed648443517f3068e5b1d2c537246c524f0d6993f.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_3.mp3",
+      "bytes": 8300,
+      "sha256": "9301f066fbc943284c6d03c4b04f4638ceb43f0876a42c8cf54ff69b5f999dd7"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_tapteacup_spoon.mp3": {
+      "path": "media/audio/db08b8bbd7809cb0042b828fed6f1d38671e22e9afba7fab8a16f4d98ef5f1f9.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_tapteacup_spoon.mp3",
+      "bytes": 12524,
+      "sha256": "4bf3a17bcfdb5f18702855a132d1e9353d1f1b68d73292c052353c720b855f2e"
+    },
+    "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_advanture_intro.mp3": {
+      "path": "media/audio/101b341881e617d0ec07886ef5bdfb2a90ed267e19b4647733234dc636223f31.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_advanture_intro.mp3",
+      "bytes": 251445,
+      "sha256": "23e53175610e25ab96475587735c8c3b3f58062b576c7413ae1565666e536204"
+    },
+    "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_advanture_loop.mp3": {
+      "path": "media/audio/d65918002d1b0dc86f86a49c10e1e2d494b971bc60c246458aafcdf8fd1b2c3b.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_advanture_loop.mp3",
+      "bytes": 1750247,
+      "sha256": "3018a0c4234c50d4de80d72026b8af5a0c7104797b1d6202bea4e0da081af3d9"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_cutetransform.mp3": {
+      "path": "media/audio/43cfdda446f0188fef6b7cf7b0b0057713802176cf16694f1d14446dd7a3f1dd.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_cutetransform.mp3",
+      "bytes": 3884,
+      "sha256": "53121d273ead23cc8cfbf870de2e96bd7683b80c47081f0afb7999f8562568cf"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_4.mp3": {
+      "path": "media/audio/0dfb16b10e7c4ffc5ff596846815161a2d4d803989736cc721839e6382a865d2.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_4.mp3",
+      "bytes": 8300,
+      "sha256": "3d64955956c577d2846058aa9e5677a5ecdf2e62498f79eb73dd5fbaa3386fb2"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_magicdissipate.mp3": {
+      "path": "media/audio/18bf0a7e5305c4ca819ec5277112fca2adeccddff9aa80700d1e5d5130fd5556.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_magicdissipate.mp3",
+      "bytes": 55916,
+      "sha256": "549e4fc44cb722e253cf1b8f31ff85ec78b887be10ba49ddca35a13df55594f1"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_whistle_warn.mp3": {
+      "path": "media/audio/7e01089d26046b22223e03e5cb26c09cd5124ca372a67a0d253ab8cef561bad3.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_whistle_warn.mp3",
+      "bytes": 12332,
+      "sha256": "5753a3068e18ff5d7feef6ce34aa62b7bd85068c8d22a92d1ed1338b144e5fe6"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassbreak_slowtofast.mp3": {
+      "path": "media/audio/193493d4451c76ae992bf628fbd5c371205e65519c0a6d2bae7151220ce436b0.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassbreak_slowtofast.mp3",
+      "bytes": 63980,
+      "sha256": "5423f98bb9d563d36d4d6659f3e451009672b18e7cb2136989e3e28aba5b2739"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_bagtuskbeast_cute_1.mp3": {
+      "path": "media/audio/63b3229e70942da605638e331963eb78a2e496898b92e80fd9315674cbcbbb59.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_bagtuskbeast_cute_1.mp3",
+      "bytes": 9068,
+      "sha256": "52d018b18834dad50e6f8927d49fcaef2cecb3685caf4ddf88c8fdcb2111ba85"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_movemanholecover.mp3": {
+      "path": "media/audio/514833163fbe8b3af2185b476ae0d72a742c6fc7f7249b0d027a779fca2e6812.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_movemanholecover.mp3",
+      "bytes": 30572,
+      "sha256": "c350882fe1977c0a0cb6f672fb47d7ba44c5ff2d551f298db1b4931ca67a2deb"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_bagtuskbeast_cute_2.mp3": {
+      "path": "media/audio/31cbeda329ed96c6352db3d283f5f7002bd5fe14bfdf89dae8e6d0290032ed51.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_bagtuskbeast_cute_2.mp3",
+      "bytes": 8300,
+      "sha256": "ebc1fcca666a349ea2fd04e966b69e27463672aadce4bb35a58614b973586d8a"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassbottle_table.mp3": {
+      "path": "media/audio/428307a21e5492dee9ae6b252a197c1434435dbd4d8d6ca7dfdf4f59db74d4fd.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassbottle_table.mp3",
+      "bytes": 7148,
+      "sha256": "91c91e32d00a41702b393a4d118f77d782a0f0d0063d3924cc16966dbd5364fd"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_electricpickaxe.mp3": {
+      "path": "media/audio/7c564567d18be55449471278f03f99a3d6394bf6101d1241f30863639de41464.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_electricpickaxe.mp3",
+      "bytes": 37292,
+      "sha256": "a1bd4319d5e34edcd074f2bfb23ce626cba4413a37044d1c782682ff7db711be"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_unfoldmap.mp3": {
+      "path": "media/audio/5108a0bddafb87df4514a3b533ce5a2896621d40d3a012f1876540ca05b68bc1.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_unfoldmap.mp3",
+      "bytes": 8684,
+      "sha256": "279d86592b927a4c5eb7abc7a5592135a7852e36fad1dd0c28409ca07943099e"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_movecage.mp3": {
+      "path": "media/audio/5c9671c8a41eb7942f38ed0beccbc4a464b9e0229eea9064cee0599a8b000f72.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_movecage.mp3",
+      "bytes": 47468,
+      "sha256": "09a860d63afd0b512b855df65656ac0c730499505e88d08e9dddd6a6c4022345"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_5.mp3": {
+      "path": "media/audio/6dcedd116e28af7234b057e91ff976da3258156659e97a4f44507f7586892947.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_5.mp3",
+      "bytes": 12908,
+      "sha256": "5a8a6cc36c4d1af33fc04d829451719154cd14404e0af21977547ab4b18df566"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_mysteryrevive.mp3": {
+      "path": "media/audio/4bca2487bf0c7c3fc6938984ff5ec41f710bd4c24fca49faedc6276016e2edae.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_mysteryrevive.mp3",
+      "bytes": 98540,
+      "sha256": "86320657fe5bc33bf91c372eefb21530b7dcf7fe8dba30fd6474f612614a0913"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_wolfhowl.mp3": {
+      "path": "media/audio/2e6dc2f0f33186cfbd48b083500a2a86e717e2aa3c2464493ec63d472184aff4.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_wolfhowl.mp3",
+      "bytes": 90860,
+      "sha256": "e4fc9704f64c07b9e28f4503f2bafc515a2d107bb5e1c30e1c3ffc190ec4e1c4"
+    },
+    "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_enchantment_intro.mp3": {
+      "path": "media/audio/180e562760f76b0eb0e8862375f4f3f2180e12d0803b930dd80fd9e055dde36a.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_enchantment_intro.mp3",
+      "bytes": 482994,
+      "sha256": "ca9f25fa46a26c9e185b856a95dedc513d2f8aead6d6a4cf0009330a55890756"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassheart.mp3": {
+      "path": "media/audio/ef835794f154d31fad18030582d97d8a7ed2449f73a6bd751784a50455a4776f.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassheart.mp3",
+      "bytes": 44396,
+      "sha256": "13caf46fff2630ffbd202215da50235f2df8191e3dce58c6e7271f730cb2bdf1"
+    },
+    "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_loneliness_g2_intro.mp3": {
+      "path": "media/audio/bec907205058e60135ec0f3d9141303c8cd990bb53db6c3add02bcae76c6478f.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_loneliness_g2_intro.mp3",
+      "bytes": 51661,
+      "sha256": "49880926f7d33c22484706fabafa7472eb90321fa34af6d8adf236f6a69194a4"
+    },
+    "https://torappu.prts.wiki/assets/audio/avg/d_avg_turnontv.mp3": {
+      "path": "media/audio/6a3cdd874bffc88b13a1ea30e03b870f43deeff04fe8a133caebe009fde530e2.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_turnontv.mp3",
+      "bytes": 4844,
+      "sha256": "b93b99f62137d98491712ef58e5e38048e2f059cac2149dda1b65c1923665276"
+    },
+    "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_enchantment_loop.mp3": {
+      "path": "media/audio/8a70d5d3722d630e0f84731be9ecd5f53cba3a529b3195b84fc6008a28c774bf.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_enchantment_loop.mp3",
+      "bytes": 1900294,
+      "sha256": "d85b475b6375b6667c3f236967446eeba75f5d992bc5e1b4a5dea9332c118459"
+    },
+    "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_loneliness_g2_loop.mp3": {
+      "path": "media/audio/6a450f99169733b8afde4071592a45c100bd963121ca6f3590e4400fa3a8dd81.mp3",
+      "sourceUrl": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_loneliness_g2_loop.mp3",
+      "bytes": 1519951,
+      "sha256": "2eebc7bd108994d8cb690a99953d22191f2ee7ddc048a068a726a0fb428a01b6"
     }
   },
   "references": {
@@ -15144,6 +15294,31 @@
     "audio:m_avg_endingfareware_intro": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_endingfareware_intro.mp3",
     "audio:ReunionNormal_intro": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_reunionnormal_intro.mp3",
     "audio:ReunionNormal_loop": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_reunionnormal_loop.mp3",
-    "audio:M03jojo_loop": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_m03jojo_loop.mp3"
+    "audio:M03jojo_loop": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_m03jojo_loop.mp3",
+    "audio:d_avg_yingying_ked_3": "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_3.mp3",
+    "audio:advanture_intro": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_advanture_intro.mp3",
+    "audio:advanture_loop": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_advanture_loop.mp3",
+    "audio:d_avg_tapteacup_spoon": "https://torappu.prts.wiki/assets/audio/avg/d_avg_tapteacup_spoon.mp3",
+    "audio:d_avg_cutetransform": "https://torappu.prts.wiki/assets/audio/avg/d_avg_cutetransform.mp3",
+    "audio:d_avg_magicdissipate": "https://torappu.prts.wiki/assets/audio/avg/d_avg_magicdissipate.mp3",
+    "audio:d_avg_yingying_ked_4": "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_4.mp3",
+    "audio:d_avg_glassbreak_slowtofast": "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassbreak_slowtofast.mp3",
+    "audio:d_avg_movemanholecover": "https://torappu.prts.wiki/assets/audio/avg/d_avg_movemanholecover.mp3",
+    "audio:d_avg_whistle_warn": "https://torappu.prts.wiki/assets/audio/avg/d_avg_whistle_warn.mp3",
+    "audio:d_avg_bagtuskbeast_cute_1": "https://torappu.prts.wiki/assets/audio/avg/d_avg_bagtuskbeast_cute_1.mp3",
+    "audio:d_avg_bagtuskbeast_cute_2": "https://torappu.prts.wiki/assets/audio/avg/d_avg_bagtuskbeast_cute_2.mp3",
+    "audio:d_avg_electricpickaxe": "https://torappu.prts.wiki/assets/audio/avg/d_avg_electricpickaxe.mp3",
+    "audio:d_avg_movecage": "https://torappu.prts.wiki/assets/audio/avg/d_avg_movecage.mp3",
+    "audio:d_avg_glassbottle_table": "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassbottle_table.mp3",
+    "audio:d_avg_yingying_ked_5": "https://torappu.prts.wiki/assets/audio/avg/d_avg_yingying_ked_5.mp3",
+    "audio:d_avg_unfoldmap": "https://torappu.prts.wiki/assets/audio/avg/d_avg_unfoldmap.mp3",
+    "audio:d_avg_mysteryrevive": "https://torappu.prts.wiki/assets/audio/avg/d_avg_mysteryrevive.mp3",
+    "audio:d_avg_wolfhowl": "https://torappu.prts.wiki/assets/audio/avg/d_avg_wolfhowl.mp3",
+    "audio:enchantment_intro": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_enchantment_intro.mp3",
+    "audio:enchantment_loop": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_enchantment_loop.mp3",
+    "audio:d_avg_glassheart": "https://torappu.prts.wiki/assets/audio/avg/d_avg_glassheart.mp3",
+    "audio:d_avg_turnonTV": "https://torappu.prts.wiki/assets/audio/avg/d_avg_turnontv.mp3",
+    "audio:loneliness_g2_intro": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_loneliness_g2_intro.mp3",
+    "audio:loneliness_g2_loop": "https://torappu.prts.wiki/assets/audio/music/avg/m_avg_loneliness_g2_loop.mp3"
   }
 }

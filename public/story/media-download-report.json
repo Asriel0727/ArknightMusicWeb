@@ -1,27 +1,27 @@
 {
-  "downloadedAt": "2026-12-02T15:19:43.393Z",
+  "downloadedAt": "2026-12-03T19:56:34.578Z",
   "mode": "incremental-local-files",
-  "stories": 2323,
-  "uniqueUrls": 2246,
-  "downloaded": 0,
+  "stories": 2346,
+  "uniqueUrls": 2271,
+  "downloaded": 25,
   "reused": 2154,
   "skippedKnownMissing": 92,
-  "bytesDownloaded": 0,
+  "bytesDownloaded": 6521908,
   "compressed": 0,
   "compressedSources": [],
   "preservedModifiedSources": [],
   "unsafeLocalFiles": [],
   "totals": {
-    "audio": 2142,
+    "audio": 2167,
     "videos": 12,
-    "bytes": 1136304170
+    "bytes": 1142826078
   },
   "missingTotals": {
     "audio": 27,
     "videos": 1
   },
-  "localReferences": 38981,
-  "changedStories": 0,
+  "localReferences": 39448,
+  "changedStories": 19,
   "failures": [
     {
       "url": "https://static.prts.wiki/video/03.mp4",

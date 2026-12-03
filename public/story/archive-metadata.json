@@ -657,7 +657,8 @@
         "红丝绒",
         "眠于树影之中",
         "雅赛努斯复仇记",
-        "丛林症结"
+        "丛林症结",
+        "星星不愿入睡"
       ],
       "route": [
         {
@@ -752,6 +753,16 @@
         },
         {
           "group": "丛林症结",
+          "intersection": false,
+          "relation": "story"
+        },
+        {
+          "group": "追迹日落以西",
+          "intersection": true,
+          "relation": "prerequisite"
+        },
+        {
+          "group": "星星不愿入睡",
           "intersection": false,
           "relation": "story"
         }
@@ -1103,6 +1114,11 @@
       "id": "TS",
       "name": "泰拉奇谈",
       "order": 14
+    },
+    "星星不愿入睡": {
+      "id": "TS",
+      "name": "泰拉奇谈",
+      "order": 15
     }
   },
   "dates": {
