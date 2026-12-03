@@ -136,6 +136,7 @@
     "count": "오퍼레이터 {n}명",
     "sortNewestFirst": "최신 출시순",
     "releaseDate": "서버 출시일",
+    "releaseDateUnknown": "출시일 확인 필요",
     "futureOperator": "이 서버에 아직 출시되지 않음",
     "releasedOperators": "출시됨",
     "unreleasedOperators": "미출시",

@@ -194,6 +194,7 @@
           <span v-else-if="char.isReleased === false" class="character-release-date future">
             <i class="fas fa-forward"></i>{{ t('character.futureOperator') }}
           </span>
+          <span v-else class="character-release-date">{{ t('character.releaseDateUnknown') }}</span>
         </div>
       </div>
     </div>
@@ -205,7 +206,7 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { fetchRecruitCharacters, getCharacterAvatarUrls, fetchCharacterDetails, getProxyImageUrl, syncFactionI18nMessages } from '../services/api.js';
 import { getLocalOperatorAvatarUrl, loadOperatorAssetManifest } from '../services/operatorAssetManifest.js';
-import { modalState, characterState } from '../stores/player.js';
+import { modalState, characterState, refreshCurrentCharacterDetails } from '../stores/player.js';
 import { i18n } from '../i18n/index.js';
 
 const { t, te, locale } = useI18n();
@@ -473,19 +474,7 @@ const handleCharacterOpen = async (char) => {
   modalState.currentView = 'character';
   modalState.isOpen = true;
 
-  try {
-    const details = await loadCharacterDetails(char.id);
-    if (
-      modalState.isOpen &&
-      modalState.currentView === 'character' &&
-      characterState.currentCharacterDetails?.id === char.id
-    ) {
-      characterState.currentCharacterDetails = details;
-    }
-  } catch (error) {
-    console.error('角色詳情載入失敗:', error);
-    showDetailLoadMessage();
-  }
+  await refreshCurrentCharacterDetails();
 };
 
 const handleCharacterClick = async (char) => {
@@ -500,12 +489,15 @@ const handleCharacterClick = async (char) => {
   }
 };
 
+let characterListLoadToken = 0;
 const loadCharacters = async () => {
+  const token = ++characterListLoadToken;
   isLoading.value = true;
   error.value = null;
   
   try {
     const loadedChars = await fetchRecruitCharacters(releaseServer.value);
+    if (token !== characterListLoadToken) return;
     characters.value = loadedChars;
     // 重置所有角色的圖片索引
     avatarIndexMap.value.clear();
@@ -513,10 +505,11 @@ const loadCharacters = async () => {
       avatarIndexMap.value.set(char.id, 0);
     });
   } catch (e) {
+    if (token !== characterListLoadToken) return;
           error.value = t('character.loadListError');
     console.error(e);
   } finally {
-    isLoading.value = false;
+    if (token === characterListLoadToken) isLoading.value = false;
   }
 };
 
@@ -533,6 +526,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
+  characterListLoadToken++;
   if (detailLoadMessageTimer) {
     window.clearTimeout(detailLoadMessageTimer);
   }
@@ -546,13 +540,7 @@ watch(locale, async () => {
     modalState.currentView === 'character' &&
     characterState.currentCharacterDetails?.id
   ) {
-    try {
-      characterState.currentCharacterDetails = await fetchCharacterDetails(
-        characterState.currentCharacterDetails.id
-      );
-    } catch (e) {
-      console.error(e);
-    }
+    await refreshCurrentCharacterDetails();
   }
 });
 

@@ -49,6 +49,13 @@
       </div>
 
       <div id="modal-body">
+        <div v-if="isCharacterView && characterState.isLoading" class="operator-load-status" role="status">
+          <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> {{ $t('common.loading') }}
+        </div>
+        <div v-else-if="isCharacterView && characterState.loadError" class="operator-load-status" role="alert">
+          <span>{{ $t('character.loadDetailError') }}</span>
+          <button type="button" @click="refreshCurrentCharacterDetails(true)">{{ $t('character.retry') }}</button>
+        </div>
         <div v-if="modalState.currentView === 'album' && albumState.isLoading" class="modal-loading" role="status">
           <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
           <span>{{ $t('common.loading') }}</span>
@@ -84,7 +91,7 @@
 <script setup>
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { modalState, albumState, playerState, characterState } from '../stores/player.js';
+import { modalState, albumState, playerState, characterState, refreshCurrentCharacterDetails } from '../stores/player.js';
 import PlayerView from './PlayerView.vue';
 
 const AlbumDetails = defineAsyncComponent(() => import('./AlbumDetails.vue'));
@@ -214,6 +221,8 @@ watch(() => playerState.currentSong, (newSong) => {
 </script>
 
 <style scoped>
+.operator-load-status { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; padding: 12px 18px; color: var(--text-color); background: var(--card-bg); border-bottom: 1px solid var(--operator-panel-border); }
+.operator-load-status button { margin-left: auto; padding: 6px 14px; border: 1px solid var(--primary-color); border-radius: 4px; background: transparent; color: var(--primary-color); cursor: pointer; }
 .modal {
   position: fixed;
   top: 0;
@@ -264,6 +273,8 @@ watch(() => playerState.currentSong, (newSong) => {
 }
 
 .modal-content.character-modal #modal-body {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -272,6 +283,7 @@ watch(() => playerState.currentSong, (newSong) => {
 
 .character-modal :deep(.character-details),
 .character-modal :deep(.shared-operator) {
+  flex: 1;
   height: 100%;
   min-height: 0;
   max-height: none;

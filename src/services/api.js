@@ -92,14 +92,15 @@ const GAME_DATA_CACHE_TTL_MS = 60 * 60 * 1000;
 const gameDataTableCache = new Map();
 const gameDataTableLoading = new Map();
 
-async function getGameDataJson(url, fallback) {
+async function getGameDataJson(url, fallback, forceRefresh = false) {
   const cached = gameDataTableCache.get(url);
-  if (cached && Date.now() - cached.cachedAt < GAME_DATA_CACHE_TTL_MS) {
+  if (!forceRefresh && cached && Date.now() - cached.cachedAt < GAME_DATA_CACHE_TTL_MS) {
     return cached.data;
   }
 
-  if (!gameDataTableLoading.has(url)) {
-    const loading = fetch(url, { cache: 'force-cache' })
+  const requestKey = forceRefresh ? `${url}:refresh` : url;
+  if (!gameDataTableLoading.has(requestKey)) {
+    const loading = fetch(url, { cache: forceRefresh ? 'reload' : 'no-cache', signal: AbortSignal.timeout(20_000) })
       .then((response) => {
         if (!response.ok) throw new Error(`GameData request failed: ${response.status}`);
         return response.json();
@@ -108,17 +109,19 @@ async function getGameDataJson(url, fallback) {
         gameDataTableCache.set(url, { data, cachedAt: Date.now() });
         return data;
       })
-      .catch((error) => {
-        if (fallback !== undefined) return fallback;
-        throw error;
-      })
       .finally(() => {
-        gameDataTableLoading.delete(url);
+        gameDataTableLoading.delete(requestKey);
       });
-    gameDataTableLoading.set(url, loading);
+    gameDataTableLoading.set(requestKey, loading);
   }
 
-  return gameDataTableLoading.get(url);
+  // Callers share the request, but each caller owns its fallback policy.
+  try {
+    return await gameDataTableLoading.get(requestKey);
+  } catch (error) {
+    if (fallback !== undefined) return fallback;
+    throw error;
+  }
 }
 
 async function getHandbookTeamTable() {
@@ -626,17 +629,56 @@ function shouldUseRecruitWorkerApi() {
   return locale === 'zh-TW' || locale === 'zh-CN';
 }
 
+async function fetchPrtsCnReleaseDates(operatorIds) {
+  const ids = new Set(operatorIds.filter(id => /^char_[a-zA-Z0-9_]+$/.test(id)));
+  const releases = [];
+  let offset = 0;
+  do {
+    const params = new URLSearchParams({
+      action: 'ask', format: 'json', origin: '*', offset: String(offset),
+      // A long OR list exceeds PRTS query-depth limits. Cache the compact date
+      // catalog and select missing IDs locally instead.
+      query: '[[分类:干员]][[干员上线时间::+]]|?干员上线时间#ISO|?干员id|limit=500',
+    });
+    const payload = await getGameDataJson(`https://prts.wiki/api.php?${params}`);
+    if (payload.error) throw new Error('PRTS release date query failed');
+    for (const result of Object.values(payload.query?.results || {})) {
+      const id = result.printouts?.['干员id']?.[0];
+      const raw = result.printouts?.['干员上线时间']?.[0]?.raw || '';
+      const parts = /^1\/(\d{4})\/(\d{1,2})\/(\d{1,2})\/(\d{1,2})\/(\d{1,2})\/(\d{1,2})(?:\/|$)/.exec(raw);
+      if (!ids.has(id) || !parts) continue;
+      // PRTS stores the displayed Chinese local time without a timezone.
+      const [, year, ...values] = parts;
+      const [month, day, hour, minute, second] = values.map(value => value.padStart(2, '0'));
+      const date = new Date(`${year}-${month}-${day}T${hour}:${minute}:${second}+08:00`);
+      if (!Number.isFinite(date.getTime())) continue;
+      releases.push({
+        character_id: id, operator_name: result.fulltext,
+        release_at: date.toISOString(), server: 'cn', event_name: null,
+        source_url: `https://prts.wiki/w/${encodeURIComponent(result.fulltext)}`,
+      });
+    }
+    const next = Number(payload['query-continue-offset'] || 0);
+    if (!Number.isFinite(next) || next <= offset) break;
+    offset = next;
+  } while (true);
+  return releases;
+}
+
 export async function fetchRecruitCharacters(releaseServer = null) {
   let operators;
   try {
     if (shouldUseRecruitWorkerApi()) {
-      const [data, sourceTable] = await Promise.all([
+      const [data, initialSourceTable] = await Promise.all([
         fetchRecruitApiJson('/api/recruit/operators'),
         getGameDataJson(`${getGameDataExcelBase()}/character_table.json`, {}),
       ]);
       if (!Array.isArray(data.operators)) {
         throw new Error('Recruit API operators payload is invalid');
       }
+      const sourceTable = data.operators.some(operator => !initialSourceTable[operator.id])
+        ? await getGameDataJson(`${getGameDataExcelBase()}/character_table.json`, initialSourceTable, true)
+        : initialSourceTable;
       const releaseOrder = new Map(Object.keys(sourceTable).map((id, index) => [id, index]));
       operators = data.operators.map((operator) => normalizeWorkerOperator({
         ...operator,
@@ -700,8 +742,19 @@ export async function fetchRecruitCharacters(releaseServer = null) {
         console.warn('Recruit release request failed:', index, result.reason);
       }
     });
-    const releaseRows = releaseData.releases || [];
-    const cnReleaseRows = cnReleaseData?.releases || releaseRows;
+    const releaseRows = [...(releaseData.releases || [])];
+    const cnReleaseRows = server === 'cn' ? releaseRows : [...(cnReleaseData?.releases || [])];
+    const knownCnReleases = buildOperatorReleaseMap(cnReleaseRows);
+    const missingReleaseIds = [...operators, ...(cnData.operators || [])]
+      .filter(operator => !Number.isFinite(Date.parse(findOperatorRelease(knownCnReleases, operator)?.release_at || '')))
+      .map(operator => operator.id);
+    if (missingReleaseIds.length) {
+      try {
+        cnReleaseRows.push(...await fetchPrtsCnReleaseDates(missingReleaseIds));
+      } catch (error) {
+        console.warn('PRTS release date fallback unavailable:', error);
+      }
+    }
     const releaseMap = buildOperatorReleaseMap(releaseRows);
     const cnReleaseMap = buildOperatorReleaseMap(cnReleaseRows);
     const now = Date.now();
@@ -1334,26 +1387,30 @@ export async function fetchRecruitCharacterDetails(charId) {
  * @param {string} charId - 角色ID
  * @returns {Promise<Object>} 角色詳細資料
  */
-export async function fetchCharacterDetails(charId, excelOverride = '') {
+export async function fetchCharacterDetails(charId, excelOverride = '', forceRefresh = false) {
   try {
     // 並行獲取所有需要的數據
     const excel = excelOverride || getGameDataExcelBase();
     const [charTable, skillTable, buildingData, uniequipTable, handbookInfo, itemTable, rangeTable, skinTable, teamTable, charwordTable] = await Promise.all([
-      getGameDataJson(`${excel}/character_table.json`),
-      getGameDataJson(`${excel}/skill_table.json`, {}),
-      getGameDataJson(`${excel}/building_data.json`, {}),
-      getGameDataJson(`${excel}/uniequip_table.json`, {}),
-      getGameDataJson(`${excel}/handbook_info_table.json`, {}),
-      getGameDataJson(`${excel}/item_table.json`, {}),
-      getGameDataJson(`${excel}/range_table.json`, {}),
-      getGameDataJson(`${excel}/skin_table.json`, {}),
-      getGameDataJson(`${excel}/handbook_team_table.json`, {}),
-      getGameDataJson(`${excel}/charword_table.json`, {}),
+      getGameDataJson(`${excel}/character_table.json`, undefined, forceRefresh),
+      getGameDataJson(`${excel}/skill_table.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/building_data.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/uniequip_table.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/handbook_info_table.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/item_table.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/range_table.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/skin_table.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/handbook_team_table.json`, {}, forceRefresh),
+      getGameDataJson(`${excel}/charword_table.json`, {}, forceRefresh),
       loadOperatorAssetManifest().catch(() => null),
     ]);
 
     const charData = charTable[charId];
+    if (!charData && !forceRefresh) return fetchCharacterDetails(charId, excelOverride, true);
     if (!charData) throw new Error('角色不存在');
+    const missingSkill = (charData.skills || []).some(ref => !skillTable[ref.skillId || ref]);
+    if (missingSkill && !forceRefresh) return fetchCharacterDetails(charId, excelOverride, true);
+    if (missingSkill) throw new Error('角色技能資料尚未同步，請稍後重試');
     
     // 解析稀有度
     const parseRarity = (rarity) => {
@@ -1792,7 +1849,7 @@ export async function fetchCharacterDetails(charId, excelOverride = '') {
   } catch (error) {
     if (!excelOverride && getGameDataExcelBase() !== getCnGameDataExcelBase()) {
       console.warn('Localized character detail missing; falling back to CN GameData:', charId);
-      return fetchCharacterDetails(charId, getCnGameDataExcelBase());
+      return fetchCharacterDetails(charId, getCnGameDataExcelBase(), forceRefresh);
     }
     console.error('獲取角色詳情失敗:', error);
     throw error;

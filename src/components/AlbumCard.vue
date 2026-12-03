@@ -30,7 +30,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { getProxyImageUrl } from '../services/api.js';
 
@@ -56,6 +56,7 @@ const emit = defineEmits(['view-album', 'preload-album']);
 
 const marqueeContainer = ref(null);
 const marqueeContent = ref(null);
+let marqueeTimer = null;
 
 const proxyImageUrl = (url) => {
   if (!url) return '';
@@ -78,7 +79,9 @@ const handleImageError = (event) => {
 const checkMarquee = () => {
   if (!marqueeContent.value || !marqueeContainer.value) return;
   
-  setTimeout(() => {
+  marqueeTimer = setTimeout(() => {
+    marqueeTimer = null;
+    if (!marqueeContent.value || !marqueeContainer.value) return;
     if (marqueeContent.value.scrollWidth > marqueeContainer.value.clientWidth) {
       marqueeContainer.value.style.overflow = 'hidden';
       marqueeContent.value.style.animation = 'marquee 10s linear infinite';
@@ -92,6 +95,9 @@ const checkMarquee = () => {
 
 onMounted(() => {
   checkMarquee();
+});
+onBeforeUnmount(() => {
+  if (marqueeTimer !== null) clearTimeout(marqueeTimer);
 });
 </script>
 

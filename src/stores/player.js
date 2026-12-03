@@ -4,6 +4,7 @@ import { attachMediaSession } from '../utils/mediaSession.js';
 import { i18n } from '../i18n/index.js';
 import {
   fetchAlbumDetails,
+  fetchCharacterDetails,
   fetchLyrics,
   fetchSongDetails,
   getProxyImageUrl,
@@ -221,7 +222,30 @@ export const searchState = reactive({
 // 角色狀態
 export const characterState = reactive({
   currentCharacterDetails: null,
+  isLoading: false,
+  loadError: false,
 });
+
+let characterDetailLoadToken = 0;
+export async function refreshCurrentCharacterDetails(forceRefresh = false) {
+  const id = characterState.currentCharacterDetails?.id;
+  if (!id) return;
+  const token = ++characterDetailLoadToken;
+  characterState.isLoading = true;
+  characterState.loadError = false;
+  const isCurrent = () => token === characterDetailLoadToken
+    && characterState.currentCharacterDetails?.id === id && modalState.isOpen
+    && ['character', 'character-share'].includes(modalState.currentView);
+  try {
+    const details = await fetchCharacterDetails(id, '', forceRefresh);
+    if (isCurrent()) characterState.currentCharacterDetails = details;
+  } catch (error) {
+    if (isCurrent()) characterState.loadError = true;
+    console.error('Operator details load failed:', id, error);
+  } finally {
+    if (token === characterDetailLoadToken) characterState.isLoading = false;
+  }
+}
 
 // Modal狀態
 export const modalState = reactive({

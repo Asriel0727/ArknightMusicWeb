@@ -79,6 +79,7 @@ import {
   modalState,
   albumState,
   characterState,
+  refreshCurrentCharacterDetails,
   playerState,
   playSongFromAlbum,
   playSongFromMasterList,
@@ -309,11 +310,9 @@ const retryAlbumTransition = async () => {
   }
 };
 
-let characterDetailLoadToken = 0;
 const handleViewCharacter = async (character) => {
   if (!character?.id) return;
 
-  const loadToken = ++characterDetailLoadToken;
   characterState.currentCharacterDetails = {
     ...character,
     rarity: Math.max(0, Number(character.rarity || 1) - 1),
@@ -323,19 +322,7 @@ const handleViewCharacter = async (character) => {
   modalState.currentView = 'character';
   modalState.isOpen = true;
 
-  try {
-    const details = await fetchCharacterDetails(character.id);
-    if (
-      loadToken === characterDetailLoadToken
-      && modalState.isOpen
-      && modalState.currentView === 'character'
-      && characterState.currentCharacterDetails?.id === character.id
-    ) {
-      characterState.currentCharacterDetails = details;
-    }
-  } catch (error) {
-    console.error('Error fetching recruitment operator details:', error);
-  }
+  await refreshCurrentCharacterDetails();
 };
 
 const handleModalClose = (target) => {

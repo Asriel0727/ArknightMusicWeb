@@ -136,6 +136,7 @@
     "count": "オペレーター {n} 人",
     "sortNewestFirst": "実装が新しい順",
     "releaseDate": "サーバー実装日",
+    "releaseDateUnknown": "実装日未確認",
     "futureOperator": "このサーバーでは未実装",
     "releasedOperators": "実装済み",
     "unreleasedOperators": "未実装",

@@ -136,6 +136,7 @@
     "count": "共 {n} 位幹員",
     "sortNewestFirst": "最新實裝優先",
     "releaseDate": "伺服器實裝日期",
+    "releaseDateUnknown": "實裝日期待補",
     "futureOperator": "尚未在此服實裝",
     "releasedOperators": "已實裝",
     "unreleasedOperators": "尚未實裝",

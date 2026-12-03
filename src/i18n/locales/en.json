@@ -136,6 +136,7 @@
     "count": "{n} operators",
     "sortNewestFirst": "Newest releases first",
     "releaseDate": "Server release date",
+    "releaseDateUnknown": "Release date unavailable",
     "futureOperator": "Not released on this server",
     "releasedOperators": "Released",
     "unreleasedOperators": "Upcoming",
