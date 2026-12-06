@@ -1,17 +1,13 @@
 {
-  "syncedAt": "2026-12-05T01:18:24.018Z",
+  "syncedAt": "2026-12-06T00:31:16.583Z",
   "source": "https://prts.wiki/api.php",
   "mode": "incremental",
   "discovered": 2346,
-  "fetchedScripts": 1,
-  "reusedScripts": 2345,
-  "changedFiles": 1,
+  "fetchedScripts": 0,
+  "reusedScripts": 2346,
+  "changedFiles": 0,
   "customContentConflicts": [],
   "playable": 2346,
   "failures": [],
-  "missingMedia": [
-    "image:avg_npc_1939_1",
-    "image:avg_npc_698_1",
-    "image:avg_npc_1260_1"
-  ]
+  "missingMedia": []
 }
