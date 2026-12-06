@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T07:51:45.023Z",
+  "generatedAt": "2026-12-06T20:45:22.033Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -39,13 +39,13 @@
       "syncedAt": "2026-11-27T08:50:08.478Z"
     },
     "wiki-magic-and-friendship": {
-      "publicPath": "/images/activities/wiki-magic-and-friendship.webp",
-      "relativePath": "public/images/activities/wiki-magic-and-friendship.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Magic_and_Friendship_banner.png?d6babc",
-      "contentType": "image/webp",
-      "size": 231786,
-      "hash": "545b0c96213e620dc8443f76627e5996933874487ecfbb3fbd23e8f38fd692db",
-      "syncedAt": "2026-11-24T10:08:32.713Z"
+      "publicPath": "/images/activities/wiki-magic-and-friendship.png",
+      "relativePath": "public/images/activities/wiki-magic-and-friendship.png",
+      "sourceUrl": "https://media.prts.wiki/2/28/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E9%AD%94%E6%B3%95%E4%B8%8E%E5%8F%8B%E8%B0%8A_01.png",
+      "contentType": "image/png",
+      "size": 351032,
+      "hash": "47caf3a1a1e6e26345ef50f19a4cc0e81aa4b2ab19fae80acab6025cc99cc08e",
+      "syncedAt": "2026-12-06T20:45:22.033Z"
     },
     "prts-13nxmnx": {
       "publicPath": "/images/activities/prts-13nxmnx.jpg",
