@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T02:40:19.474Z",
+  "generatedAt": "2026-12-06T20:45:22.033Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -39,13 +39,13 @@
       "syncedAt": "2026-11-27T08:50:08.478Z"
     },
     "wiki-magic-and-friendship": {
-      "publicPath": "/images/activities/wiki-magic-and-friendship.webp",
-      "relativePath": "public/images/activities/wiki-magic-and-friendship.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Magic_and_Friendship_banner.png?d6babc",
-      "contentType": "image/webp",
-      "size": 231786,
-      "hash": "545b0c96213e620dc8443f76627e5996933874487ecfbb3fbd23e8f38fd692db",
-      "syncedAt": "2026-11-24T10:08:32.713Z"
+      "publicPath": "/images/activities/wiki-magic-and-friendship.png",
+      "relativePath": "public/images/activities/wiki-magic-and-friendship.png",
+      "sourceUrl": "https://media.prts.wiki/2/28/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E9%AD%94%E6%B3%95%E4%B8%8E%E5%8F%8B%E8%B0%8A_01.png",
+      "contentType": "image/png",
+      "size": 351032,
+      "hash": "47caf3a1a1e6e26345ef50f19a4cc0e81aa4b2ab19fae80acab6025cc99cc08e",
+      "syncedAt": "2026-12-06T20:45:22.033Z"
     },
     "prts-13nxmnx": {
       "publicPath": "/images/activities/prts-13nxmnx.jpg",
@@ -210,13 +210,13 @@
       "syncedAt": "2026-07-17T03:49:57.942Z"
     },
     "wiki-crossing": {
-      "publicPath": "/images/activities/wiki-crossing.webp",
-      "relativePath": "public/images/activities/wiki-crossing.webp",
+      "publicPath": "/images/activities/wiki-crossing.png",
+      "relativePath": "public/images/activities/wiki-crossing.png",
       "sourceUrl": "https://arknights.wiki.gg/images/CN_Crossing_banner.png?51dbf8",
-      "contentType": "image/webp",
-      "size": 937546,
-      "hash": "e02ea03bd5b74af9cf529ee70acbb002e97fdcaf59e4a02780c090b5a6b8a16e",
-      "syncedAt": "2026-12-01T02:40:10.505Z"
+      "contentType": "image/png",
+      "size": 1260096,
+      "hash": "a5987cbff31bc74ff5ac24f8cce7522f7b824087d89d3d4ba83cdf5b61dfce4d",
+      "syncedAt": "2026-12-06T07:51:38.829Z"
     },
     "prts-1m42naa": {
       "publicPath": "/images/activities/prts-1m42naa.jpg",
@@ -1089,7 +1089,7 @@
       "contentType": "image/webp",
       "size": 834100,
       "hash": "761383b404cad188fff132bcd1f7722b03b26b6310071f077f0f018e64576280",
-      "syncedAt": "2026-12-01T02:40:19.474Z"
+      "syncedAt": "2026-12-06T07:51:45.022Z"
     },
     "prts-6rbm0p": {
       "publicPath": "/images/activities/prts-6rbm0p.jpg",
@@ -2898,7 +2898,7 @@
       "contentType": "image/webp",
       "size": 937618,
       "hash": "976f271280b33315706608a217db8cc5144ce5a28f99752c525657a164a323fb",
-      "syncedAt": "2026-12-01T02:40:10.740Z"
+      "syncedAt": "2026-12-06T07:51:38.856Z"
     },
     "wiki-trials-for-navigator-6": {
       "publicPath": "/images/activities/wiki-trials-for-navigator-6.png",
@@ -3231,7 +3231,7 @@
       "contentType": "image/jpeg",
       "size": 499320,
       "hash": "049f6021c182183cb441414851082d8628de9588a2649385d6e9439bc0301165",
-      "syncedAt": "2026-12-01T02:40:15.824Z"
+      "syncedAt": "2026-12-06T07:51:40.320Z"
     },
     "wiki-babel-event-rerun": {
       "publicPath": "/images/activities/wiki-babel-event-rerun.webp",
@@ -3249,16 +3249,16 @@
       "contentType": "image/jpeg",
       "size": 435015,
       "hash": "7b69a78f87da359df5b2bf0d3d700872580ba3564c7644ce82487187914ee244",
-      "syncedAt": "2026-12-01T02:40:16.743Z"
+      "syncedAt": "2026-12-06T07:51:42.021Z"
     },
     "wiki-stronghold-protocol-event": {
-      "publicPath": "/images/activities/wiki-stronghold-protocol-event.webp",
-      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.webp",
+      "publicPath": "/images/activities/wiki-stronghold-protocol-event.png",
+      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.png",
       "sourceUrl": "https://arknights.wiki.gg/images/CN_Stronghold_Protocol_banner.png?a4b4e2",
-      "contentType": "image/webp",
-      "size": 552298,
-      "hash": "f3211da4446c2beaf1e9cc607aa14e79e9c3baf3c76078c34b7736877cc6fbaf",
-      "syncedAt": "2026-12-01T02:40:16.930Z"
+      "contentType": "image/png",
+      "size": 844107,
+      "hash": "c139cc4c1ad6c9cd96f31de612221913b5cd946467b87fb6afed8c30badcf8ce",
+      "syncedAt": "2026-12-06T07:51:42.230Z"
     },
     "wiki-ending-a-grand-overture": {
       "publicPath": "/images/activities/wiki-ending-a-grand-overture.jpg",
@@ -3267,7 +3267,7 @@
       "contentType": "image/jpeg",
       "size": 280529,
       "hash": "e565c07f4af19d886d6d5173f5335fd5060caecfba788de7420e6c2d26fe8885",
-      "syncedAt": "2026-12-01T02:40:18.567Z"
+      "syncedAt": "2026-12-06T07:51:43.442Z"
     },
     "wiki-vector-breakthrough-event": {
       "publicPath": "/images/activities/wiki-vector-breakthrough-event.jpg",
@@ -3276,7 +3276,7 @@
       "contentType": "image/jpeg",
       "size": 268285,
       "hash": "ff713d7f63678c88f76b577bf7bf1637a61907b3c8c32c4a8c11b4c7621de3f6",
-      "syncedAt": "2026-12-01T02:40:19.233Z"
+      "syncedAt": "2026-12-06T07:51:44.958Z"
     },
     "wiki-reclamation-algorithm-mission-event": {
       "publicPath": "/images/activities/wiki-reclamation-algorithm-mission-event.png",
@@ -3831,6 +3831,11 @@
       "size": 304334,
       "hash": "bc66b560de698196f11968babfaad6bbbeae8bcb33ee4950ab5676b3e831e70c",
       "syncedAt": "2026-11-27T08:50:04.082Z"
+    },
+    "prts-1p7age": {
+      "aliasOf": "wiki-unrealized-realities",
+      "sourceUrl": "alias:wiki-unrealized-realities",
+      "syncedAt": "2026-12-03T07:52:12.368Z"
     }
   }
 }

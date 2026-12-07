@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "totalStories": 2323,
+  "totalStories": 2346,
   "sources": {
-    "cn": "9a71210244df6a1db918b9637a43418c4727a5fd",
+    "cn": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
     "global": "57010cb5b2afea112cae57daa756b58676ba6850"
   },
   "locales": {
@@ -11,6 +11,167 @@
       "reused": 2075,
       "preserved": 0,
       "missing": [
+        {
+          "id": "prts-101122",
+          "title": "DS-1 小仙女 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101124",
+          "title": "DS-2 藏宝屋 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101125",
+          "title": "DS-1 小仙女 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101127",
+          "title": "DS-2 藏宝屋 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101130",
+          "title": "DS-3 兔子洞 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101131",
+          "title": "DS-3 兔子洞 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101132",
+          "title": "DS-4 忘忧乡 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101134",
+          "title": "DS-4 忘忧乡 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101135",
+          "title": "DS-5 告别日 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101137",
+          "title": "DS-5 告别日 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101138",
+          "title": "DS-6 旧回忆 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101139",
+          "title": "DS-6 旧回忆 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101141",
+          "title": "DS-7 冒险记 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101142",
+          "title": "DS-7 冒险记 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101145",
+          "title": "DS-8 奇妙夜 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101146",
+          "title": "DS-ST-1 童话伊始",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st01\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101147",
+          "title": "DS-8 奇妙夜 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101150",
+          "title": "DS-ST-2 遗失的心",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st02\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101151",
+          "title": "DS-ST-3 天明以后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st03\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101152",
+          "title": "青枳/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_buildr_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101153",
+          "title": "晓歌/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_ctable_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101154",
+          "title": "初旬/干员密录/1",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_renatu_1_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101156",
+          "title": "掠风/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_windft_2_1\"",
+          "reason": "no-upstream-summary"
+        },
         {
           "id": "prts-10687",
           "title": "危机合约/剧情",
@@ -1755,7 +1916,7 @@
           "imported": 428
         },
         "event": {
-          "total": 1105,
+          "total": 1124,
           "imported": 1104
         },
         "vignette": {
@@ -1763,7 +1924,7 @@
           "imported": 132
         },
         "operator": {
-          "total": 399,
+          "total": 403,
           "imported": 399
         },
         "roguelike": {
@@ -1794,6 +1955,167 @@
       "preserved": 0,
       "missing": [
         {
+          "id": "prts-101122",
+          "title": "DS-1 小仙女 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101124",
+          "title": "DS-2 藏宝屋 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101125",
+          "title": "DS-1 小仙女 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101127",
+          "title": "DS-2 藏宝屋 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101130",
+          "title": "DS-3 兔子洞 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101131",
+          "title": "DS-3 兔子洞 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101132",
+          "title": "DS-4 忘忧乡 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101134",
+          "title": "DS-4 忘忧乡 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101135",
+          "title": "DS-5 告别日 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101137",
+          "title": "DS-5 告别日 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101138",
+          "title": "DS-6 旧回忆 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101139",
+          "title": "DS-6 旧回忆 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101141",
+          "title": "DS-7 冒险记 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101142",
+          "title": "DS-7 冒险记 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101145",
+          "title": "DS-8 奇妙夜 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101146",
+          "title": "DS-ST-1 童话伊始",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st01\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101147",
+          "title": "DS-8 奇妙夜 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101150",
+          "title": "DS-ST-2 遗失的心",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st02\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101151",
+          "title": "DS-ST-3 天明以后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st03\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101152",
+          "title": "青枳/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_buildr_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101153",
+          "title": "晓歌/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_ctable_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101154",
+          "title": "初旬/干员密录/1",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_renatu_1_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101156",
+          "title": "掠风/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_windft_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
           "id": "prts-10687",
           "title": "危机合约/剧情",
           "category": "contract",
@@ -6204,7 +6526,7 @@
           "imported": 379
         },
         "event": {
-          "total": 1105,
+          "total": 1124,
           "imported": 871
         },
         "vignette": {
@@ -6212,7 +6534,7 @@
           "imported": 106
         },
         "operator": {
-          "total": 399,
+          "total": 403,
           "imported": 329
         },
         "roguelike": {
@@ -6243,6 +6565,167 @@
       "preserved": 0,
       "missing": [
         {
+          "id": "prts-101122",
+          "title": "DS-1 小仙女 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101124",
+          "title": "DS-2 藏宝屋 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101125",
+          "title": "DS-1 小仙女 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101127",
+          "title": "DS-2 藏宝屋 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101130",
+          "title": "DS-3 兔子洞 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101131",
+          "title": "DS-3 兔子洞 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101132",
+          "title": "DS-4 忘忧乡 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101134",
+          "title": "DS-4 忘忧乡 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101135",
+          "title": "DS-5 告别日 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101137",
+          "title": "DS-5 告别日 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101138",
+          "title": "DS-6 旧回忆 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101139",
+          "title": "DS-6 旧回忆 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101141",
+          "title": "DS-7 冒险记 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101142",
+          "title": "DS-7 冒险记 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101145",
+          "title": "DS-8 奇妙夜 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101146",
+          "title": "DS-ST-1 童话伊始",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st01\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101147",
+          "title": "DS-8 奇妙夜 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101150",
+          "title": "DS-ST-2 遗失的心",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st02\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101151",
+          "title": "DS-ST-3 天明以后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st03\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101152",
+          "title": "青枳/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_buildr_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101153",
+          "title": "晓歌/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_ctable_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101154",
+          "title": "初旬/干员密录/1",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_renatu_1_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101156",
+          "title": "掠风/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_windft_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
           "id": "prts-10687",
           "title": "危机合约/剧情",
           "category": "contract",
@@ -10653,7 +11136,7 @@
           "imported": 379
         },
         "event": {
-          "total": 1105,
+          "total": 1124,
           "imported": 871
         },
         "vignette": {
@@ -10661,7 +11144,7 @@
           "imported": 106
         },
         "operator": {
-          "total": 399,
+          "total": 403,
           "imported": 329
         },
         "roguelike": {
@@ -10691,6 +11174,167 @@
       "reused": 1675,
       "preserved": 0,
       "missing": [
+        {
+          "id": "prts-101122",
+          "title": "DS-1 小仙女 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101124",
+          "title": "DS-2 藏宝屋 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101125",
+          "title": "DS-1 小仙女 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_01_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101127",
+          "title": "DS-2 藏宝屋 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_02_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101130",
+          "title": "DS-3 兔子洞 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101131",
+          "title": "DS-3 兔子洞 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_03_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101132",
+          "title": "DS-4 忘忧乡 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101134",
+          "title": "DS-4 忘忧乡 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_04_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101135",
+          "title": "DS-5 告别日 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101137",
+          "title": "DS-5 告别日 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_05_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101138",
+          "title": "DS-6 旧回忆 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101139",
+          "title": "DS-6 旧回忆 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_06_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101141",
+          "title": "DS-7 冒险记 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101142",
+          "title": "DS-7 冒险记 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_07_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101145",
+          "title": "DS-8 奇妙夜 行动后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_end\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101146",
+          "title": "DS-ST-1 童话伊始",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st01\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101147",
+          "title": "DS-8 奇妙夜 行动前",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_08_beg\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101150",
+          "title": "DS-ST-2 遗失的心",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st02\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101151",
+          "title": "DS-ST-3 天明以后",
+          "category": "event",
+          "scriptPath": "activities/act56side/level_act56side_st03\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101152",
+          "title": "青枳/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_buildr_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101153",
+          "title": "晓歌/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_ctable_2_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101154",
+          "title": "初旬/干员密录/1",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_renatu_1_1\"",
+          "reason": "no-upstream-summary"
+        },
+        {
+          "id": "prts-101156",
+          "title": "掠风/干员密录/2",
+          "category": "operator",
+          "scriptPath": "obt/memory/story_windft_2_1\"",
+          "reason": "no-upstream-summary"
+        },
         {
           "id": "prts-10687",
           "title": "危机合约/剧情",
@@ -15235,7 +15879,7 @@
           "imported": 379
         },
         "event": {
-          "total": 1105,
+          "total": 1124,
           "imported": 852
         },
         "vignette": {
@@ -15243,7 +15887,7 @@
           "imported": 106
         },
         "operator": {
-          "total": 399,
+          "total": 403,
           "imported": 329
         },
         "roguelike": {

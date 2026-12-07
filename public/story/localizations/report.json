@@ -1,10 +1,125 @@
 {
-  "totalStories": 2323,
+  "totalStories": 2346,
   "locales": {
     "en": {
       "imported": 1749,
       "reused": 1749,
       "missing": [
+        {
+          "id": "prts-101122",
+          "page": "DS-1 小仙女/BEG",
+          "scriptPath": "activities/act56side/level_act56side_01_beg\""
+        },
+        {
+          "id": "prts-101124",
+          "page": "DS-2 藏宝屋/BEG",
+          "scriptPath": "activities/act56side/level_act56side_02_beg\""
+        },
+        {
+          "id": "prts-101125",
+          "page": "DS-1 小仙女/END",
+          "scriptPath": "activities/act56side/level_act56side_01_end\""
+        },
+        {
+          "id": "prts-101127",
+          "page": "DS-2 藏宝屋/END",
+          "scriptPath": "activities/act56side/level_act56side_02_end\""
+        },
+        {
+          "id": "prts-101130",
+          "page": "DS-3 兔子洞/END",
+          "scriptPath": "activities/act56side/level_act56side_03_end\""
+        },
+        {
+          "id": "prts-101131",
+          "page": "DS-3 兔子洞/BEG",
+          "scriptPath": "activities/act56side/level_act56side_03_beg\""
+        },
+        {
+          "id": "prts-101132",
+          "page": "DS-4 忘忧乡/BEG",
+          "scriptPath": "activities/act56side/level_act56side_04_beg\""
+        },
+        {
+          "id": "prts-101134",
+          "page": "DS-4 忘忧乡/END",
+          "scriptPath": "activities/act56side/level_act56side_04_end\""
+        },
+        {
+          "id": "prts-101135",
+          "page": "DS-5 告别日/END",
+          "scriptPath": "activities/act56side/level_act56side_05_end\""
+        },
+        {
+          "id": "prts-101137",
+          "page": "DS-5 告别日/BEG",
+          "scriptPath": "activities/act56side/level_act56side_05_beg\""
+        },
+        {
+          "id": "prts-101138",
+          "page": "DS-6 旧回忆/BEG",
+          "scriptPath": "activities/act56side/level_act56side_06_beg\""
+        },
+        {
+          "id": "prts-101139",
+          "page": "DS-6 旧回忆/END",
+          "scriptPath": "activities/act56side/level_act56side_06_end\""
+        },
+        {
+          "id": "prts-101141",
+          "page": "DS-7 冒险记/BEG",
+          "scriptPath": "activities/act56side/level_act56side_07_beg\""
+        },
+        {
+          "id": "prts-101142",
+          "page": "DS-7 冒险记/END",
+          "scriptPath": "activities/act56side/level_act56side_07_end\""
+        },
+        {
+          "id": "prts-101145",
+          "page": "DS-8 奇妙夜/END",
+          "scriptPath": "activities/act56side/level_act56side_08_end\""
+        },
+        {
+          "id": "prts-101146",
+          "page": "DS-ST-1 童话伊始/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st01\""
+        },
+        {
+          "id": "prts-101147",
+          "page": "DS-8 奇妙夜/BEG",
+          "scriptPath": "activities/act56side/level_act56side_08_beg\""
+        },
+        {
+          "id": "prts-101150",
+          "page": "DS-ST-2 遗失的心/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st02\""
+        },
+        {
+          "id": "prts-101151",
+          "page": "DS-ST-3 天明以后/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st03\""
+        },
+        {
+          "id": "prts-101152",
+          "page": "青枳/干员密录/2",
+          "scriptPath": "obt/memory/story_buildr_2_1\""
+        },
+        {
+          "id": "prts-101153",
+          "page": "晓歌/干员密录/2",
+          "scriptPath": "obt/memory/story_ctable_2_1\""
+        },
+        {
+          "id": "prts-101154",
+          "page": "初旬/干员密录/1",
+          "scriptPath": "obt/memory/story_renatu_1_1\""
+        },
+        {
+          "id": "prts-101156",
+          "page": "掠风/干员密录/2",
+          "scriptPath": "obt/memory/story_windft_2_1\""
+        },
         {
           "id": "prts-13671",
           "page": "荒芜行动/剧情2",
@@ -2716,6 +2831,121 @@
       "reused": 1749,
       "missing": [
         {
+          "id": "prts-101122",
+          "page": "DS-1 小仙女/BEG",
+          "scriptPath": "activities/act56side/level_act56side_01_beg\""
+        },
+        {
+          "id": "prts-101124",
+          "page": "DS-2 藏宝屋/BEG",
+          "scriptPath": "activities/act56side/level_act56side_02_beg\""
+        },
+        {
+          "id": "prts-101125",
+          "page": "DS-1 小仙女/END",
+          "scriptPath": "activities/act56side/level_act56side_01_end\""
+        },
+        {
+          "id": "prts-101127",
+          "page": "DS-2 藏宝屋/END",
+          "scriptPath": "activities/act56side/level_act56side_02_end\""
+        },
+        {
+          "id": "prts-101130",
+          "page": "DS-3 兔子洞/END",
+          "scriptPath": "activities/act56side/level_act56side_03_end\""
+        },
+        {
+          "id": "prts-101131",
+          "page": "DS-3 兔子洞/BEG",
+          "scriptPath": "activities/act56side/level_act56side_03_beg\""
+        },
+        {
+          "id": "prts-101132",
+          "page": "DS-4 忘忧乡/BEG",
+          "scriptPath": "activities/act56side/level_act56side_04_beg\""
+        },
+        {
+          "id": "prts-101134",
+          "page": "DS-4 忘忧乡/END",
+          "scriptPath": "activities/act56side/level_act56side_04_end\""
+        },
+        {
+          "id": "prts-101135",
+          "page": "DS-5 告别日/END",
+          "scriptPath": "activities/act56side/level_act56side_05_end\""
+        },
+        {
+          "id": "prts-101137",
+          "page": "DS-5 告别日/BEG",
+          "scriptPath": "activities/act56side/level_act56side_05_beg\""
+        },
+        {
+          "id": "prts-101138",
+          "page": "DS-6 旧回忆/BEG",
+          "scriptPath": "activities/act56side/level_act56side_06_beg\""
+        },
+        {
+          "id": "prts-101139",
+          "page": "DS-6 旧回忆/END",
+          "scriptPath": "activities/act56side/level_act56side_06_end\""
+        },
+        {
+          "id": "prts-101141",
+          "page": "DS-7 冒险记/BEG",
+          "scriptPath": "activities/act56side/level_act56side_07_beg\""
+        },
+        {
+          "id": "prts-101142",
+          "page": "DS-7 冒险记/END",
+          "scriptPath": "activities/act56side/level_act56side_07_end\""
+        },
+        {
+          "id": "prts-101145",
+          "page": "DS-8 奇妙夜/END",
+          "scriptPath": "activities/act56side/level_act56side_08_end\""
+        },
+        {
+          "id": "prts-101146",
+          "page": "DS-ST-1 童话伊始/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st01\""
+        },
+        {
+          "id": "prts-101147",
+          "page": "DS-8 奇妙夜/BEG",
+          "scriptPath": "activities/act56side/level_act56side_08_beg\""
+        },
+        {
+          "id": "prts-101150",
+          "page": "DS-ST-2 遗失的心/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st02\""
+        },
+        {
+          "id": "prts-101151",
+          "page": "DS-ST-3 天明以后/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st03\""
+        },
+        {
+          "id": "prts-101152",
+          "page": "青枳/干员密录/2",
+          "scriptPath": "obt/memory/story_buildr_2_1\""
+        },
+        {
+          "id": "prts-101153",
+          "page": "晓歌/干员密录/2",
+          "scriptPath": "obt/memory/story_ctable_2_1\""
+        },
+        {
+          "id": "prts-101154",
+          "page": "初旬/干员密录/1",
+          "scriptPath": "obt/memory/story_renatu_1_1\""
+        },
+        {
+          "id": "prts-101156",
+          "page": "掠风/干员密录/2",
+          "scriptPath": "obt/memory/story_windft_2_1\""
+        },
+        {
           "id": "prts-13671",
           "page": "荒芜行动/剧情2",
           "scriptPath": "obt/rune/rune_season_0_1/ui_rune_season_0_1_cc"
@@ -5425,6 +5655,121 @@
       "imported": 1730,
       "reused": 1730,
       "missing": [
+        {
+          "id": "prts-101122",
+          "page": "DS-1 小仙女/BEG",
+          "scriptPath": "activities/act56side/level_act56side_01_beg\""
+        },
+        {
+          "id": "prts-101124",
+          "page": "DS-2 藏宝屋/BEG",
+          "scriptPath": "activities/act56side/level_act56side_02_beg\""
+        },
+        {
+          "id": "prts-101125",
+          "page": "DS-1 小仙女/END",
+          "scriptPath": "activities/act56side/level_act56side_01_end\""
+        },
+        {
+          "id": "prts-101127",
+          "page": "DS-2 藏宝屋/END",
+          "scriptPath": "activities/act56side/level_act56side_02_end\""
+        },
+        {
+          "id": "prts-101130",
+          "page": "DS-3 兔子洞/END",
+          "scriptPath": "activities/act56side/level_act56side_03_end\""
+        },
+        {
+          "id": "prts-101131",
+          "page": "DS-3 兔子洞/BEG",
+          "scriptPath": "activities/act56side/level_act56side_03_beg\""
+        },
+        {
+          "id": "prts-101132",
+          "page": "DS-4 忘忧乡/BEG",
+          "scriptPath": "activities/act56side/level_act56side_04_beg\""
+        },
+        {
+          "id": "prts-101134",
+          "page": "DS-4 忘忧乡/END",
+          "scriptPath": "activities/act56side/level_act56side_04_end\""
+        },
+        {
+          "id": "prts-101135",
+          "page": "DS-5 告别日/END",
+          "scriptPath": "activities/act56side/level_act56side_05_end\""
+        },
+        {
+          "id": "prts-101137",
+          "page": "DS-5 告别日/BEG",
+          "scriptPath": "activities/act56side/level_act56side_05_beg\""
+        },
+        {
+          "id": "prts-101138",
+          "page": "DS-6 旧回忆/BEG",
+          "scriptPath": "activities/act56side/level_act56side_06_beg\""
+        },
+        {
+          "id": "prts-101139",
+          "page": "DS-6 旧回忆/END",
+          "scriptPath": "activities/act56side/level_act56side_06_end\""
+        },
+        {
+          "id": "prts-101141",
+          "page": "DS-7 冒险记/BEG",
+          "scriptPath": "activities/act56side/level_act56side_07_beg\""
+        },
+        {
+          "id": "prts-101142",
+          "page": "DS-7 冒险记/END",
+          "scriptPath": "activities/act56side/level_act56side_07_end\""
+        },
+        {
+          "id": "prts-101145",
+          "page": "DS-8 奇妙夜/END",
+          "scriptPath": "activities/act56side/level_act56side_08_end\""
+        },
+        {
+          "id": "prts-101146",
+          "page": "DS-ST-1 童话伊始/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st01\""
+        },
+        {
+          "id": "prts-101147",
+          "page": "DS-8 奇妙夜/BEG",
+          "scriptPath": "activities/act56side/level_act56side_08_beg\""
+        },
+        {
+          "id": "prts-101150",
+          "page": "DS-ST-2 遗失的心/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st02\""
+        },
+        {
+          "id": "prts-101151",
+          "page": "DS-ST-3 天明以后/NBT",
+          "scriptPath": "activities/act56side/level_act56side_st03\""
+        },
+        {
+          "id": "prts-101152",
+          "page": "青枳/干员密录/2",
+          "scriptPath": "obt/memory/story_buildr_2_1\""
+        },
+        {
+          "id": "prts-101153",
+          "page": "晓歌/干员密录/2",
+          "scriptPath": "obt/memory/story_ctable_2_1\""
+        },
+        {
+          "id": "prts-101154",
+          "page": "初旬/干员密录/1",
+          "scriptPath": "obt/memory/story_renatu_1_1\""
+        },
+        {
+          "id": "prts-101156",
+          "page": "掠风/干员密录/2",
+          "scriptPath": "obt/memory/story_windft_2_1\""
+        },
         {
           "id": "prts-13671",
           "page": "荒芜行动/剧情2",

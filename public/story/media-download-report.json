@@ -1,10 +1,10 @@
 {
-  "downloadedAt": "2026-12-02T15:19:43.393Z",
+  "downloadedAt": "2026-12-07T00:37:05.378Z",
   "mode": "incremental-local-files",
-  "stories": 2323,
-  "uniqueUrls": 2246,
+  "stories": 2346,
+  "uniqueUrls": 2271,
   "downloaded": 0,
-  "reused": 2154,
+  "reused": 2179,
   "skippedKnownMissing": 92,
   "bytesDownloaded": 0,
   "compressed": 0,
@@ -12,15 +12,15 @@
   "preservedModifiedSources": [],
   "unsafeLocalFiles": [],
   "totals": {
-    "audio": 2142,
+    "audio": 2167,
     "videos": 12,
-    "bytes": 1136304170
+    "bytes": 1142826078
   },
   "missingTotals": {
     "audio": 27,
     "videos": 1
   },
-  "localReferences": 38981,
+  "localReferences": 39448,
   "changedStories": 0,
   "failures": [
     {
