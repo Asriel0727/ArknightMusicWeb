@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T20:45:22.033Z",
+  "generatedAt": "2026-12-07T08:39:23.829Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -39,13 +39,13 @@
       "syncedAt": "2026-11-27T08:50:08.478Z"
     },
     "wiki-magic-and-friendship": {
-      "publicPath": "/images/activities/wiki-magic-and-friendship.png",
-      "relativePath": "public/images/activities/wiki-magic-and-friendship.png",
-      "sourceUrl": "https://media.prts.wiki/2/28/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E9%AD%94%E6%B3%95%E4%B8%8E%E5%8F%8B%E8%B0%8A_01.png",
-      "contentType": "image/png",
-      "size": 351032,
-      "hash": "47caf3a1a1e6e26345ef50f19a4cc0e81aa4b2ab19fae80acab6025cc99cc08e",
-      "syncedAt": "2026-12-06T20:45:22.033Z"
+      "publicPath": "/images/activities/wiki-magic-and-friendship.webp",
+      "relativePath": "public/images/activities/wiki-magic-and-friendship.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Magic_and_Friendship_banner.png?d6babc",
+      "contentType": "image/webp",
+      "size": 231786,
+      "hash": "545b0c96213e620dc8443f76627e5996933874487ecfbb3fbd23e8f38fd692db",
+      "syncedAt": "2026-12-07T08:39:22.533Z"
     },
     "prts-13nxmnx": {
       "publicPath": "/images/activities/prts-13nxmnx.jpg",
@@ -3243,40 +3243,40 @@
       "syncedAt": "2026-11-24T10:08:33.243Z"
     },
     "wiki-icebreaker-games-1": {
-      "publicPath": "/images/activities/wiki-icebreaker-games-1.jpg",
-      "relativePath": "public/images/activities/wiki-icebreaker-games-1.jpg",
-      "sourceUrl": "https://media.prts.wiki/5/55/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%BF%83%E8%9E%8D%E5%85%B1%E7%AB%9E01_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 435015,
-      "hash": "7b69a78f87da359df5b2bf0d3d700872580ba3564c7644ce82487187914ee244",
-      "syncedAt": "2026-12-06T07:51:42.021Z"
+      "publicPath": "/images/activities/wiki-icebreaker-games-1.webp",
+      "relativePath": "public/images/activities/wiki-icebreaker-games-1.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Icebreaker_Games_1_banner.png?bc023f",
+      "contentType": "image/webp",
+      "size": 697788,
+      "hash": "e1b949c5eb8187ecd8e9dd7af87b0fa6144b85697d9284c1e9b102c4ca85263c",
+      "syncedAt": "2026-12-07T08:39:22.655Z"
     },
     "wiki-stronghold-protocol-event": {
-      "publicPath": "/images/activities/wiki-stronghold-protocol-event.png",
-      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.png",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Stronghold_Protocol_banner.png?a4b4e2",
-      "contentType": "image/png",
-      "size": 844107,
-      "hash": "c139cc4c1ad6c9cd96f31de612221913b5cd946467b87fb6afed8c30badcf8ce",
-      "syncedAt": "2026-12-06T07:51:42.230Z"
+      "publicPath": "/images/activities/wiki-stronghold-protocol-event.jpg",
+      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.jpg",
+      "sourceUrl": "https://media.prts.wiki/f/f4/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E4%B8%8B%E5%8D%8A_01.jpg",
+      "contentType": "image/jpeg",
+      "size": 244822,
+      "hash": "fc0cf14d60bbb5ba2410a4e812d9ec37dbfd7f9a2024cb50aa1b8b05fa752031",
+      "syncedAt": "2026-12-07T08:39:23.397Z"
     },
     "wiki-ending-a-grand-overture": {
-      "publicPath": "/images/activities/wiki-ending-a-grand-overture.jpg",
-      "relativePath": "public/images/activities/wiki-ending-a-grand-overture.jpg",
-      "sourceUrl": "https://media.prts.wiki/1/1f/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E8%BF%BD%E8%BF%B9%E6%97%A5%E8%90%BD%E4%BB%A5%E8%A5%BF_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 280529,
-      "hash": "e565c07f4af19d886d6d5173f5335fd5060caecfba788de7420e6c2d26fe8885",
-      "syncedAt": "2026-12-06T07:51:43.442Z"
+      "publicPath": "/images/activities/wiki-ending-a-grand-overture.webp",
+      "relativePath": "public/images/activities/wiki-ending-a-grand-overture.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Ending_a_Grand_Overture_banner.png?e80c0c",
+      "contentType": "image/webp",
+      "size": 847718,
+      "hash": "4527335cd9b23ecc2df1c83a0b12bd3fb37fbb4d745804e14b6c46f17110a11f",
+      "syncedAt": "2026-12-07T08:39:23.508Z"
     },
     "wiki-vector-breakthrough-event": {
-      "publicPath": "/images/activities/wiki-vector-breakthrough-event.jpg",
-      "relativePath": "public/images/activities/wiki-vector-breakthrough-event.jpg",
-      "sourceUrl": "https://media.prts.wiki/f/f1/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E7%9F%A2%E9%87%8F%E7%AA%81%E7%A0%B402_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 268285,
-      "hash": "ff713d7f63678c88f76b577bf7bf1637a61907b3c8c32c4a8c11b4c7621de3f6",
-      "syncedAt": "2026-12-06T07:51:44.958Z"
+      "publicPath": "/images/activities/wiki-vector-breakthrough-event.png",
+      "relativePath": "public/images/activities/wiki-vector-breakthrough-event.png",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Vector_Breakthrough_banner.png?2aec9d",
+      "contentType": "image/png",
+      "size": 975196,
+      "hash": "668f9851d9abb0da55688a7ae4a929704ea5aa06cc53fb5d93a9bed3f8c31c7c",
+      "syncedAt": "2026-12-07T08:39:23.829Z"
     },
     "wiki-reclamation-algorithm-mission-event": {
       "publicPath": "/images/activities/wiki-reclamation-algorithm-mission-event.png",
