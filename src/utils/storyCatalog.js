@@ -1,13 +1,13 @@
 export const storyCategories = [
-  { id: 'main', labels: { 'zh-TW': '主線劇情', 'zh-CN': '主线剧情', en: 'Main story' } },
-  { id: 'event', labels: { 'zh-TW': '大型活動', 'zh-CN': '大型活动', en: 'Story events' } },
-  { id: 'vignette', labels: { 'zh-TW': '故事集', 'zh-CN': '故事集', en: 'Vignettes' } },
-  { id: 'operator', labels: { 'zh-TW': '干員密錄', 'zh-CN': '干员密录', en: 'Operator records' } },
-  { id: 'roguelike', labels: { 'zh-TW': '集成戰略', 'zh-CN': '集成战略', en: 'Integrated Strategies' } },
-  { id: 'reclamation', labels: { 'zh-TW': '生息演算', 'zh-CN': '生息演算', en: 'Reclamation Algorithm' } },
-  { id: 'contract', labels: { 'zh-TW': '危機合約', 'zh-CN': '危机合约', en: 'Contingency Contract' } },
-  { id: 'special', labels: { 'zh-TW': '特殊劇情／企劃', 'zh-CN': '特殊剧情／企划', en: 'Special stories' } },
-  { id: 'beta', labels: { 'zh-TW': '內測劇情', 'zh-CN': '内测剧情', en: 'Beta stories' } },
+  { id: 'main', labels: { 'zh-TW': '主線劇情', 'zh-CN': '主线剧情', en: 'Main story', ja: 'メインストーリー' } },
+  { id: 'event', labels: { 'zh-TW': '大型活動', 'zh-CN': '大型活动', en: 'Story events', ja: 'イベントストーリー' } },
+  { id: 'vignette', labels: { 'zh-TW': '故事集', 'zh-CN': '故事集', en: 'Vignettes', ja: 'サイドストーリー' } },
+  { id: 'operator', labels: { 'zh-TW': '干員密錄', 'zh-CN': '干员密录', en: 'Operator records', ja: 'オペレーター秘録' } },
+  { id: 'roguelike', labels: { 'zh-TW': '集成戰略', 'zh-CN': '集成战略', en: 'Integrated Strategies', ja: '統合戦略' } },
+  { id: 'reclamation', labels: { 'zh-TW': '生息演算', 'zh-CN': '生息演算', en: 'Reclamation Algorithm', ja: '生息演算' } },
+  { id: 'contract', labels: { 'zh-TW': '危機合約', 'zh-CN': '危机合约', en: 'Contingency Contract', ja: '危機契約' } },
+  { id: 'special', labels: { 'zh-TW': '特殊劇情／企劃', 'zh-CN': '特殊剧情／企划', en: 'Special stories', ja: '特別ストーリー／企画' } },
+  { id: 'beta', labels: { 'zh-TW': '內測劇情', 'zh-CN': '内测剧情', en: 'Beta stories', ja: 'ベータ版ストーリー' } },
 ];
 
 const chapters = ['黑暗时代·上', '黑暗时代·下', '异卵同生', '二次呼吸', '急性衰竭', '靶向药物', '局部坏死', '苦难摇篮', '怒号光明', '风暴瞭望', '破碎日冕', '淬火尘霾', '惊霆无声', '恶兆湍流', '慈悲灯塔', '离解复合', '反常光谱', '相变临界'];

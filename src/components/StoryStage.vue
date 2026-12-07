@@ -40,7 +40,7 @@
       <div class="archive-toolbar">
         <div v-if="!isFilmArchive && screen !== 'episodes'" class="view-switch" role="group" :aria-label="labels.view"><button v-for="mode in ['banner', 'sequence']" :key="mode" type="button" :class="{ active: viewMode === mode }" :aria-pressed="viewMode === mode" @click="viewMode = mode">{{ labels.views[mode] }}</button></div>
         <button v-if="screen === 'collections' && viewMode !== 'sequence' && lastOpened" type="button" class="filter-toggle" @click="openLibraryStory(lastOpened)">
-          {{ locale === 'zh-TW' ? '接續閱讀' : locale === 'zh-CN' ? '继续阅读' : 'Continue reading' }} →
+          {{ labels.continueReading }} →
         </button>
 
         <span v-if="screen === 'episodes'">{{ completedCount }} / {{ groupStories.length }} {{ labels.read }}</span>
@@ -54,7 +54,7 @@
         <button v-if="activeFilterChips.length" type="button" @click="resetRefinements">{{ consoleLabels.reset }}</button>
       </div>
       <div class="library-heading">
-        <div><span class="eyebrow">{{ screen === 'collections' ? '01 / SELECT CHAPTER OR EVENT' : '02 / SELECT STORY' }}</span><p>{{ screen === 'collections' ? labels.collectionNames : localize(activeCollection?.label) }} <span>{{ screen === 'collections' ? filteredCollections.length : groupStories.length }}</span></p></div>
+        <div><span class="eyebrow">{{ screen === 'collections' ? labels.selectCollectionStep : labels.selectEpisodeStep }}</span><p>{{ screen === 'collections' ? labels.collectionNames : localize(activeCollection?.label) }} <span>{{ screen === 'collections' ? filteredCollections.length : groupStories.length }}</span></p></div>
         <span class="archive-hint">{{ screen === 'collections' ? labels.chooseCollection : labels.chooseEpisode }}</span>
       </div>
       <div v-if="viewMode === 'sequence' && guideTrail.length" class="guide-tools">
@@ -65,7 +65,7 @@
         <label v-if="['main', 'events'].includes(selectedCategory) && sections.length > 1" class="console-filter"><span>{{ selectedCategory === 'main' ? filterLabels.act : labels.section }}</span><select v-model="selectedSection"><option value="">{{ labels.allSections }}</option><option v-for="section in sections" :key="section" :value="section">{{ localize(section) }}</option></select></label>
         <label v-if="selectedCategory === 'events'" class="console-filter"><span>{{ labels.series }}</span><select v-model="selectedLine"><option value="">{{ labels.allSeries }}</option><option v-for="line in availableLines" :key="line.id" :value="line.id">{{ localize(line.name) }}</option></select></label>
         <label class="console-filter"><span>{{ browserLabels.progress }}</span><select v-model="operatorReadFilter"><option value="">{{ consoleLabels.all }}</option><option value="unfinished">{{ browserLabels.unfinished }}</option><option value="complete">{{ browserLabels.complete }}</option></select></label>
-        <div class="filter-panel-actions"><button v-if="refinementCount" type="button" class="filter-reset" @click="resetRefinements">{{ consoleLabels.reset }}</button><button type="button" class="filter-done" @click="closeFilters(true)">{{ locale === 'zh-TW' ? '完成' : locale === 'zh-CN' ? '完成' : 'Done' }}</button></div>
+        <div class="filter-panel-actions"><button v-if="refinementCount" type="button" class="filter-reset" @click="resetRefinements">{{ consoleLabels.reset }}</button><button type="button" class="filter-done" @click="closeFilters(true)">{{ labels.done }}</button></div>
       </div></Transition>
       <div v-if="screen === 'episodes' && viewMode === 'sequence'" class="reading-route">
         <button v-if="activeGuideNode" type="button" class="guide-context" :title="labels.currentGuide" @click="showGuide(readingLineId, activeCollection.group)">{{ localize(readingLineName) }} ↗</button>
@@ -163,8 +163,12 @@
     <p v-if="translationNotice" class="translation-notice" role="status">{{ translationNotice }}</p>
     <div v-if="error" class="story-message" role="alert">{{ error }}</div>
     <div v-else-if="!frame" class="story-message" role="status">{{ labels.loading }}</div>
-    <section v-else class="story-shell" aria-label="Story stage">
+    <section v-else class="story-shell" :aria-label="labels.storyStage">
       <div class="stage-wrap" :class="{ 'video-mode': frame.type === 'video' }">
+      <div class="story-overlay-controls">
+        <button type="button" :aria-expanded="logOpen" aria-controls="story-log" @click.stop="openLog">{{ mediaLabels.log }}</button>
+        <button type="button" class="story-skip" :disabled="frame.type === 'end'" @click.stop="openSkip()">{{ summaryLabels.skip }}</button>
+      </div>
       <div class="story-stage" :class="{ grayscale: frame.state.grayscale }" @click="advance">
         <div ref="sceneCamera" class="scene-camera">
         <img v-if="backgroundPreview(frame.state.background)" class="scene-backdrop scene-preview" :src="backgroundPreview(frame.state.background)" alt="" aria-hidden="true" decoding="async">
@@ -213,21 +217,16 @@
       </div>
 
       <footer class="story-controls">
-        <button type="button" :disabled="!canGoBack" @click="goBack">← {{ labels.previous }}</button>
         <span class="story-line-progress">{{ frame.command?.line || commandCount }} / {{ commandCount }}</span>
         <button type="button" :aria-pressed="audioEnabled" @click="toggleAudio">{{ audioEnabled ? labels.audioOn : labels.audioOff }}</button>
         <details ref="playerSettings" class="player-settings" @keydown.esc.stop.prevent="closePlayerUtilities(true)"><summary>{{ consoleLabels.more }}</summary><div class="player-popover">
           <label class="story-volume">{{ mediaLabels.volume }}<input v-model.number="audioVolume" type="range" min="0" max="1" step=".01" :aria-label="mediaLabels.volume"><output>{{ Math.round(audioVolume * 100) }}%</output></label>
           <details class="compact-note"><summary>{{ mediaLabels.credits }}</summary><p>{{ labels.note }}</p></details>
         </div></details>
-        <button type="button" :aria-expanded="logOpen" aria-controls="story-log" @click="openLog">{{ mediaLabels.log }}</button>
-        <button type="button" class="story-skip" :disabled="frame.type === 'end'" @click="openSkip()">{{ summaryLabels.skip }}</button>
-        <button type="button" :disabled="frame.type !== 'dialogue'" @click="advance">{{ labels.next }} →</button>
       </footer>
       <p v-if="audioEnabled && audioProblem" class="story-note" role="status">
         {{ mediaLabels[audioProblem] }} <button type="button" @click="retryAudio">{{ audioProblem === 'blocked' ? mediaLabels.enable : mediaLabels.retry }}</button>
       </p>
-      <nav class="episode-navigation" :aria-label="labels.order"><button type="button" :disabled="!previousStory" @click="selectStoryId(previousStory.id)">← {{ labels.previousStory }}</button><span>{{ episodeNumber(selectedStory) }} / {{ groupStories.length }} · {{ localize(activeCollection?.label) }}</span><button type="button" :disabled="!nextStory" @click="openSkip(nextStory.id)">{{ labels.nextStory }} →</button></nav>
     </section>
     </template>
     <div v-else-if="catalogError" class="story-message" role="alert">{{ catalogError }}</div>
@@ -305,6 +304,7 @@ const emit = defineEmits(['sign-in']);
 const consoleLabels = computed(() => ({
   'zh-TW': { audio: '音效設定', more: '更多選項', source: '劇情資料來源・PRTS 劇情一覽', filters: '篩選', all: '全部', otherCategories: '其他類型', reset: '重設篩選' },
   'zh-CN': { audio: '音效设置', more: '更多选项', source: '剧情资料来源・PRTS 剧情一览', filters: '筛选', all: '全部', otherCategories: '其他类型', reset: '重置筛选' },
+  ja: { audio: '音声設定', more: 'その他のオプション', source: 'ストーリー出典・PRTS ストーリー一覧', filters: '絞り込み', all: 'すべて', otherCategories: 'その他の種類', reset: '絞り込みをリセット' },
 }[locale.value] || { audio: 'Audio settings', more: 'More options', source: 'Story source · PRTS Story Index', filters: 'Filters', all: 'All', otherCategories: 'More types', reset: 'Reset filters' }));
 const archiveTools = ref(null);
 const playerUtilities = ref(null);
@@ -331,6 +331,7 @@ const copies = {
   'zh-TW': { title: '劇情', subtitle: '明日方舟 · 劇情演出', loading: '正在載入本地劇情…', narrator: '旁白', continue: '點擊或按空白鍵繼續', choose: '選擇回應', finished: '劇情結束', battle: '可以重新播放或選擇其他劇情。', restart: '重新播放', previous: '上一句', next: '下一句', audioOn: '🔊 音效開啟', audioOff: '🔇 開啟音效', videoHint: '影片播放完畢後繼續。', selectStory: '選擇劇情', note: '劇情及素材出處：明日方舟／PRTS。劇本與已匯入影音由本站載入，未匯入素材可能連線至 PRTS；部分表情與鏡頭指令仍未完整重現。' },
   'zh-CN': { title: '剧情', subtitle: '明日方舟 · 剧情演出', loading: '正在载入本地剧情…', narrator: '旁白', continue: '点击或按空格键继续', choose: '选择回应', finished: '剧情结束', battle: '可以重新播放或选择其他剧情。', restart: '重新播放', previous: '上一句', next: '下一句', audioOn: '🔊 音效开启', audioOff: '🔇 开启音效', videoHint: '视频播放完毕后继续。', selectStory: '选择剧情', note: '剧情及素材出处：明日方舟／PRTS。剧本与已导入影音由本站加载，未导入素材可能连接至 PRTS；部分表情与镜头指令仍未完整重现。' },
   en: { title: 'Story', subtitle: 'Arknights · story stage', loading: 'Loading local story…', narrator: 'Narration', continue: 'Click or press Space to continue', choose: 'Choose a response', finished: 'Story complete', battle: 'Restart or choose another story.', restart: 'Restart', previous: 'Previous', next: 'Next', audioOn: '🔊 Audio on', audioOff: '🔇 Enable audio', videoHint: 'Continue after the video.', selectStory: 'Select story', note: 'Story and art: Arknights / PRTS. Scripts and imported media load locally; remaining media may stream from PRTS; some expression and camera commands are not yet reproduced.' },
+  ja: { title: 'ストーリー', subtitle: 'アークナイツ・ストーリー演出', loading: 'ローカルストーリーを読み込み中…', narrator: 'ナレーション', continue: 'クリックまたはスペースキーで続ける', choose: '回答を選択', finished: 'ストーリー完了', battle: '最初から再生するか、別のストーリーを選択できます。', restart: '最初から再生', previous: '前へ', next: '次へ', audioOn: '🔊 音声オン', audioOff: '🔇 音声を有効にする', videoHint: '動画の後に続きます。', selectStory: 'ストーリーを選択', note: 'ストーリーと素材：アークナイツ／PRTS。台本はローカルのスナップショットから読み込みます。追加の画像と音声は必要に応じてPRTSから読み込みます。一部の動画・表情・カメラ演出はまだ再現されていません。' },
 };
 const labels = computed(() => copies[locale.value] || copies.en);
 Object.assign(copies['zh-TW'], { archive: '劇情典藏', search: '搜尋劇情、章節、干員…', category: '劇情類型', chapter: '章節', allCategories: '全部類型', allChapters: '全部章節', stories: '篇劇情', pauseReel: 'Ⅱ 暫停膠捲', playReel: '▶ 播放膠捲', previousReel: '上一卷', nextReel: '下一卷', noResults: '沒有符合條件的劇情。', unavailable: '這篇劇情暫時無法載入，可由上方連結前往 PRTS 閱讀。', note: '劇情及素材出處：明日方舟／PRTS。劇本文本由本地快照載入，新增劇情的圖片與音訊依需要從 PRTS 載入；部分影片、表情與鏡頭演出尚未完整重現。' });
@@ -385,6 +386,35 @@ copies.en.allCollections = 'All events / chapters / operators';
 copies['zh-TW'].progressNote = '已讀進度只記錄在這個瀏覽器；播放到段落結束後自動標記。';
 copies['zh-CN'].progressNote = '已读进度仅保存在此浏览器；播放到段落结尾后自动标记。';
 copies.en.progressNote = 'Reading progress is saved in this browser when you reach the end of a story.';
+Object.assign(copies['zh-TW'], { continueReading: '接續閱讀', done: '完成', selectCollectionStep: '01 / 選擇章節或活動', selectEpisodeStep: '02 / 選擇劇情', storyStage: '劇情演出' });
+Object.assign(copies['zh-CN'], { continueReading: '继续阅读', done: '完成', selectCollectionStep: '01 / 选择章节或活动', selectEpisodeStep: '02 / 选择剧情', storyStage: '剧情演出' });
+Object.assign(copies.en, { continueReading: 'Continue reading', done: 'Done', selectCollectionStep: '01 / SELECT CHAPTER OR EVENT', selectEpisodeStep: '02 / SELECT STORY', storyStage: 'Story stage' });
+Object.assign(copies.ja, {
+  archive: 'ストーリーアーカイブ', search: 'ストーリー名、章、オペレーターを検索…', category: 'ストーリーの種類', chapter: '章',
+  allCategories: 'すべての種類', allChapters: 'すべての章', stories: '件のストーリー', pauseReel: 'Ⅱ ポーズリール', playReel: '▶ リールを再生',
+  previousReel: '前のページ', nextReel: '次のページ', noResults: '条件に一致するストーリーはありません。',
+  unavailable: 'このストーリーは現在利用できません。上のPRTSリンクからお読みください。', externalVideo: 'この動画はPRTSでご覧ください。視聴後、次のシーンへ進めます。',
+  archiveHint: 'カテゴリーから次のストーリーを選択', section: 'サブカテゴリー', allSections: 'すべてのサブカテゴリー', allChapters: 'すべての章／イベント',
+  allOperators: 'すべてのオペレーター', phase: 'ストーリー区分', allPhases: 'すべての区分',
+  phases: { before: '作戦前', after: '作戦後', node: 'ストーリー区分', branch: '分岐エンディング', entry: 'プロローグ' },
+  chooseCollection: 'イベントまたは章を選択してから、ストーリー区分を選択してください。', chooseEpisode: 'ストーリーを選択して、演出画面を開きます。',
+  collectionNames: 'イベント／章一覧', collections: '件のイベント／章', browseEpisodes: 'ストーリー区分を見る', search: 'イベント名、章名、オペレーターを検索…',
+  searchEpisodes: 'この章のストーリー区分を検索…', backToEpisodes: 'ストーリー区分に戻る', backToCollections: 'イベント／章一覧に戻る',
+  view: '表示方法', views: { banner: 'カテゴリーを閲覧', grid: '▦ カバー', list: '☷ リスト', sequence: '◇ 閲覧順' }, sort: '並び順', lineOrder: 'ストーリーライン順',
+  releaseOrder: '実装順', nameOrder: '名前順', storyLines: 'ストーリーライン', allLines: 'すべてのストーリーライン', order: '閲覧順',
+  orderNote: '検索や絞り込みを行っても番号は変わりません。', gameOrder: 'ゲーム内の区分順', catalogOrder: 'ゲーム内の順序を優先し、残りは章コード順。分岐は別に表示します。',
+  read: '読了', unread: '未読', baseArt: '基本全身イラスト', nextStory: '次のストーリー', previousStory: '前のストーリー', intersection: 'ストーリーラインの交点',
+  episodeSegments: 'ストーリー区分', series: 'ストーリーライン／シリーズ', allSeries: 'すべてのストーリーライン／シリーズ', readingPath: '閲覧ルート',
+  routeBasis: '章の順序とストーリーラインの交点をもとに、関連イベントを組み込んだ閲覧ガイドです。作中の時系列ではありません。',
+  readBefore: '前へ', readAfter: '次へ', routeStart: 'ここから開始', routeEnd: 'ルートの終点', relatedRoute: '関連するルート全体を見る', notCollected: '未収録',
+  segmentNote: '作戦前・作戦後・幕間を含む、この章の区分順に読んでください。', branchNote: 'これは分岐コンテンツです。先に本章のメイン区分を読み、分岐ごとに進んでください。リスト順はすべての分岐の発生順を示すものではありません。',
+  swipeHint: '短く左右にドラッグするか、ホイールを操作 · 中央のカバーをクリックして開く', refine: '詳細な絞り込み', playStory: 'ストーリーを見る',
+  extraContext: 'おすすめの補足', extraContextNote: '関連人物の背景を補足できます。閲覧の手引きであり、解放条件ではありません。', returnGuide: '元の閲覧位置に戻る',
+  resumeGuide: '未読を続ける', routeStation: 'ルート上の位置', readFirst: '開始前に読むストーリー', continueGuide: '次に読む', branchReading: '読了後に読める関連ストーリーライン',
+  relatedReading: '同シリーズの別ストーリー', currentGuide: '現在の閲覧ルート', guideSource: '関連情報：PRTS Score。閲覧ガイドは本サイトが編集しています。',
+  allCollections: 'すべてのイベント／章／オペレーター', progressNote: 'このブラウザでストーリーの最後まで再生すると、読了状況が保存されます。',
+  continueReading: '続きを読む', done: '完了', selectCollectionStep: '01 / 章またはイベントを選択', selectEpisodeStep: '02 / ストーリーを選択', storyStage: 'ストーリー演出',
+});
 const viewMode = ref(['banner', 'sequence'].includes(savedView) ? savedView : 'banner');
 const collectionSort = ref('line');
 const selectedLine = ref('');
@@ -417,9 +447,11 @@ const operatorReadFilter = ref('');
 const isOperatorBrowser = computed(() => isCollectionBrowser.value && selectedCategory.value === 'operator');
 const browserLabels = computed(() => locale.value.startsWith('zh')
   ? { allOperators: '全部幹員', operators: '位幹員', browseCategory: '瀏覽此分類', unfinished: '未讀完', complete: '已讀完', progress: '閱讀狀態', events: '活動故事', gameplay: '玩法劇情', special: '特別收錄' }
-  : { allOperators: 'All operators', operators: 'operators', browseCategory: 'Browse category', unfinished: 'Unfinished', complete: 'Completed', progress: 'Reading progress', events: 'Story events', gameplay: 'Game mode stories', special: 'Special archives' });
+  : locale.value === 'ja'
+    ? { allOperators: 'すべてのオペレーター', operators: '名のオペレーター', browseCategory: 'この分類を見る', unfinished: '未読了', complete: '読了', progress: '読書状況', events: 'イベントストーリー', gameplay: 'ゲームモードストーリー', special: '特別収録' }
+    : { allOperators: 'All operators', operators: 'operators', browseCategory: 'Browse category', unfinished: 'Unfinished', complete: 'Completed', progress: 'Reading progress', events: 'Story events', gameplay: 'Game mode stories', special: 'Special archives' });
 // Keep the operator search separate from chapter/event terminology.
-const operatorSearchLabels = { 'zh-TW': '搜尋幹員姓名或密錄篇目…', 'zh-CN': '搜索干员姓名或密录篇目…', en: 'Search operator names or records…' };
+const operatorSearchLabels = { 'zh-TW': '搜尋幹員姓名或密錄篇目…', 'zh-CN': '搜索干员姓名或密录篇目…', en: 'Search operator names or records…', ja: 'オペレーター名または秘録を検索…' };
 const operatorSearchLabel = computed(() => operatorSearchLabels[locale.value] || operatorSearchLabels.en);
 function categoryMatches(category, selected = selectedCategory.value) {
   if (!selected) return true;
@@ -435,7 +467,9 @@ const selectedPhase = ref('');
 const categories = computed(() => storyCategories.map(category => ({ ...category, count: catalog.value.filter(story => story.archiveCategory === category.id).length })).filter(category => category.count));
 const filterLabels = computed(() => locale.value.startsWith('zh')
   ? { applied: '已套用條件', noFilters: '未限定條件', remove: '移除條件', act: '主線篇章', chapter: '章節順序' }
-  : { applied: 'Active filters', noFilters: 'No filters applied', remove: 'Remove filter', act: 'Story arc', chapter: 'Chapter order' });
+  : locale.value === 'ja'
+    ? { applied: '適用中の条件', noFilters: '条件は未指定です', remove: '条件を削除', act: 'メインストーリー章', chapter: '章の順序' }
+    : { applied: 'Active filters', noFilters: 'No filters applied', remove: 'Remove filter', act: 'Story arc', chapter: 'Chapter order' });
 const typeOptions = computed(() => ['main', 'events', 'operator'].includes(selectedCategory.value) ? [] : categories.value.filter(type => categoryMatches(type.id)));
 const activeFilterChips = computed(() => [
   { key: 'type', value: selectedType.value, label: categoryLabel(selectedType.value) },
@@ -2701,6 +2735,11 @@ onUnmounted(() => {
 .player-console .stage-wrap { display: grid; grid-template-rows: minmax(0, 1fr); flex: 1 1 0; min-height: 0; padding-block: 22px 0; border: 0; background: #091620; }
 .player-console .stage-wrap::before { height: 9px; top: 7px; background: repeating-linear-gradient(90deg, transparent 0 12px, #8fadc0 12px 26px, transparent 26px 40px); }
 .player-console .stage-wrap::after { display: none; }
+.player-console .story-overlay-controls { position: absolute; z-index: 6; inset: 34px 12px auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; pointer-events: none; }
+.player-console .story-overlay-controls button { min-height: 44px; padding: 10px 16px; border: 1px solid #ffffffb3; border-radius: 6px; background: #ffffff38; color: #fff; font: inherit; font-size: .8rem; font-weight: 600; text-shadow: 0 1px 3px #000c; box-shadow: 0 2px 12px #0006, inset 0 0 0 1px #ffffff14; backdrop-filter: blur(10px); cursor: pointer; pointer-events: auto; }
+.player-console .story-overlay-controls button:not(:disabled):hover { border-color: #fff; background: #ffffff59; }
+.player-console .story-overlay-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.player-console .story-overlay-controls button:disabled { opacity: .45; cursor: default; }
 .player-console .story-stage { height: 100%; min-height: 0; aspect-ratio: auto; }
 .player-console .story-dialogue-panel { position: absolute; z-index: 5; inset: auto 2% 12px; min-height: 0; pointer-events: none; }
 .player-console :is(.dialogue-box, .decision-box, .end-box) { position: relative; inset: auto; box-sizing: border-box; margin: 0; border: 1px solid var(--console-edge); border-top-color: var(--console-accent); border-radius: 8px; box-shadow: 0 8px 24px #0005; background: linear-gradient(120deg, #102432d9, #0d1924b8); backdrop-filter: blur(8px); pointer-events: auto; }
