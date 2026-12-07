@@ -789,14 +789,14 @@ button:focus-visible { outline: 2px solid #c1efff; outline-offset: 3px; }
 .projection-message { padding: 28px 0; color: #b8ceda; }
 .projection-player-stage {
   position: relative;
-  flex-shrink: 0;
+  flex: 1 1 auto;
   z-index: 5;
   width: 100%;
-  height: clamp(480px, 65dvh, 640px);
+  height: auto;
   margin: 0;
   box-sizing: border-box;
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 24px;
   min-height: 0;
   padding: 28px clamp(28px, 3.5vw, 48px);
@@ -1067,11 +1067,10 @@ button:focus-visible { outline: 2px solid #c1efff; outline-offset: 3px; }
 }
 .projection-player-body :deep(.embedded-player-view.single-panel .player-view-right) { display: none; }
 .projection-player-queue {
-  position: absolute;
+  position: static;
   z-index: 2;
-  right: clamp(18px, 2.4vw, 34px);
-  bottom: clamp(18px, 2.4vw, 34px);
-  left: clamp(18px, 2.4vw, 34px);
+  width: 100%;
+  box-sizing: border-box;
   max-height: min(260px, 35vh);
   padding: 14px;
   overflow-y: auto;
