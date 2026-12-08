@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T02:21:12.405Z",
+  "generatedAt": "2026-12-08T18:50:08.198Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -3243,40 +3243,40 @@
       "syncedAt": "2026-11-24T10:08:33.243Z"
     },
     "wiki-icebreaker-games-1": {
-      "publicPath": "/images/activities/wiki-icebreaker-games-1.jpg",
-      "relativePath": "public/images/activities/wiki-icebreaker-games-1.jpg",
-      "sourceUrl": "https://media.prts.wiki/5/55/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%BF%83%E8%9E%8D%E5%85%B1%E7%AB%9E01_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 435015,
-      "hash": "7b69a78f87da359df5b2bf0d3d700872580ba3564c7644ce82487187914ee244",
-      "syncedAt": "2026-12-08T02:21:11.998Z"
+      "publicPath": "/images/activities/wiki-icebreaker-games-1.webp",
+      "relativePath": "public/images/activities/wiki-icebreaker-games-1.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Icebreaker_Games_1_banner.png?bc023f",
+      "contentType": "image/webp",
+      "size": 697788,
+      "hash": "e1b949c5eb8187ecd8e9dd7af87b0fa6144b85697d9284c1e9b102c4ca85263c",
+      "syncedAt": "2026-12-08T18:50:07.819Z"
     },
     "wiki-stronghold-protocol-event": {
-      "publicPath": "/images/activities/wiki-stronghold-protocol-event.webp",
-      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Stronghold_Protocol_banner.png?a4b4e2",
-      "contentType": "image/webp",
-      "size": 552298,
-      "hash": "f3211da4446c2beaf1e9cc607aa14e79e9c3baf3c76078c34b7736877cc6fbaf",
-      "syncedAt": "2026-12-08T02:21:12.227Z"
+      "publicPath": "/images/activities/wiki-stronghold-protocol-event.jpg",
+      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.jpg",
+      "sourceUrl": "https://media.prts.wiki/f/f4/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E4%B8%8B%E5%8D%8A_01.jpg",
+      "contentType": "image/jpeg",
+      "size": 244822,
+      "hash": "fc0cf14d60bbb5ba2410a4e812d9ec37dbfd7f9a2024cb50aa1b8b05fa752031",
+      "syncedAt": "2026-12-08T18:50:08.118Z"
     },
     "wiki-ending-a-grand-overture": {
-      "publicPath": "/images/activities/wiki-ending-a-grand-overture.jpg",
-      "relativePath": "public/images/activities/wiki-ending-a-grand-overture.jpg",
-      "sourceUrl": "https://media.prts.wiki/1/1f/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E8%BF%BD%E8%BF%B9%E6%97%A5%E8%90%BD%E4%BB%A5%E8%A5%BF_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 280529,
-      "hash": "e565c07f4af19d886d6d5173f5335fd5060caecfba788de7420e6c2d26fe8885",
-      "syncedAt": "2026-12-08T02:21:12.316Z"
+      "publicPath": "/images/activities/wiki-ending-a-grand-overture.webp",
+      "relativePath": "public/images/activities/wiki-ending-a-grand-overture.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Ending_a_Grand_Overture_banner.png?e80c0c",
+      "contentType": "image/webp",
+      "size": 847718,
+      "hash": "4527335cd9b23ecc2df1c83a0b12bd3fb37fbb4d745804e14b6c46f17110a11f",
+      "syncedAt": "2026-12-08T18:50:08.158Z"
     },
     "wiki-vector-breakthrough-event": {
-      "publicPath": "/images/activities/wiki-vector-breakthrough-event.jpg",
-      "relativePath": "public/images/activities/wiki-vector-breakthrough-event.jpg",
-      "sourceUrl": "https://media.prts.wiki/f/f1/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E7%9F%A2%E9%87%8F%E7%AA%81%E7%A0%B402_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 268285,
-      "hash": "ff713d7f63678c88f76b577bf7bf1637a61907b3c8c32c4a8c11b4c7621de3f6",
-      "syncedAt": "2026-12-08T02:21:12.405Z"
+      "publicPath": "/images/activities/wiki-vector-breakthrough-event.webp",
+      "relativePath": "public/images/activities/wiki-vector-breakthrough-event.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Vector_Breakthrough_banner.png?2aec9d",
+      "contentType": "image/webp",
+      "size": 704954,
+      "hash": "d4f64bc65b796d6e53f800a1feafb3434dc356a274df765273d8b40923415f4c",
+      "syncedAt": "2026-12-08T18:50:08.198Z"
     },
     "wiki-reclamation-algorithm-mission-event": {
       "publicPath": "/images/activities/wiki-reclamation-algorithm-mission-event.png",
