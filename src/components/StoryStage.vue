@@ -12,8 +12,8 @@
         <details class="console-audio" name="archive-tools">
           <summary :aria-label="consoleLabels.audio" :title="consoleLabels.audio"><i class="fas" :class="audioEnabled ? 'fa-volume-up' : 'fa-volume-mute'" aria-hidden="true"></i><span class="utility-indicator" :class="{ enabled: audioEnabled }" aria-hidden="true"></span></summary>
           <div class="console-audio-panel">
-            <button type="button" :aria-pressed="audioEnabled" @click="toggleAudio">{{ audioEnabled ? labels.audioOn : labels.audioOff }}</button>
-            <label>{{ mediaLabels.volume }}<input v-model.number="audioVolume" type="range" min="0" max="1" step=".01" :aria-label="mediaLabels.volume"><output>{{ Math.round(audioVolume * 100) }}%</output></label>
+            <button type="button" :aria-label="audioEnabled ? labels.audioOn : labels.audioOff" :title="audioEnabled ? labels.audioOn : labels.audioOff" :aria-pressed="!audioEnabled" @click="toggleAudio"><i class="fas" :class="audioEnabled ? 'fa-volume-up' : 'fa-volume-mute'" aria-hidden="true"></i></button>
+            <input v-model.number="audioVolume" type="range" min="0" max="1" step=".01" :aria-label="mediaLabels.volume">
           </div>
         </details>
         <button v-if="progressImportCount" type="button" :disabled="progressSyncing" @click="importGuestProgress">{{ t('storyProgress.import', { count: progressImportCount }) }}</button>
@@ -30,6 +30,10 @@
           </section>
         </details>
         <a :href="manifest?.sourcePage || selectedStory?.sourcePage" target="_blank" rel="noopener noreferrer">PRTS ↗</a>
+        <details class="player-credits">
+          <summary>{{ mediaLabels.credits }}</summary>
+          <div class="player-popover"><p>{{ labels.note }}</p></div>
+        </details>
       </div>
     </header>
 
@@ -166,8 +170,8 @@
     <section v-else class="story-shell" :aria-label="labels.storyStage">
       <div class="stage-wrap" :class="{ 'video-mode': frame.type === 'video' }">
       <div class="story-overlay-controls">
-        <button type="button" :aria-expanded="logOpen" aria-controls="story-log" @click.stop="openLog">{{ mediaLabels.log }}</button>
-        <button type="button" class="story-skip" :disabled="frame.type === 'end'" @click.stop="openSkip()">{{ summaryLabels.skip }}</button>
+        <button type="button" :aria-label="mediaLabels.log" :aria-expanded="logOpen" aria-controls="story-log" @click.stop="openLog">LOG</button>
+        <button type="button" class="story-skip" :aria-label="summaryLabels.skip" :disabled="frame.type === 'end'" @click.stop="openSkip()">SKIP</button>
       </div>
       <div class="story-stage" :class="{ grayscale: frame.state.grayscale }" @click="advance">
         <div ref="sceneCamera" class="scene-camera">
@@ -218,11 +222,10 @@
 
       <footer class="story-controls">
         <span class="story-line-progress">{{ frame.command?.line || commandCount }} / {{ commandCount }}</span>
-        <button type="button" :aria-pressed="audioEnabled" @click="toggleAudio">{{ audioEnabled ? labels.audioOn : labels.audioOff }}</button>
-        <details ref="playerSettings" class="player-settings" @keydown.esc.stop.prevent="closePlayerUtilities(true)"><summary>{{ consoleLabels.more }}</summary><div class="player-popover">
-          <label class="story-volume">{{ mediaLabels.volume }}<input v-model.number="audioVolume" type="range" min="0" max="1" step=".01" :aria-label="mediaLabels.volume"><output>{{ Math.round(audioVolume * 100) }}%</output></label>
-          <details class="compact-note"><summary>{{ mediaLabels.credits }}</summary><p>{{ labels.note }}</p></details>
-        </div></details>
+        <div class="player-volume-control" role="group" :aria-label="consoleLabels.audio">
+          <button class="player-mute" type="button" :aria-label="audioEnabled ? labels.audioOn : labels.audioOff" :title="audioEnabled ? labels.audioOn : labels.audioOff" :aria-pressed="!audioEnabled" @click="toggleAudio"><i class="fas" :class="audioEnabled ? 'fa-volume-up' : 'fa-volume-mute'" aria-hidden="true"></i></button>
+          <input v-model.number="audioVolume" type="range" min="0" max="1" step=".01" :aria-label="mediaLabels.volume">
+        </div>
       </footer>
       <p v-if="audioEnabled && audioProblem" class="story-note" role="status">
         {{ mediaLabels[audioProblem] }} <button type="button" @click="retryAudio">{{ audioProblem === 'blocked' ? mediaLabels.enable : mediaLabels.retry }}</button>
@@ -308,10 +311,8 @@ const consoleLabels = computed(() => ({
 }[locale.value] || { audio: 'Audio settings', more: 'More options', source: 'Story source · PRTS Story Index', filters: 'Filters', all: 'All', otherCategories: 'More types', reset: 'Reset filters' }));
 const archiveTools = ref(null);
 const playerUtilities = ref(null);
-const playerSettings = ref(null);
 function closePlayerUtilities(restoreFocus = false) {
-  for (const element of [playerUtilities.value?.querySelector('details[open]'), playerSettings.value?.open ? playerSettings.value : null]) {
-    if (!element) continue;
+  for (const element of playerUtilities.value?.querySelectorAll('details[open]') || []) {
     element.open = false;
     if (restoreFocus) element.querySelector('summary')?.focus();
   }
@@ -323,7 +324,7 @@ function closeArchiveTools(restoreFocus = false) {
   });
 }
 function dismissArchiveTools(event) {
-  if (!playerUtilities.value?.contains(event.target) && !playerSettings.value?.contains(event.target)) closePlayerUtilities();
+  if (!playerUtilities.value?.contains(event.target)) closePlayerUtilities();
   if (!archiveTools.value?.contains(event.target)) closeArchiveTools();
   if (advancedFilters.value && !projectionControls.value?.contains(event.target)) closeFilters();
 }
@@ -979,9 +980,11 @@ const error = ref('');
 const visibleText = ref('');
 const isTyping = ref(false);
 const canGoBack = ref(false);
-const audioEnabled = ref(storedPreference('story-audio-enabled', true) === true);
 const savedAudioVolume = Number(storedPreference('story-audio-volume', .5));
-const audioVolume = ref(Number.isFinite(savedAudioVolume) ? Math.min(1, Math.max(0, savedAudioVolume)) : .5);
+const initialAudioVolume = Number.isFinite(savedAudioVolume) ? Math.min(1, Math.max(0, savedAudioVolume)) : .5;
+const audioVolume = ref(storedPreference('story-audio-enabled', true) === true ? initialAudioVolume : 0);
+const audioEnabled = computed(() => audioVolume.value > 0);
+let lastAudibleVolume = initialAudioVolume > 0 ? initialAudioVolume : .5;
 const sceneVideo = ref(null);
 const sceneCamera = ref(null);
 const characterIndex = ref({});
@@ -1110,10 +1113,17 @@ watch(rackIndex, (index, previous) => {
 });
 function applyVideoVolume() { if (sceneVideo.value) { sceneVideo.value.volume = audioVolume.value; sceneVideo.value.muted = !audioEnabled.value; } }
 function applyAudioSettings(audio) { audio.volume = volumeOf(audio.storyVolume ?? 1) * audioVolume.value; audio.muted = !audioEnabled.value; }
-watch([audioVolume, audioEnabled], () => {
+watch([audioVolume, audioEnabled], ([volume, enabled], [, previouslyEnabled]) => {
+  if (volume > 0) lastAudibleVolume = volume;
   savePreference('story-audio-volume', audioVolume.value);
+  savePreference('story-audio-enabled', enabled);
+  if (enabled !== previouslyEnabled) audioProblem.value = '';
   for (const audio of [introAudio, musicAudio, ...soundEffects]) if (audio) applyAudioSettings(audio);
   applyVideoVolume();
+  if (enabled && !previouslyEnabled) {
+    memorySound.unlock();
+    for (const audio of [introAudio, musicAudio, ...soundEffects]) if (audio && audio.paused && !audio.ended && !audio.storyTimer) audio.play().catch(reportAudio);
+  }
 });
 async function openLog() {
   logReturnFocus = document.activeElement;
@@ -1350,13 +1360,8 @@ function retryAudio() {
   syncMusic(); playFrameSounds(false);
 }
 function toggleAudio() {
-  audioEnabled.value = !audioEnabled.value;
-  savePreference('story-audio-enabled', audioEnabled.value);
-  audioProblem.value = '';
-  if (audioEnabled.value) {
-    memorySound.unlock();
-    for (const audio of [introAudio, musicAudio, ...soundEffects]) if (audio && audio.paused && !audio.ended && !audio.storyTimer) audio.play().catch(reportAudio);
-  }
+  if (audioVolume.value > 0) lastAudibleVolume = audioVolume.value;
+  audioVolume.value = audioEnabled.value ? 0 : lastAudibleVolume;
 }
 
 let suppressSound = false;
@@ -1803,6 +1808,48 @@ onUnmounted(() => {
 .ending-primary strong{display:block;margin-top:7px;font-size:1.1rem}.ending-actions button:focus-visible{outline:2px solid #c2edf5;outline-offset:3px}
 .story-ending-dialog button:disabled{opacity:.45;cursor:default}.story-ending-dialog h2:focus{outline:none}
 @media(max-width:700px){.portrait-row .portrait{width:53%}.story-ending-dialog{padding:20px}}
+/* Glass dialogs keep the scene visible without competing solid panels. */
+.story-log-dialog {
+  border: 1px solid #ffffff38;
+  border-radius: 14px;
+  background: #10202b80;
+  color: #f4f7fa;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 56px #0005, inset 0 1px 0 #ffffff12;
+}
+.story-log-dialog::backdrop { background: #02070c52; backdrop-filter: blur(3px); }
+.story-log-dialog > header {
+  position: static;
+  flex-direction: row;
+  min-height: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+.story-log-dialog > header h2 { font-size: 1.1rem; font-weight: 600; }
+.story-log-dialog button {
+  min-height: 44px;
+  border: 1px solid #ffffff38;
+  border-radius: 6px;
+  background: #ffffff0a;
+  color: #f4f7fa;
+  font: inherit;
+  font-size: .85rem;
+  transition: background .15s, border-color .15s;
+}
+.story-log-dialog button:not(:disabled):hover { background: #ffffff1f; border-color: #ffffff80; }
+.story-log-dialog .story-log-title { color: #d0dce5; }
+.story-log-dialog .story-summary-text { padding: 12px 0 12px 16px; border-left-color: #ffffff66; background: transparent; }
+.story-log-dialog .ending-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.story-log-dialog .ending-actions .ending-primary { background: #ffffff14; border-color: #ffffff70; }
+.story-log-dialog .ending-actions .ending-primary:not(:disabled):hover { background: #ffffff26; border-color: #fff; }
+.story-log-dialog .ending-primary strong { font-size: .9rem; font-weight: 500; }
+.story-log-dialog .story-log-entries article { border-left-color: #ffffff26; background: #ffffff05; }
+.story-log-dialog .story-log-entries article.current { border-left-color: #ffffff80; background: #ffffff0f; }
+@media(max-width:420px) { .story-log-dialog .ending-actions { grid-template-columns: 1fr; } }
 
 /* Archive chrome follows the album shelf; film details stay inside the reel. */
 .archive-console {
@@ -1871,22 +1918,22 @@ onUnmounted(() => {
   background: #161e28;
   box-shadow: 0 16px 40px #0007;
   display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
   gap: 12px;
 }
-.console-audio-panel label { display: flex; align-items: center; gap: 10px; color: var(--console-muted); font-size: .75rem; }
-.console-audio-panel input { min-width: 0; flex: 1; accent-color: var(--console-accent); }
-.console-audio-panel output { width: 4ch; font-variant-numeric: tabular-nums; }
+.console-audio-panel input { width: 100%; min-width: 0; min-height: 32px; margin: 0; accent-color: var(--console-accent); }
 .console-audio-panel button {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   min-height: 44px;
   box-sizing: border-box;
   padding: 10px 12px;
   border: 0;
   border-radius: 6px;
-  background: rgba(166, 193, 213, .05);
+  background: transparent;
   color: var(--console-ink);
   font: inherit;
   font-size: .78rem;
@@ -2736,8 +2783,8 @@ onUnmounted(() => {
 .player-console .stage-wrap::before { height: 9px; top: 7px; background: repeating-linear-gradient(90deg, transparent 0 12px, #8fadc0 12px 26px, transparent 26px 40px); }
 .player-console .stage-wrap::after { display: none; }
 .player-console .story-overlay-controls { position: absolute; z-index: 6; inset: 34px 12px auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; pointer-events: none; }
-.player-console .story-overlay-controls button { min-height: 44px; padding: 10px 16px; border: 1px solid #ffffffb3; border-radius: 6px; background: #ffffff38; color: #fff; font: inherit; font-size: .8rem; font-weight: 600; text-shadow: 0 1px 3px #000c; box-shadow: 0 2px 12px #0006, inset 0 0 0 1px #ffffff14; backdrop-filter: blur(10px); cursor: pointer; pointer-events: auto; }
-.player-console .story-overlay-controls button:not(:disabled):hover { border-color: #fff; background: #ffffff59; }
+.player-console .story-overlay-controls button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 0; background: transparent; color: #fff; font: inherit; font-size: .9rem; font-weight: 600; letter-spacing: .12em; text-shadow: 0 1px 4px #000, 0 0 12px #000b; box-shadow: none; cursor: pointer; pointer-events: auto; }
+.player-console .story-overlay-controls button:not(:disabled):hover { background: transparent; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
 .player-console .story-overlay-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .player-console .story-overlay-controls button:disabled { opacity: .45; cursor: default; }
 .player-console .story-stage { height: 100%; min-height: 0; aspect-ratio: auto; }
@@ -2757,15 +2804,16 @@ onUnmounted(() => {
 .player-console .episode-navigation button { padding: 6px 10px; min-height: 32px; border: 1px solid var(--console-edge); border-radius: 5px; background: transparent; color: var(--console-muted); font: inherit; }
 .player-console .story-note { flex: none; margin: 0; padding: 6px 12px; font-size: .7rem; }
 .player-console .translation-notice { flex: none; margin: 0 0 6px; padding: 5px 10px; font-size: .65rem; }
-.player-sync-menu, .player-settings { position: relative; }
-.player-console :is(.player-sync-menu, .player-settings) > summary { display: flex; align-items: center; gap: 6px; min-height: 36px; box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--console-edge); border-radius: 6px; font-size: .7rem; color: var(--console-muted); cursor: pointer; list-style: none; }
+.player-sync-menu, .player-credits { position: relative; }
+.player-console :is(.player-sync-menu, .player-credits) > summary { display: flex; align-items: center; gap: 6px; min-height: 36px; box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--console-edge); border-radius: 6px; font-size: .7rem; color: var(--console-muted); cursor: pointer; list-style: none; }
 .player-console summary::-webkit-details-marker { display: none; }
 .player-console .needs-attention .console-status-light { background: #e6a971; }
 .player-popover { position: absolute; z-index: 60; right: 0; box-sizing: border-box; width: min(340px, calc(100vw - 48px)); max-height: 50svh; overflow-y: auto; padding: 16px; border: 1px solid var(--console-edge); border-radius: 10px; background: #102432f5; backdrop-filter: blur(16px); box-shadow: 0 12px 36px #0008; }
-.player-sync-menu .player-popover { top: calc(100% + 8px); margin: 0; }
-.player-settings .player-popover { bottom: calc(100% + 8px); }
-.player-settings .story-volume { margin: 0 0 14px; flex-wrap: wrap; }
-.player-settings .compact-note p { max-width: 100%; line-height: 1.7; }
+.player-sync-menu .player-popover, .player-credits .player-popover { top: calc(100% + 8px); margin: 0; }
+.player-credits p { margin: 0; font-size: .75rem; line-height: 1.7; }
+.player-volume-control { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.player-console .story-controls .player-mute { flex: none; min-width: 44px; min-height: 44px; margin: 0; padding: 8px; border: 0; background: transparent; color: var(--console-ink); }
+.player-volume-control input { width: clamp(80px, 12vw, 140px); min-height: 32px; margin: 0; accent-color: var(--console-accent); }
 @media (max-width: 700px), (max-height: 539px) {
   .story-page.player-console { flex: none; margin-block: 12px 20px; }
   .player-console .story-heading { flex-wrap: wrap; }

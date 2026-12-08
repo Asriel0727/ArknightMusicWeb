@@ -43,8 +43,9 @@
         <p>{{ copy.futureSubtitle }}</p>
       </header>
       <p v-if="!displayedFutureActivities.length" class="future-empty"><i class="fas fa-calendar-xmark"></i>{{ copy.noFuture }}</p>
-      <div v-else class="activity-list">
-        <article v-for="activity in displayedFutureActivities" :key="`future-${activity.window.id}`" class="activity-card future-card">
+      <ActivityTimeline v-else :items="displayedFutureActivities" :label="copy.futureTitle" preview>
+        <template #default="{ activity }">
+        <article class="activity-card future-card">
           <button class="activity-open" type="button" @click="openActivity(activity)">
             <span class="activity-visual">
               <img v-if="hasImage(activity)" :src="activityImageUrl(activity)" :alt="localized(activity.name_i18n)" loading="lazy" @error="markImageFailed(activityImageUrl(activity))">
@@ -59,14 +60,16 @@
             </span>
           </button>
         </article>
-      </div>
+        </template>
+      </ActivityTimeline>
     </section>
 
     <div v-if="loading" class="state"><span class="spinner"></span>{{ copy.loading }}</div>
     <div v-else-if="error" class="state error"><i class="fas fa-triangle-exclamation"></i>{{ error }}</div>
     <div v-else-if="!displayedActivities.length" class="state"><i class="fas fa-calendar-xmark"></i>{{ copy.empty }}</div>
-    <section v-else class="activity-list">
-      <article v-for="activity in displayedActivities" :key="activity.window.id" class="activity-card">
+    <ActivityTimeline v-else :items="timelineActivities" :label="copy.title">
+      <template #default="{ activity }">
+      <article class="activity-card">
         <button class="activity-open" type="button" @click="openActivity(activity)">
           <span class="activity-visual">
             <img v-if="hasImage(activity)" :src="activityImageUrl(activity)" :alt="localized(activity.name_i18n)" loading="lazy" @error="markImageFailed(activityImageUrl(activity))">
@@ -80,7 +83,8 @@
           </span>
         </button>
       </article>
-    </section>
+      </template>
+    </ActivityTimeline>
     <p v-if="isStale" class="stale-note"><i class="fas fa-circle-info"></i>{{ copy.stale }}</p>
 
     <div v-if="selectedActivity" class="pool-dialog-backdrop" @click.self="closeActivity">
@@ -153,6 +157,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ActivityTimeline from './ActivityTimeline.vue';
 import { getActivityClassification } from '../data/activityCatalog.js';
 import { fetchActivities } from '../services/activityApi.js';
 import { getLocalActivityImageSource, getLocalActivityImageUrl, loadActivityAssetManifest } from '../services/activityAssetManifest.js';
@@ -247,6 +252,9 @@ const visibleActivities = computed(() => activities.value
   .filter(matchesSearch)
   .filter((activity) => activityScope.value === 'all' || isMajorActivity(activity)));
 const displayedActivities = computed(() => toDisplayedActivities(visibleActivities.value));
+// Keep the existing grouped records; only the timeline presentation is chronological.
+const timelineActivities = computed(() => [...displayedActivities.value]
+  .sort((left, right) => Date.parse(left.window.start_at) - Date.parse(right.window.start_at)));
 const displayedFutureActivities = computed(() => {
   if (!showFuture.value || server.value === 'cn') return [];
   const cnActivitiesByCode = new Map(futureActivities.value.map((activity) => [activity.code, activity]));
@@ -669,4 +677,12 @@ onMounted(loadActivities);
 .activity-type-badge{display:inline-flex;width:max-content;margin-top:8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 7px;color:#b1bac4;font-size:.68rem;line-height:1}.activity-type-main_story{border-color:rgba(88,166,255,.55);color:#79c0ff;background:rgba(56,139,253,.12)}.activity-type-story{border-color:rgba(212,182,92,.5);color:#d4b65c;background:rgba(212,182,92,.1)}
 .pool-operator-group+.pool-operator-group{margin-top:16px}.pool-operator-group h4{margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.1);color:var(--text-secondary);font-size:.74rem;font-weight:600}.pool-operator-group:first-of-type h4{color:var(--primary-color)}
 .pool-operator-placeholder{display:grid;place-items:center;width:52px;height:52px;border-radius:7px;background:#202938;color:var(--text-secondary);font-size:1rem}
+/* Timeline cards keep a compact footprint on both sides of the axis. */
+.activity-card .activity-visual{height:126px;min-height:126px}
+.activity-card .activity-content{padding:12px 14px}
+.activity-card .activity-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1rem;line-height:1.35}
+.activity-card .date-range{font-size:.72rem;margin-top:7px}
+.activity-card .activity-more{margin-top:8px;padding-top:8px}
+.activity-card .future-badge{margin-top:6px;font-size:.7rem}
+@media(max-width:700px){.activity-card .activity-visual{height:auto;min-height:0;aspect-ratio:2.4}.activity-header{gap:16px}.activity-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.server-control,.scope-control{min-width:0}.future-toggle{grid-column:1/-1}}
 </style>
