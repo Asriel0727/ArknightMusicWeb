@@ -5,7 +5,7 @@
     "zh-CN": {
       "path": "summaries/zh-CN.json",
       "count": 2075,
-      "sourceCommit": "a4a8be6de10f69f96490c0d3e7282759b8b0941c"
+      "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e"
     },
     "en": {
       "path": "summaries/en.json",
@@ -27,7 +27,7 @@
       "count": 2075,
       "sourceLocale": "zh-CN",
       "conversion": "opencc-cn-twp",
-      "sourceCommit": "a4a8be6de10f69f96490c0d3e7282759b8b0941c"
+      "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e"
     }
   }
 }
