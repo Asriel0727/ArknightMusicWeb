@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T03:49:57.743Z",
+  "generatedAt": "2026-12-10T07:42:19.802Z",
   "assets": {
     "avatars": {
       "char_4179_monstr": {
@@ -57392,6 +57392,39 @@
             "height": 1440
           }
         }
+      },
+      "char_4213_skybx:char_4213_skybx_epoque#62": {
+        "id": "char_4213_skybx_epoque#62",
+        "type": "portrait",
+        "label": "天空盒 - 天空盒 - 探天",
+        "publicPath": "/images/operators/portraits/char_4213_skybx_epoque_62-0524bc1c.png",
+        "relativePath": "public/images/operators/portraits/char_4213_skybx_epoque_62-0524bc1c.png",
+        "hash": "fda90a4cb211c90cddbd44ff0001ec32521065c46a43a2467baaefa14ae672b5",
+        "size": 5724324,
+        "contentType": "image/png",
+        "sourceUrl": "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4213_skybx_epoque%2362.png",
+        "syncedAt": "2026-12-10T07:41:35.715Z",
+        "operatorId": "char_4213_skybx",
+        "portraitId": "char_4213_skybx_epoque#62",
+        "skinId": "char_4213_skybx@epoque#62",
+        "category": "skin",
+        "phase": null,
+        "variants": {
+          "thumbnail": {
+            "publicPath": "/images/operators/optimized/portraits/char_4213_skybx_epoque_62-0524bc1c-fda90a4cb211c90c-v1-thumbnail.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_4213_skybx_epoque_62-0524bc1c-fda90a4cb211c90c-v1-thumbnail.webp",
+            "size": 20920,
+            "width": 256,
+            "height": 256
+          },
+          "display": {
+            "publicPath": "/images/operators/optimized/portraits/char_4213_skybx_epoque_62-0524bc1c-fda90a4cb211c90c-v1-display.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_4213_skybx_epoque_62-0524bc1c-fda90a4cb211c90c-v1-display.webp",
+            "size": 363282,
+            "width": 1440,
+            "height": 1440
+          }
+        }
       }
     },
     "items": {
@@ -77598,7 +77631,7 @@
     "avatars": 441,
     "factions": 44,
     "classes": 8,
-    "portraits": 1383,
+    "portraits": 1384,
     "items": 87,
     "skills": 909,
     "modules": 474
