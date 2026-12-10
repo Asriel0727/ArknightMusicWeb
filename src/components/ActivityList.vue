@@ -2,10 +2,15 @@
   <main class="activity-page">
     <header class="activity-header">
       <div>
-        <h1>{{ copy.title }}</h1>
-        <p>{{ copy.subtitle }}</p>
+        <span class="archive-kicker">EVENT / TICKET ARCHIVE</span>
+        <h1>{{ ticketCopy.title }}</h1>
+        <p>{{ ticketCopy.subtitle }}</p>
       </div>
       <div class="activity-controls">
+        <label class="search-control">
+          <span>{{ copy.search }}</span>
+          <input v-model="searchQuery" type="search" :placeholder="copy.searchPlaceholder">
+        </label>
         <label class="server-control">
           <span>{{ copy.server }}</span>
           <select v-model="server">
@@ -33,10 +38,21 @@
         </label>
       </div>
     </header>
-    <label class="search-control">
-      <span>{{ copy.search }}</span>
-      <input v-model="searchQuery" type="search" :placeholder="copy.searchPlaceholder">
-    </label>
+
+    <div v-if="loading" class="state"><span class="spinner"></span>{{ copy.loading }}</div>
+    <div v-else-if="error" class="state error"><i class="fas fa-triangle-exclamation"></i>{{ error }}</div>
+    <div v-else-if="!displayedActivities.length" class="state"><i class="fas fa-calendar-xmark"></i>{{ copy.empty }}</div>
+    <ActivityTimeline v-else :items="timelineActivities" :label="copy.title">
+      <template #default="{ activity }">
+        <ActivityTicket
+          :title="localized(activity.name_i18n)" :image="activityImageUrl(activity)"
+          :start="activity.window.start_at" :end="activity.window.end_at"
+          :serial="ticketSerial(activity)" :classification="activityClassificationLabel(activity)"
+          :open-label="ticketCopy.open" :class="{ 'ticket-in-flight': selectedActivity?.window.id === activity.window.id }"
+          @open="openActivity(activity, $event)" @image-error="markImageFailed"
+        />
+      </template>
+    </ActivityTimeline>
     <section v-if="showFuture && server !== 'cn' && !loading && !error" class="future-section">
       <header class="future-header">
         <h2>{{ copy.futureTitle }}</h2>
@@ -45,123 +61,64 @@
       <p v-if="!displayedFutureActivities.length" class="future-empty"><i class="fas fa-calendar-xmark"></i>{{ copy.noFuture }}</p>
       <ActivityTimeline v-else :items="displayedFutureActivities" :label="copy.futureTitle" preview>
         <template #default="{ activity }">
-        <article class="activity-card future-card">
-          <button class="activity-open" type="button" @click="openActivity(activity)">
-            <span class="activity-visual">
-              <img v-if="hasImage(activity)" :src="activityImageUrl(activity)" :alt="localized(activity.name_i18n)" loading="lazy" @error="markImageFailed(activityImageUrl(activity))">
-              <span v-else class="image-placeholder"><i class="fas fa-image"></i></span>
-            </span>
-            <span class="activity-content">
-              <strong class="activity-title">{{ localized(activity.name_i18n) }}</strong>
-              <span v-if="activityClassification(activity)" class="activity-type-badge" :class="`activity-type-${activityClassification(activity)}`">{{ activityClassificationLabel(activity) }}</span>
-              <span class="future-badge"><i class="fas fa-eye"></i>{{ copy.futureBadge }}</span>
-              <span class="date-range"><i class="fas fa-calendar-days"></i>{{ formatRange(activity.window.start_at, activity.window.end_at) }}</span>
-              <span class="activity-more">{{ activityDetailCopy.openActivity }} <i class="fas fa-arrow-right"></i></span>
-            </span>
-          </button>
-        </article>
+          <ActivityTicket
+            :title="localized(activity.name_i18n)" :image="activityImageUrl(activity)"
+            :start="activity.window.start_at" :end="activity.window.end_at"
+            :serial="ticketSerial(activity)" :classification="activityClassificationLabel(activity)"
+            :open-label="ticketCopy.open" :preview-label="copy.futureBadge"
+            :class="{ 'ticket-in-flight': selectedActivity?.window.id === activity.window.id }"
+            @open="openActivity(activity, $event, true)" @image-error="markImageFailed"
+          />
         </template>
       </ActivityTimeline>
     </section>
-
-    <div v-if="loading" class="state"><span class="spinner"></span>{{ copy.loading }}</div>
-    <div v-else-if="error" class="state error"><i class="fas fa-triangle-exclamation"></i>{{ error }}</div>
-    <div v-else-if="!displayedActivities.length" class="state"><i class="fas fa-calendar-xmark"></i>{{ copy.empty }}</div>
-    <ActivityTimeline v-else :items="timelineActivities" :label="copy.title">
-      <template #default="{ activity }">
-      <article class="activity-card">
-        <button class="activity-open" type="button" @click="openActivity(activity)">
-          <span class="activity-visual">
-            <img v-if="hasImage(activity)" :src="activityImageUrl(activity)" :alt="localized(activity.name_i18n)" loading="lazy" @error="markImageFailed(activityImageUrl(activity))">
-            <span v-else class="image-placeholder"><i class="fas fa-image"></i></span>
-          </span>
-            <span class="activity-content">
-              <strong class="activity-title">{{ localized(activity.name_i18n) }}</strong>
-              <span v-if="activityClassification(activity)" class="activity-type-badge" :class="`activity-type-${activityClassification(activity)}`">{{ activityClassificationLabel(activity) }}</span>
-              <span class="date-range"><i class="fas fa-calendar-days"></i>{{ formatRange(activity.window.start_at, activity.window.end_at) }}</span>
-            <span class="activity-more">{{ activityDetailCopy.openActivity }} <i class="fas fa-arrow-right"></i></span>
-          </span>
-        </button>
-      </article>
-      </template>
-    </ActivityTimeline>
     <p v-if="isStale" class="stale-note"><i class="fas fa-circle-info"></i>{{ copy.stale }}</p>
 
-    <div v-if="selectedActivity" class="pool-dialog-backdrop" @click.self="closeActivity">
-      <section class="pool-dialog activity-dialog" role="dialog" aria-modal="true" :aria-label="localized(selectedActivity.name_i18n)">
-        <button class="pool-dialog-close" type="button" :aria-label="activityDetailCopy.close" @click="closeActivity">
-          <i class="fas fa-xmark"></i>
-        </button>
-        <img class="activity-dialog-banner" :src="activityImageUrl(selectedActivity)" :alt="localized(selectedActivity.name_i18n)" @error="markImageFailed(activityImageUrl(selectedActivity))">
-        <div class="activity-dialog-content">
-          <header class="activity-dialog-header">
-            <p>{{ activityDetailCopy.activity }}</p>
-            <h2>{{ localized(selectedActivity.name_i18n) }}</h2>
-            <span class="date-range"><i class="fas fa-calendar-days"></i>{{ formatRange(selectedActivity.window.start_at, selectedActivity.window.end_at) }}</span>
-          </header>
-          <section class="activity-pools">
-            <h3>{{ copy.recruitmentPools }}</h3>
-            <div v-if="selectedActivity.recruitment_pools?.length" class="activity-pool-list">
-              <article v-for="pool in selectedActivity.recruitment_pools" :key="pool.id" class="activity-pool-detail">
-                <img v-if="poolImageUrl(pool)" class="pool-dialog-banner" :src="poolImageUrl(pool)" :alt="localizedPoolName(pool)" @error="markPoolImageFailed(poolImageUrl(pool))">
-                <div class="pool-dialog-content">
-                  <p class="pool-kind">{{ poolTypeLabel(pool.kind) }}</p>
-                  <h2>{{ localizedPoolName(pool) }}</h2>
-                  <p class="date-range">{{ poolTimingCopy.period }}：{{ poolTimeRange(pool) }}</p>
-                  <h3>{{ poolDetailCopy.rateUpOperators }}</h3>
-                  <template v-if="pool.operators?.length">
-                    <section v-for="group in poolOperatorGroups(pool)" :key="group.key" class="pool-operator-group">
-                      <h4 v-if="group.key !== 'all'">{{ poolOperatorGroupLabel(group.key) }}</h4>
-                      <div class="pool-operators">
-                    <button
-                      v-for="operator in group.operators"
-                      :key="operator.id || operator.name_i18n?.['zh-CN']"
-                      class="pool-operator"
-                      type="button"
-                      :disabled="!resolveOperatorId(operator)"
-                      :title="resolveOperatorId(operator) ? '' : poolDetailCopy.operatorDataPending"
-                      @click="viewOperator(operator)"
-                    >
-                      <img v-if="operatorAvatarUrl(operator)" :src="operatorAvatarUrl(operator)" :alt="localizedOperatorName(operator)" loading="lazy" @error="markOperatorImageFailed(operator)">
-                      <span v-else class="pool-operator-placeholder" :title="resolveOperatorId(operator) ? '' : poolDetailCopy.operatorDataPending"><i class="fas fa-image"></i></span>
-                      <span class="pool-operator-copy">
-                        <strong>{{ localizedOperatorName(operator) }}</strong>
-                        <small>
-                          {{ '★'.repeat(operator.rarity) }}
-                          · {{ operator.featured === 'secondary' ? poolDetailCopy.secondaryRateUp : poolDetailCopy.primaryRateUp }}
-                          <template v-if="operator.limited"> · {{ poolDetailCopy.limited }}</template>
-                        </small>
-                        <small v-if="operator.release_at">{{ operator.release_status === 'announced' ? poolTimingCopy.plannedDebut : poolTimingCopy.debut }}：{{ operatorReleaseDate(operator.release_at) }}</small>
-                      </span>
-                      <i class="fas fa-chevron-right"></i>
-                    </button>
-                      </div>
-                    </section>
-                  </template>
-                  <p v-else class="pool-operator-empty">{{ poolDetailCopy.noOperatorData }}</p>
-                </div>
-              </article>
-            </div>
-            <p v-else class="pool-operator-empty">
-              {{ selectedActivity.expects_recruitment_pool === false
-                ? activityDetailCopy.noPoolForActivity
-                : activityDetailCopy.noPoolData }}
-            </p>
-          </section>
+    <ActivityTicketDialog v-if="selectedActivity" :key="selectedActivity.window.id" ref="ticketDialog"
+      :title="localized(selectedActivity.name_i18n)" :serial="ticketSerial(selectedActivity)" :origin="ticketOrigin"
+      :back-label="copy.recruitmentPools" :close-label="activityDetailCopy.close" @closed="closeActivity">
+      <template #front>
+        <ActivityTicket :interactive="false" :title="localized(selectedActivity.name_i18n)" :image="activityImageUrl(selectedActivity)"
+          :start="selectedActivity.window.start_at" :end="selectedActivity.window.end_at" :serial="ticketSerial(selectedActivity)"
+          :classification="activityClassificationLabel(selectedActivity)" :preview-label="selectedPreview ? copy.futureBadge : undefined"
+          :open-label="ticketCopy.open" @image-error="markImageFailed" />
+      </template>
+      <section class="activity-pools">
+        <nav v-if="selectedActivity.recruitment_pools?.length > 1" class="pool-editions" :aria-label="copy.recruitmentPools">
+          <button v-for="(pool, index) in selectedActivity.recruitment_pools" :key="pool.id" type="button"
+            :aria-pressed="activePoolIndex === index" :title="localizedPoolName(pool)" @click="activePoolIndex = index">
+            <span class="edition-number">{{ String(index + 1).padStart(2, '0') }}</span>{{ localizedPoolName(pool) }}
+          </button>
+        </nav>
+        <template v-if="selectedActivity.recruitment_pools?.length">
+          <ActivityPoolShowcase v-for="pool in selectedActivity.recruitment_pools.slice(activePoolIndex, activePoolIndex + 1)" :key="pool.id"
+            :name="localizedPoolName(pool)" :kind="poolTypeLabel(pool.kind)" :image="poolImageUrl(pool)"
+            :period="pool.start_at || pool.start_date ? poolTimeRange(pool) : ''" :period-label="poolTimingCopy.period" :operators="poolShowcaseOperators(pool)"
+            :drag-label="ticketCopy.dragOperators"
+            @image-error="markPoolImageFailed" @view-operator="viewOperator" />
+        </template>
+        <div v-else-if="selectedActivity.expects_recruitment_pool === false" class="ticket-pool-empty">
+          <i class="fas fa-ticket" aria-hidden="true"></i>
+          <p>{{ selectedActivity.expects_recruitment_pool === false
+            ? activityDetailCopy.noPoolForActivity
+            : activityDetailCopy.noPoolData }}</p>
         </div>
       </section>
-    </div>
+    </ActivityTicketDialog>
   </main>
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ActivityTimeline from './ActivityTimeline.vue';
+import ActivityTicket from './ActivityTicket.vue';
+import ActivityTicketDialog from './ActivityTicketDialog.vue';
+import ActivityPoolShowcase from './ActivityPoolShowcase.vue';
 import { getActivityClassification } from '../data/activityCatalog.js';
 import { fetchActivities } from '../services/activityApi.js';
 import { getLocalActivityImageSource, getLocalActivityImageUrl, loadActivityAssetManifest } from '../services/activityAssetManifest.js';
-import { getCharacterAvatarUrls, getProxyImageUrl } from '../services/api.js';
+import { getCharacterAvatarUrls, getCharacterPortraitUrls, getProxyImageUrl } from '../services/api.js';
 import { getLocalOperatorAvatarUrl, loadOperatorAssetManifest } from '../services/operatorAssetManifest.js';
 import { normalizeChineseMusicText } from '../utils/s2tApiText.js';
 
@@ -181,6 +138,10 @@ const failedImageUrls = ref(new Set());
 const failedPoolImageUrls = ref(new Set());
 const failedOperatorImageIndexes = ref(new Map());
 const selectedActivity = ref(null);
+const ticketOrigin = shallowRef(null);
+const ticketDialog = ref(null);
+const selectedPreview = ref(false);
+const activePoolIndex = ref(0);
 const cnOperatorNames = ref(new Map());
 
 // Historic PRTS and Wiki records whose titles are translations rather than
@@ -214,6 +175,17 @@ const TEXT = {
   en: { title: 'Activities', subtitle: 'Browse event windows and related banners by server.', server: 'Server', scope: 'Display', majorOnly: 'Story activities', allActivities: 'All activities', showFuture: 'Show CN preview', futureCount: 'Items', futureTitle: 'CN server preview', futureSubtitle: 'Activities announced for CN that have not started on the selected server.', futureBadge: 'CN preview', noFuture: 'No future activities are available.', search: 'Search activities', searchPlaceholder: 'For example: Contingency Contract', tw: 'Traditional Chinese', global: 'Global', cn: 'CN', loading: 'Loading activities…', empty: 'No matching activities are available.', error: 'Could not load activities. Please try again later.', recruitmentPools: 'Related banners', stale: 'Showing the last successfully loaded cached data.', pools: { standard: 'Standard', kernel: 'Kernel', limited: 'Limited', event: 'Event banner' } },
 };
 const copy = computed(() => TEXT[locale.value] || TEXT.en);
+const TICKET_TEXT = {
+  'zh-TW': { title: '活動紀事', subtitle: '沿時間，翻閱泰拉的活動票根。', open: '查看票根', detail: '活動票根', dragOperators: '按住人物左右拖曳', featured: '當期 UP', weight: '權重' },
+  'zh-CN': { title: '活动纪事', subtitle: '沿时间，翻阅泰拉的活动票根。', open: '查看票根', detail: '活动票根', dragOperators: '按住人物左右拖曳', featured: '当期 UP', weight: '权值' },
+  en: { title: 'Event Chronicle', subtitle: 'Explore Terra, one event ticket at a time.', open: 'View ticket', detail: 'Event ticket', dragOperators: 'Drag to explore Operators', featured: 'Featured', weight: 'Weight' },
+};
+const ticketCopy = computed(() => TICKET_TEXT[locale.value] || TICKET_TEXT.en);
+function ticketSerial(activity) {
+  // A stable fragment of the real record ID, independent of filters and ordering.
+  return String(activity.window?.id || activity.code || '—').slice(-6).toUpperCase();
+}
+
 const POOL_DETAIL_TEXT = {
   'zh-TW': { openPool: '查看卡池', close: '關閉卡池資料', rateUpOperators: 'UP 幹員', primaryRateUp: '主要機率提升', secondaryRateUp: '額外機率提升', limited: '限定', operatorDataPending: '資料待同步，暫時無法開啟', noOperatorData: '目前沒有可顯示的幹員資料。' },
   'zh-CN': { openPool: '查看卡池', close: '关闭卡池资料', rateUpOperators: 'UP 干员', primaryRateUp: '主要概率提升', secondaryRateUp: '额外概率提升', limited: '限定', operatorDataPending: '资料待同步，暂时无法开启', noOperatorData: '目前没有可显示的干员资料。' },
@@ -404,6 +376,39 @@ function poolOperatorGroups(pool) {
     ...(legacy.length ? [{ key: 'legacy', operators: legacy }] : []),
   ];
 }
+// Crop anchors use the full E1 canvas; effects and weapons do not define the face position.
+const TICKET_PORTRAIT_FRAMING = {
+  char_1052_kalts2: { x: -53, y: -39, scale: 2.7 },
+  char_4228_closur: { x: -53, y: -23, scale: 1.8 },
+  char_1041_angel2: { x: -50, y: -14, scale: 1.8 },
+  char_1038_whitw2: { x: -50, y: -21, scale: 1.9 },
+  char_1035_wisdel: { x: -53, y: -31, scale: 2.0 },
+};
+function poolShowcaseOperators(pool) {
+  return poolOperatorGroups(pool).flatMap((group) => group.operators.map((operator) => {
+    const id = resolveOperatorId(operator);
+    const portraitSources = id ? getCharacterPortraitUrls(id) : [];
+    // Full E1 source: https://raw.githubusercontent.com/PuppiizSunniiz/Arknight-Images/main/characters/char_1038_whitw2_1.png
+    // The shared manifest's whitw2 E1 entry is a 180x360 bust, not a full E1 canvas.
+    // Keep the correction local to tickets rather than changing other pages' assets.
+    const ticketPortraits = id === 'char_1038_whitw2'
+      ? [`${import.meta.env.BASE_URL}images/activities/operator-portraits/char_1038_whitw2_1-full.png`,
+        ...portraitSources.filter((url) => /^https?:/.test(url))]
+      : portraitSources;
+    const portraits = ticketPortraits.map((url) => getProxyImageUrl(url));
+    const avatars = operatorAvatarCandidates(operator).map((url) => getProxyImageUrl(url));
+    const role = operator.limitedRole === 'current' ? poolOperatorGroupLabel('current')
+      : operator.limitedRole === 'legacy' ? poolOperatorGroupLabel('legacy')
+      : operator.featured === 'secondary' ? poolDetailCopy.value.secondaryRateUp : ticketCopy.value.featured;
+    return {
+      key: `${operatorImageKey(operator)}:${group.key}`, id, source: operator,
+      name: localizedOperatorName(operator), rarity: operator.rarity,
+      limited: operator.limited, limitedRole: operator.limitedRole, featured: operator.featured,
+      role, framing: TICKET_PORTRAIT_FRAMING[id],
+      rateWeight: operator.rate_weight, weightLabel: ticketCopy.value.weight, avatar: avatars[0] || '', images: portraits,
+    };
+  }));
+}
 function poolOperatorGroupLabel(key) { return poolGroupCopy.value[key] || ''; }
 function localizedPoolName(pool) {
   const names = pool?.name_i18n || {};
@@ -497,7 +502,10 @@ function markOperatorImageFailed(operator) {
   nextIndexes.set(key, currentIndex + 1);
   failedOperatorImageIndexes.value = nextIndexes;
 }
-function openActivity(activity) {
+function openActivity(activity, event, preview = false) {
+  ticketOrigin.value = event?.currentTarget || null;
+  activePoolIndex.value = 0;
+  selectedPreview.value = preview;
   selectedActivity.value = activity;
 }
 function closeActivity() {
@@ -506,6 +514,7 @@ function closeActivity() {
 function viewOperator(operator) {
   const operatorId = resolveOperatorId(operator);
   if (!operatorId) return;
+  ticketDialog.value?.dismiss();
   emit('view-character', {
     ...operator,
     id: operatorId,
@@ -677,12 +686,44 @@ onMounted(loadActivities);
 .activity-type-badge{display:inline-flex;width:max-content;margin-top:8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 7px;color:#b1bac4;font-size:.68rem;line-height:1}.activity-type-main_story{border-color:rgba(88,166,255,.55);color:#79c0ff;background:rgba(56,139,253,.12)}.activity-type-story{border-color:rgba(212,182,92,.5);color:#d4b65c;background:rgba(212,182,92,.1)}
 .pool-operator-group+.pool-operator-group{margin-top:16px}.pool-operator-group h4{margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.1);color:var(--text-secondary);font-size:.74rem;font-weight:600}.pool-operator-group:first-of-type h4{color:var(--primary-color)}
 .pool-operator-placeholder{display:grid;place-items:center;width:52px;height:52px;border-radius:7px;background:#202938;color:var(--text-secondary);font-size:1rem}
-/* Timeline cards keep a compact footprint on both sides of the axis. */
-.activity-card .activity-visual{height:126px;min-height:126px}
-.activity-card .activity-content{padding:12px 14px}
-.activity-card .activity-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1rem;line-height:1.35}
-.activity-card .date-range{font-size:.72rem;margin-top:7px}
-.activity-card .activity-more{margin-top:8px;padding-top:8px}
-.activity-card .future-badge{margin-top:6px;font-size:.7rem}
-@media(max-width:700px){.activity-card .activity-visual{height:auto;min-height:0;aspect-ratio:2.4}.activity-header{gap:16px}.activity-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.server-control,.scope-control{min-width:0}.future-toggle{grid-column:1/-1}}
+/* Ticket archive page shell. */
+.activity-page{width:min(1440px,calc(100% - 64px));padding:32px 0 64px}
+.activity-header{align-items:end;gap:28px;margin-bottom:24px}
+.archive-kicker{display:block;color:#88bdc3;font: .62rem/1.4 ui-monospace,monospace;letter-spacing:.24em;margin-bottom:10px}
+.activity-header h1{font-family:Georgia,'Noto Serif TC','Songti TC',serif;font-weight:600;font-size:clamp(2rem,3vw,3rem);letter-spacing:.12em;color:#eeeee5}
+.activity-header p{font-size:.8rem;letter-spacing:.12em;color:#a6bfc1}
+.activity-controls{gap:10px;justify-content:flex-end;max-width:760px}
+.search-control{margin:0;width:240px;max-width:none}
+.server-control{min-width:135px}.scope-control{min-width:125px}
+.search-control input,.server-control select,.scope-control select{height:38px;border-color:#89b7be45;border-radius:3px;background:#0c2028bb}
+.future-toggle{height:38px;font-size:.76rem}
+.future-section{margin:24px 0 0;padding:20px;border:1px solid #b59a5055;border-radius:3px;background:#342d1617}
+.future-header{position:static;z-index:auto;display:block;width:auto;margin:0 0 16px;padding:0;text-align:left;background:none;backdrop-filter:none;box-shadow:none}
+.future-header h2{color:#dbc386;font:1.05rem/1.5 Georgia,'Noto Serif TC',serif;letter-spacing:.08em}
+.future-header p{font-size:.76rem;line-height:1.7}
+.activity-dialog{border:1px solid #91b8b855;border-radius:4px;background:#101f26}
+.activity-dialog-banner{border-bottom:2px dashed #a9b9ac66}
+.activity-dialog-header{position:static;z-index:auto;display:block;width:auto;margin:0;text-align:left;background:none;backdrop-filter:none;box-shadow:none}
+.activity-dialog-header h2{font-family:Georgia,'Noto Serif TC',serif;letter-spacing:.08em;color:#eeeee5}
+.detail-serial{display:inline-block;margin-left:14px;color:#9baea8;font:.65rem/1.5 ui-monospace,monospace;letter-spacing:.12em}
+@media(max-width:1050px){.activity-header{align-items:stretch;flex-direction:column}.activity-controls{max-width:none;justify-content:flex-start}.search-control{flex:1;min-width:180px}}
+@media(max-width:700px){
+  .activity-page{width:calc(100% - 28px);padding-top:20px}.activity-header{gap:18px;margin-bottom:18px}
+  .activity-header h1{font-size:2rem}.activity-header p{font-size:.72rem;letter-spacing:.05em}
+  .activity-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.search-control{grid-column:1/-1;width:auto;min-width:0}
+  .server-control,.scope-control{width:100%;min-width:0}.future-toggle{grid-column:1/-1}.future-section{padding:14px 10px}
+}
+
+/* Back of the ticket: editorial pool information and a horizontal cast. */
+.ticket-in-flight{visibility:hidden;pointer-events:none}
+.activity-pools{display:flex;flex:1;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;margin:0;color:#d6e4e9}
+.activity-pools :deep(.pool-showcase){flex:1;min-height:0}
+.pool-editions{display:flex;flex-shrink:0;gap:18px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid #7c9eac25}
+.pool-editions::-webkit-scrollbar{display:none}
+.pool-editions button{display:flex;align-items:center;gap:7px;flex-shrink:0;max-width:240px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:0;background:transparent;padding:0;color:#9dbcc8;font-size:.8rem;line-height:1.5;text-align:left}
+.edition-number{font:.6rem/1.4 ui-monospace,monospace;color:#547c8e}
+.pool-editions button[aria-pressed="true"]{color:#c7e5ee}.pool-editions button[aria-pressed="true"] .edition-number{color:#87cbd6}
+.ticket-pool-empty{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;color:#9dbcc8}
+.ticket-pool-empty>i{font-size:2.5rem;opacity:.4}.ticket-pool-empty p{max-width:280px;margin:0;font-size:.86rem;line-height:1.8}
+@media(max-width:700px){.pool-editions{gap:12px}.pool-editions button{max-width:170px}}
 </style>

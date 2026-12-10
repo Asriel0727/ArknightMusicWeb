@@ -24,6 +24,9 @@ const MAIN_STORY_ACTIVITY_CATALOG = {
     {
       slug: 'limited-promise',
       kind: 'limited',
+      // Featured roster only; this does not assert regional dates or a full pool.
+      operator_roster_verified: true,
+      operator_roster_source_url: 'https://ak.hypergryph.com/news/2825',
       name_i18n: {
         'zh-TW': '承諾',
         'zh-CN': '承诺',
@@ -41,9 +44,17 @@ const MAIN_STORY_ACTIVITY_CATALOG = {
           id: 'char_4228_closur',
           rarity: 6,
           featured: 'primary',
-          limited: true,
+          limited: false,
           name_i18n: { 'zh-TW': '可露希爾', 'zh-CN': '可露希尔', en: 'Closure' },
         },
+        { id: 'char_4225_tanya', rarity: 5, featured: 'primary', limited: false,
+          name_i18n: { 'zh-TW': '裂響', 'zh-CN': '裂响', en: 'Crackborne' } },
+        { id: 'char_1041_angel2', rarity: 6, featured: 'secondary', limited: true,
+          name_i18n: { 'zh-TW': '新約能天使', 'zh-CN': '新约能天使', en: 'Exusiai the New Covenant' } },
+        { id: 'char_1038_whitw2', rarity: 6, featured: 'secondary', limited: true,
+          name_i18n: { 'zh-TW': '荒蕪拉普蘭德', 'zh-CN': '荒芜拉普兰德', en: 'Lappland the Decadenza' } },
+        { id: 'char_1035_wisdel', rarity: 6, featured: 'secondary', limited: true,
+          name_i18n: { 'zh-TW': '維什戴爾', 'zh-CN': '维什戴尔', en: 'Wis’adel' } },
       ],
     },
   ]),
@@ -55,6 +66,11 @@ const MAIN_STORY_ACTIVITY_CATALOG = {
 const LIMITED_OPERATOR_ROLES = {
   'wiki-critical-phase-transition': {
     char_1052_kalts2: 'current',
+    char_4228_closur: 'other',
+    char_4225_tanya: 'other',
+    char_1041_angel2: 'legacy',
+    char_1038_whitw2: 'legacy',
+    char_1035_wisdel: 'legacy',
   },
   'wiki-retracing-our-steps': {
     char_1045_svash2: 'current',
@@ -430,7 +446,8 @@ function poolsMatch(left, right) {
 
 function mergePool(apiPool, curatedPool) {
   const verified = curatedPool.verification?.status === 'verified';
-  const operators = verified ? curatedPool.operators : apiPool.operators?.length ? apiPool.operators : curatedPool.operators;
+  const operators = verified || curatedPool.operator_roster_verified
+    ? curatedPool.operators : apiPool.operators?.length ? apiPool.operators : curatedPool.operators;
   return {
     ...curatedPool,
     ...apiPool,
@@ -458,7 +475,11 @@ function attachLimitedOperatorRoles(activity, pools) {
     ...pool,
     operators: (pool.operators || []).map((operator) => {
       const limitedRole = roles[operator.id];
-      return limitedRole ? { ...operator, limited: true, limitedRole } : operator;
+      if (!limitedRole) return operator;
+      // Only these three returning operators have a confirmed 5x weight in Promise.
+      const weight = activity.code === 'wiki-critical-phase-transition' && limitedRole === 'legacy'
+        ? { rate_weight: 5 } : {};
+      return { ...operator, limited: limitedRole !== 'other', limitedRole, ...weight };
     }),
   }));
 }
