@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T07:41:24.063Z",
+  "generatedAt": "2026-12-11T09:17:37.828Z",
   "output": "public/images/manifest/operator-assets-audit.json",
   "options": {
     "apiBase": "https://arknights-recruit-api.molly27molly.workers.dev",
@@ -37,8 +37,8 @@
     },
     "portraits": {
       "total": 1384,
-      "existing": 1383,
-      "missing": 1
+      "existing": 1384,
+      "missing": 0
     },
     "items": {
       "total": 87,
@@ -60,9 +60,7 @@
     "avatars": [],
     "factions": [],
     "classes": [],
-    "portraits": [
-      "public/images/operators/portraits/char_4213_skybx_epoque_62-0524bc1c.png"
-    ],
+    "portraits": [],
     "items": [],
     "skills": [],
     "modules": [
@@ -30317,7 +30315,7 @@
         "label": "天空盒 - 天空盒 - 探天",
         "publicPath": "/images/operators/portraits/char_4213_skybx_epoque_62-0524bc1c.png",
         "relativePath": "public/images/operators/portraits/char_4213_skybx_epoque_62-0524bc1c.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4213_skybx_epoque%2362.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4213_skybx_epoque%2362.png",
