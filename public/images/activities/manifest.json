@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T23:10:10.333Z",
+  "generatedAt": "2026-12-11T15:26:24.820Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -3841,6 +3841,15 @@
       "aliasOf": "wiki-unrealized-realities",
       "sourceUrl": "alias:wiki-unrealized-realities",
       "syncedAt": "2026-12-10T03:22:59.491Z"
+    },
+    "wiki-friendship-and-magic": {
+      "publicPath": "/images/activities/wiki-friendship-and-magic.png",
+      "relativePath": "public/images/activities/wiki-friendship-and-magic.png",
+      "sourceUrl": "https://media.prts.wiki/2/28/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E9%AD%94%E6%B3%95%E4%B8%8E%E5%8F%8B%E8%B0%8A_01.png",
+      "contentType": "image/png",
+      "size": 351032,
+      "hash": "47caf3a1a1e6e26345ef50f19a4cc0e81aa4b2ab19fae80acab6025cc99cc08e",
+      "syncedAt": "2026-12-11T15:26:24.820Z"
     }
   }
 }
