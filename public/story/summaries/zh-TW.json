@@ -4,6 +4,190 @@
   "sourceLocale": "zh-CN",
   "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
   "stories": {
+    "prts-101122": {
+      "text": "莫菲絲憑夢城堡前任主人的幫助暫離城堡，隨引路人羅蘭前往倫蒂尼姆——為尋找丟失的“心”，也為證明自己早已是了不起的小仙女。",
+      "blob": "020f55cbff83a410a0937d67f4523a7e5c9958d2",
+      "sha256": "43f2fe2b4bf0e52342d32a57d7dadb7bb64d815b065f342c3c059dae7cd5b29c",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_01_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101124": {
+      "text": "莫菲絲在露希拉的夢中發現了自己身世的線索，然而對方卻封閉了夢境，不再與她相見。惱火的莫菲絲決定掘地三尺也要找到露希拉。",
+      "blob": "07736d3372fb147f8c95a2c867b1b1bf951abd3b",
+      "sha256": "95e7f29e89b16be6610038d8d0e1d2f8471cbae2a83ffeeb038ec6df288c414a",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_02_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101125": {
+      "text": "硝煙散去，戰爭給這座城市留下的傷口卻仍在作痛，有時孩子們需要的只是一個能遺忘所有煩惱的忘憂鄉。",
+      "blob": "bcf81dc6eed1e3851024b48bfd0e4caf9e2167e9",
+      "sha256": "a9f3cad523dadd193b3efe4a365adc10be28664dbbcf23875bda2d7aa1c067c3",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_01_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101127": {
+      "text": "一群動物被窩藏在倫蒂尼姆地下，這座不為人知的動物園是獨屬於孩子們的秘密。在這裡，莫菲絲意外發現了指向露希拉的線索。",
+      "blob": "a4079c0ac5aefa12043885dab1be5cb149f1bb8a",
+      "sha256": "a56a8ba4cce3b1735b1b4f89d25af3be5f9a462edf574e7c8d14602c893e4449",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_02_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101130": {
+      "text": "原倫蒂尼姆動物園的一名飼養員才是最初建立地下動物園的人。但當危機逐漸逼近這座樂園時，這個“大人”似乎同樣束手無策。",
+      "blob": "deb0645a026bcf5ba3c48e799b224ee583ee532f",
+      "sha256": "a0fd24b29a63cecab753a0efcba0eb9a7d9f8970ad15712a407859e23c359fad",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_03_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101131": {
+      "text": "躲藏在倫蒂尼姆地下的動物們與夢境中“忘憂鄉”居民間奇妙的聯絡，讓莫菲絲始料未及。她因此確信這座地下動物園另有隱情。",
+      "blob": "4697a15dfe179310c2847505185db6e3e7f10be4",
+      "sha256": "1c219e4c36e81818379b304c0cd495c59521ae363eee09536462ffe8fc222152",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_03_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101132": {
+      "text": "梅維希望為莫菲絲分憂，在她天真的小腦袋瓜裡，她堅信地下動物園的動物們來自莫菲絲為她打造的那個夢境中的“忘憂鄉”。",
+      "blob": "55cc4002e849d3e05911f1472c7db64b027e8425",
+      "sha256": "1d5c207fc255822861e86e153613527fc827a6aedb4f4cc9a305f91df71a42d7",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_04_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101134": {
+      "text": "莫菲絲讓漆黑的隧道變成夢幻的原野，帶領孩子們開展不可思議的大冒險——直到一名不速之客闖入。",
+      "blob": "e9441c2b5a28afc9193807e762c7693b3c1139e0",
+      "sha256": "1caefc631bebbc10f9514c86f1e29b7816759b0df9a65e9699cae2c281e7963c",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_04_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101135": {
+      "text": "原來，這場冒險源自原飼養員奧帕爾的請求。她請求莫菲絲在地下動物園消失前，為孩子們和動物們最後造一場夢作為告別。",
+      "blob": "67f0163f7c3b924138afc2a77b620d3dc77380ee",
+      "sha256": "a8646c058b3aa0f330dd158bbf70ab4947ecb3b5981c56da29edd441c95eb636",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_05_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101137": {
+      "text": "孩子們得知有一個邪惡的巫婆躲藏在地下，正是她將動物們趕出了家園。在莫菲絲的號召下，孩子們決心為動物朋友們奪回家園。",
+      "blob": "cf9eabe71694cd2f5deceff1648bbdfaa955f6a3",
+      "sha256": "d196c93017025e52660f4bde054ec667efe9f771d019c3406989ad0bf085507d",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_05_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101138": {
+      "text": "莫菲絲不知該如何面對失落的孩子們。在奧帕爾的帶領下，莫菲絲來到了藏在記憶角落中的舊居——她堅信那裡曾是她的“家”。",
+      "blob": "b21ff772e8c73cf158dca0ce839361d0dffd978b",
+      "sha256": "7b461b4437a010bf2265513a31889e826d584bb344ad9b82f45348a094a987fd",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_06_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101139": {
+      "text": "莫菲絲找回了過去的記憶，但遺憾的是那裡並沒有任何她所期待的美好存在。“現實”一如她預想般無趣，她本不該為此失望或受傷——本該如此的。",
+      "blob": "7095a4248bb75b7034d2e23fd3e13871bc4e382e",
+      "sha256": "6515314822aad16747f7417f6d4e6b42690b371a8ebad6830308d3a4fed44b10",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_06_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101141": {
+      "text": "孩子們出現在彷徨失措的莫菲絲面前，他們說：“走吧！我們去打倒邪惡巫婆，這樣一來，一切就都會解決了。”",
+      "blob": "cf07f8a821c07bf31d46290661c9f4b7acb464cb",
+      "sha256": "7d02af9a8a3085dd92ba04bba6c0cde3b75cc301c69caae7268901cdc4120bda",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_07_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101142": {
+      "text": "孩子們向莫菲絲訴說了他們天馬行空的計劃，莫菲絲意識到，正是自己讓他們混淆了夢境與現實。",
+      "blob": "fe97e7c964fd499151496dce8c1bbd05be8e0a4e",
+      "sha256": "f19106d5093aee99e29211c6d95652e5d2f0c00d9dfd63aafb3030bae2df2e76",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_07_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101145": {
+      "text": "孩子們和動物朋友們一起擊敗了“邪惡的巫婆”，城外等待著他們的是莫菲絲夢中的友人露希拉。在向眾人作別後，她帶領動物們踏上了前往忘憂鄉的旅途。",
+      "blob": "9e9e891eefd7377be90ed43b551d8c0716d1c054",
+      "sha256": "3f5452cec9280f399742432c759653c803fbce45b5039818d419a3038fa381d8",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_08_end.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101146": {
+      "text": "莫菲絲因失去“心”而無法離開夢城堡，只能終日沉溺夢中，可她終究厭倦了這種生活。在夢中好友露希拉的鼓勵下，她決心試著改變。",
+      "blob": "29b40361ce8d3feca6cc8275a9f4dc7c0c54fe7e",
+      "sha256": "f6754d2e51cc9adda99f51dc5674beb119b142afaff42f0269d862b1c7d40c7c",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_st01.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101147": {
+      "text": "莫菲絲最終決定和孩子們共同執行這場“動物營救大作戰”。他們飛越倫蒂尼姆的街道，“邪惡的巫婆”如約現身。",
+      "blob": "e4ffc4d24c1bc08615f798281f5adc4ac74ca38b",
+      "sha256": "fc497ad7a2a0f0943050d0688227477e3b536950fe5a26ed6dc96bba28bffa7c",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_08_beg.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101150": {
+      "text": "莫菲絲的到來讓女孩梅維解除了和父母間的隔閡，然而小仙女本人卻對自己的家人毫無印象。她的“心”也許就藏在遺失的過往中。",
+      "blob": "b5d0f04d2b9789c58756ec8b045a3bef4e2c4776",
+      "sha256": "312e727411b729e1c9d97089c7fa766368156409b8bee80511c89d45a5f1d6f0",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_st02.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101151": {
+      "text": "那個不可思議的夜晚就像這座城市的一場夢。夢醒之後，似乎一切照舊，但似乎又有什麼悄然改變了。",
+      "blob": "69c4e63e4c03682052581a09e623dc299cf14e9a",
+      "sha256": "6dba258098137aad77702725acb4390de9c9a755bdb47f6ef8c4175f90d4e72a",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_st03.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101152": {
+      "text": "在一塊幸運寶石的加持下，青枳體驗到好運相伴的美妙，卻並不為此感到高興。她知曉無妄之災的沉重，亦明白無端好運的虛渺。",
+      "blob": "768f52500e36f39d25bd653dfb865d1bfd89c940",
+      "sha256": "5d875f2e5851dd910407f61cb65f2b4dafd574b57dac1f49bb7a465c607b5128",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_buildr_2_1.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101153": {
+      "text": "找到一件自己真正想要的禮物——這成了她的難題，也成了一個開始。",
+      "blob": "9e665b0d4ccd48acdc9be23e87849e9e07306fbb",
+      "sha256": "d40cc75e1754cd25c62d197eb11cf6f103b460b8217651581f831ba36f9cda97",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_ctable_2_1.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101154": {
+      "text": "露希拉帶領著感染動物們迴歸野外，雖然有充足預案和對最壞結果的預估，但面對動物們的不斷逝去，她又將以怎樣的決心走下去呢？",
+      "blob": "e05935a8b99b208ba299c7aab86c4faadde47ed2",
+      "sha256": "19e490794e985de953e6a90442432ddd63fd8ec048706de9c4650b20d22003e8",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_renatu_1_1.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
+    "prts-101156": {
+      "text": "老工廠即將要被拆除，老工人們也不得不離開這個地塊，掠風想盡辦法，想要幫助他們留下。但事情並不像他所想的那樣容易。",
+      "blob": "be4000c25f609ecd13cb6ded77090716c03d0ffc",
+      "sha256": "afe7458615e61d9a4b6683a66abf458807938ad5a0da15ba358638a6e5eea6b1",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_windft_2_1.txt",
+      "derivedFrom": "zh-CN",
+      "conversion": "opencc-cn-twp"
+    },
     "prts-10401": {
       "text": "年輕的信使拜松遭到了敘拉古黑手黨的襲擊，而企鵝物流的能天使與可頌及時出手相救。廢棄的小巷內，敵人落入了大帝囂張的陷阱中。",
       "blob": "ea1e0c42f373be1c6c16483459b50f16993f2291",

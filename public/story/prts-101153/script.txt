@@ -581,7 +581,7 @@
 [charslot(slot="m", name="avg_497_ctable_1#1$1", focus="m")]
 [name="音乐老师"]是走音的音符。
 [charslot(slot="m", name="avg_npc_700_1#1$1", focus="m")]
-[name="学琴的孩子"]是大驮兽在打喷嚏！哇啾[[用户:KrliovBot|KrliovBot]]（[[用户讨论:KrliovBot|留言]]）
+[name="学琴的孩子"]是大驮兽在打喷嚏！哇啾~~~
 [charslot(slot="m", name="avg_497_ctable_1#6$1", focus="m")]
 [name="音乐老师"]……
 [charslot(slot="m", name="avg_497_ctable_1#10$1", focus="m")]

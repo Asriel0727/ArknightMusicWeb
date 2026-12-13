@@ -4,7 +4,7 @@
   "locales": {
     "zh-CN": {
       "path": "summaries/zh-CN.json",
-      "count": 2075,
+      "count": 2098,
       "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e"
     },
     "en": {
@@ -24,7 +24,7 @@
     },
     "zh-TW": {
       "path": "summaries/zh-TW.json",
-      "count": 2075,
+      "count": 2098,
       "sourceLocale": "zh-CN",
       "conversion": "opencc-cn-twp",
       "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e"

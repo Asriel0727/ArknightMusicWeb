@@ -3,6 +3,144 @@
   "locale": "zh-CN",
   "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
   "stories": {
+    "prts-101122": {
+      "text": "莫菲丝凭梦城堡前任主人的帮助暂离城堡，随引路人罗兰前往伦蒂尼姆——为寻找丢失的“心”，也为证明自己早已是了不起的小仙女。",
+      "blob": "020f55cbff83a410a0937d67f4523a7e5c9958d2",
+      "sha256": "510f47a6ed53888498b5db352a6e73322edc6b83e7060d9ee8972e5d0be202db",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_01_beg.txt"
+    },
+    "prts-101124": {
+      "text": "莫菲丝在露希拉的梦中发现了自己身世的线索，然而对方却封闭了梦境，不再与她相见。恼火的莫菲丝决定掘地三尺也要找到露希拉。",
+      "blob": "07736d3372fb147f8c95a2c867b1b1bf951abd3b",
+      "sha256": "6d6317ae3f5cd47c97df4868dac7b37d2365a7d4c3d8bd3da3237784d8ff23aa",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_02_beg.txt"
+    },
+    "prts-101125": {
+      "text": "硝烟散去，战争给这座城市留下的伤口却仍在作痛，有时孩子们需要的只是一个能遗忘所有烦恼的忘忧乡。",
+      "blob": "bcf81dc6eed1e3851024b48bfd0e4caf9e2167e9",
+      "sha256": "4e698447e57038d88da422a6dec5d9804f10daa85e868c01ac722c399f92d22f",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_01_end.txt"
+    },
+    "prts-101127": {
+      "text": "一群动物被窝藏在伦蒂尼姆地下，这座不为人知的动物园是独属于孩子们的秘密。在这里，莫菲丝意外发现了指向露希拉的线索。",
+      "blob": "a4079c0ac5aefa12043885dab1be5cb149f1bb8a",
+      "sha256": "cb929836c17bfe30817d4bf773ecaae92e4b15d2660f19e6fbcc02aa8bc396f0",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_02_end.txt"
+    },
+    "prts-101130": {
+      "text": "原伦蒂尼姆动物园的一名饲养员才是最初建立地下动物园的人。但当危机逐渐逼近这座乐园时，这个“大人”似乎同样束手无策。",
+      "blob": "deb0645a026bcf5ba3c48e799b224ee583ee532f",
+      "sha256": "1236a053dd4e9b6ea75aa348b163ac3097e7ce31952dafaf1fa4b60f8c1bbf9c",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_03_end.txt"
+    },
+    "prts-101131": {
+      "text": "躲藏在伦蒂尼姆地下的动物们与梦境中“忘忧乡”居民间奇妙的联系，让莫菲丝始料未及。她因此确信这座地下动物园另有隐情。",
+      "blob": "4697a15dfe179310c2847505185db6e3e7f10be4",
+      "sha256": "5d196b66c5e88abad28339ba18778ad7257828bfcb753c4eeb9d692b2ebd3c76",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_03_beg.txt"
+    },
+    "prts-101132": {
+      "text": "梅维希望为莫菲丝分忧，在她天真的小脑袋瓜里，她坚信地下动物园的动物们来自莫菲丝为她打造的那个梦境中的“忘忧乡”。",
+      "blob": "55cc4002e849d3e05911f1472c7db64b027e8425",
+      "sha256": "d05d091ffab97ad4d8b532ffa78a0df4662e20946c8ff76ed1fe87014fd293d9",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_04_beg.txt"
+    },
+    "prts-101134": {
+      "text": "莫菲丝让漆黑的隧道变成梦幻的原野，带领孩子们开展不可思议的大冒险——直到一名不速之客闯入。",
+      "blob": "e9441c2b5a28afc9193807e762c7693b3c1139e0",
+      "sha256": "25c450c4ecface3063412dedeae1f956cfc7977c4c40ac46d28879d3222c25b8",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_04_end.txt"
+    },
+    "prts-101135": {
+      "text": "原来，这场冒险源自原饲养员奥帕尔的请求。她请求莫菲丝在地下动物园消失前，为孩子们和动物们最后造一场梦作为告别。",
+      "blob": "67f0163f7c3b924138afc2a77b620d3dc77380ee",
+      "sha256": "c5ea39df2dc0b4b6a8131e7a8969e740b22dcf6b6ba27580c947da09e597eddd",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_05_end.txt"
+    },
+    "prts-101137": {
+      "text": "孩子们得知有一个邪恶的巫婆躲藏在地下，正是她将动物们赶出了家园。在莫菲丝的号召下，孩子们决心为动物朋友们夺回家园。",
+      "blob": "cf9eabe71694cd2f5deceff1648bbdfaa955f6a3",
+      "sha256": "7ea6d629db8074deddd3b8ae3017404ef727917f89e2d57b09d2cdcb45d7c03c",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_05_beg.txt"
+    },
+    "prts-101138": {
+      "text": "莫菲丝不知该如何面对失落的孩子们。在奥帕尔的带领下，莫菲丝来到了藏在记忆角落中的旧居——她坚信那里曾是她的“家”。",
+      "blob": "b21ff772e8c73cf158dca0ce839361d0dffd978b",
+      "sha256": "d6f8e92f51718f195dece17ea5da9ffcbde51e4d8544feb528a3d50350061968",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_06_beg.txt"
+    },
+    "prts-101139": {
+      "text": "莫菲丝找回了过去的记忆，但遗憾的是那里并没有任何她所期待的美好存在。“现实”一如她预想般无趣，她本不该为此失望或受伤——本该如此的。",
+      "blob": "7095a4248bb75b7034d2e23fd3e13871bc4e382e",
+      "sha256": "6329582269adaf8ff3c0a0b6421e2dc8ac5e7db63f702f897e2f21a9b4616d18",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_06_end.txt"
+    },
+    "prts-101141": {
+      "text": "孩子们出现在彷徨失措的莫菲丝面前，他们说：“走吧！我们去打倒邪恶巫婆，这样一来，一切就都会解决了。”",
+      "blob": "cf07f8a821c07bf31d46290661c9f4b7acb464cb",
+      "sha256": "2723fc26331fc74c2c48cb79dc128090fc1b1d4c383453f80ccf0b07e33d1659",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_07_beg.txt"
+    },
+    "prts-101142": {
+      "text": "孩子们向莫菲丝诉说了他们天马行空的计划，莫菲丝意识到，正是自己让他们混淆了梦境与现实。",
+      "blob": "fe97e7c964fd499151496dce8c1bbd05be8e0a4e",
+      "sha256": "85a3cae75a15e8047a436341824e7bebd72cb85a402df28103218ef774e3b48e",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_07_end.txt"
+    },
+    "prts-101145": {
+      "text": "孩子们和动物朋友们一起击败了“邪恶的巫婆”，城外等待着他们的是莫菲丝梦中的友人露希拉。在向众人作别后，她带领动物们踏上了前往忘忧乡的旅途。",
+      "blob": "9e9e891eefd7377be90ed43b551d8c0716d1c054",
+      "sha256": "b3b4b6c1fb273279bd665e59568969ed3d3a587b70700968d6242467deb4e1bc",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_08_end.txt"
+    },
+    "prts-101146": {
+      "text": "莫菲丝因失去“心”而无法离开梦城堡，只能终日沉溺梦中，可她终究厌倦了这种生活。在梦中好友露希拉的鼓励下，她决心试着改变。",
+      "blob": "29b40361ce8d3feca6cc8275a9f4dc7c0c54fe7e",
+      "sha256": "f950dec0c36238ce0e3e50afd5eccc3ece611a76235531211716ee7ccfb7e463",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_st01.txt"
+    },
+    "prts-101147": {
+      "text": "莫菲丝最终决定和孩子们共同执行这场“动物营救大作战”。他们飞越伦蒂尼姆的街道，“邪恶的巫婆”如约现身。",
+      "blob": "e4ffc4d24c1bc08615f798281f5adc4ac74ca38b",
+      "sha256": "5ec19994e25e5225e1b5c667bc761df5c31480e4818e6b031fc7f9cb639c01ef",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_08_beg.txt"
+    },
+    "prts-101150": {
+      "text": "莫菲丝的到来让女孩梅维解除了和父母间的隔阂，然而小仙女本人却对自己的家人毫无印象。她的“心”也许就藏在遗失的过往中。",
+      "blob": "b5d0f04d2b9789c58756ec8b045a3bef4e2c4776",
+      "sha256": "c3cc99d21cbeb789cfb56f2f83e0af1689593e329466935460aecb49b7487083",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_st02.txt"
+    },
+    "prts-101151": {
+      "text": "那个不可思议的夜晚就像这座城市的一场梦。梦醒之后，似乎一切照旧，但似乎又有什么悄然改变了。",
+      "blob": "69c4e63e4c03682052581a09e623dc299cf14e9a",
+      "sha256": "110cbf9e08a3599c875f4001912628ce1bcc492b4876fc21d40843e116fc4e58",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/activities/act56side/level_act56side_st03.txt"
+    },
+    "prts-101152": {
+      "text": "在一块幸运宝石的加持下，青枳体验到好运相伴的美妙，却并不为此感到高兴。她知晓无妄之灾的沉重，亦明白无端好运的虚渺。",
+      "blob": "768f52500e36f39d25bd653dfb865d1bfd89c940",
+      "sha256": "0b7110f829d4be5c12736a3d8b6ee88417c6b50497292a5169c87c40c1c5ee05",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_buildr_2_1.txt"
+    },
+    "prts-101153": {
+      "text": "找到一件自己真正想要的礼物——这成了她的难题，也成了一个开始。",
+      "blob": "9e665b0d4ccd48acdc9be23e87849e9e07306fbb",
+      "sha256": "e8ba228c3431be09388b4a136efe27144054a612694d40061452935a1d7403b0",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_ctable_2_1.txt"
+    },
+    "prts-101154": {
+      "text": "露希拉带领着感染动物们回归野外，虽然有充足预案和对最坏结果的预估，但面对动物们的不断逝去，她又将以怎样的决心走下去呢？",
+      "blob": "e05935a8b99b208ba299c7aab86c4faadde47ed2",
+      "sha256": "fd26f49c41bda61c4d7e2b6c82d41d2b62839f7895620cb45d1bd4b248a53769",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_renatu_1_1.txt"
+    },
+    "prts-101156": {
+      "text": "老工厂即将要被拆除，老工人们也不得不离开这个地块，掠风想尽办法，想要帮助他们留下。但事情并不像他所想的那样容易。",
+      "blob": "be4000c25f609ecd13cb6ded77090716c03d0ffc",
+      "sha256": "68c29f709e6d260d4d3873465dea197724ae3bf92ba7f05b0d390db0148c4aeb",
+      "source": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/story/%5Buc%5Dinfo/obt/memory/story_windft_2_1.txt"
+    },
     "prts-10401": {
       "text": "年轻的信使拜松遭到了叙拉古黑手党的袭击，而企鹅物流的能天使与可颂及时出手相救。废弃的小巷内，敌人落入了大帝嚣张的陷阱中。",
       "blob": "ea1e0c42f373be1c6c16483459b50f16993f2291",

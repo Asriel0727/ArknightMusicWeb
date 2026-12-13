@@ -8852,6 +8852,101 @@
       "code": "TL-ST-4",
       "name": "年轻的未来"
     },
+    "DS-1 小仙女/BEG": {
+      "order": 2,
+      "code": "DS-1",
+      "name": "小仙女"
+    },
+    "DS-1 小仙女/END": {
+      "order": 3,
+      "code": "DS-1",
+      "name": "小仙女"
+    },
+    "DS-2 藏宝屋/BEG": {
+      "order": 5,
+      "code": "DS-2",
+      "name": "藏宝屋"
+    },
+    "DS-2 藏宝屋/END": {
+      "order": 6,
+      "code": "DS-2",
+      "name": "藏宝屋"
+    },
+    "DS-3 兔子洞/BEG": {
+      "order": 7,
+      "code": "DS-3",
+      "name": "兔子洞"
+    },
+    "DS-3 兔子洞/END": {
+      "order": 8,
+      "code": "DS-3",
+      "name": "兔子洞"
+    },
+    "DS-4 忘忧乡/BEG": {
+      "order": 9,
+      "code": "DS-4",
+      "name": "忘忧乡"
+    },
+    "DS-4 忘忧乡/END": {
+      "order": 10,
+      "code": "DS-4",
+      "name": "忘忧乡"
+    },
+    "DS-5 告别日/BEG": {
+      "order": 11,
+      "code": "DS-5",
+      "name": "告别日"
+    },
+    "DS-5 告别日/END": {
+      "order": 12,
+      "code": "DS-5",
+      "name": "告别日"
+    },
+    "DS-6 旧回忆/BEG": {
+      "order": 13,
+      "code": "DS-6",
+      "name": "旧回忆"
+    },
+    "DS-6 旧回忆/END": {
+      "order": 14,
+      "code": "DS-6",
+      "name": "旧回忆"
+    },
+    "DS-7 冒险记/BEG": {
+      "order": 15,
+      "code": "DS-7",
+      "name": "冒险记"
+    },
+    "DS-7 冒险记/END": {
+      "order": 16,
+      "code": "DS-7",
+      "name": "冒险记"
+    },
+    "DS-8 奇妙夜/BEG": {
+      "order": 17,
+      "code": "DS-8",
+      "name": "奇妙夜"
+    },
+    "DS-8 奇妙夜/END": {
+      "order": 18,
+      "code": "DS-8",
+      "name": "奇妙夜"
+    },
+    "DS-ST-1 童话伊始/NBT": {
+      "order": 1,
+      "code": "DS-ST-1",
+      "name": "童话伊始"
+    },
+    "DS-ST-2 遗失的心/NBT": {
+      "order": 4,
+      "code": "DS-ST-2",
+      "name": "遗失的心"
+    },
+    "DS-ST-3 天明以后/NBT": {
+      "order": 19,
+      "code": "DS-ST-3",
+      "name": "天明以后"
+    },
     "SW-ST1 无名氏的战争/NBT": {
       "order": 1,
       "code": "",
@@ -10372,6 +10467,11 @@
       "code": null,
       "name": "老工厂里的一支舞"
     },
+    "掠风/干员密录/2": {
+      "order": 0,
+      "code": null,
+      "name": "有用无用"
+    },
     "铅踝/干员密录/1": {
       "order": 0,
       "code": null,
@@ -10637,6 +10737,11 @@
       "code": null,
       "name": "飞进窗的羽兽"
     },
+    "晓歌/干员密录/2": {
+      "order": 0,
+      "code": null,
+      "name": "拂晓的乐声"
+    },
     "杰克/干员密录/1": {
       "order": 0,
       "code": null,
@@ -10891,6 +10996,11 @@
       "order": 0,
       "code": null,
       "name": "复还的羽兽"
+    },
+    "青枳/干员密录/2": {
+      "order": 0,
+      "code": null,
+      "name": "幸运口味冰激凌"
     },
     "铎铃/干员密录/1": {
       "order": 0,
@@ -11506,6 +11616,11 @@
       "order": 0,
       "code": null,
       "name": "体面的本分"
+    },
+    "初旬/干员密录/1": {
+      "order": 0,
+      "code": null,
+      "name": "星空下的归途"
     }
   }
 }
