@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T21:58:43.047Z",
+  "generatedAt": "2026-12-14T14:35:25.492Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -30,13 +30,13 @@
       "syncedAt": "2026-07-17T03:49:51.748Z"
     },
     "wiki-bolivar-diagnosed": {
-      "publicPath": "/images/activities/wiki-bolivar-diagnosed.webp",
-      "relativePath": "public/images/activities/wiki-bolivar-diagnosed.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Bol%C3%ADvar_Diagnosed_banner.png?2601f6",
-      "contentType": "image/webp",
-      "size": 357000,
-      "hash": "3a18e91662438bffcdcf06dce9a4e4b9aeea9e174a1c36dae52e1c22ee1ef73e",
-      "syncedAt": "2026-12-13T21:58:42.261Z"
+      "publicPath": "/images/activities/wiki-bolivar-diagnosed.png",
+      "relativePath": "public/images/activities/wiki-bolivar-diagnosed.png",
+      "sourceUrl": "https://media.prts.wiki/0/0d/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%B8%9B%E6%9E%97%E7%97%87%E7%BB%93_01.png",
+      "contentType": "image/png",
+      "size": 395044,
+      "hash": "655590d90c922cec1477a4ea80cadb8a62a10853cc3cc03febc03b19b25fb724",
+      "syncedAt": "2026-12-14T14:35:25.492Z"
     },
     "wiki-magic-and-friendship": {
       "publicPath": "/images/activities/wiki-magic-and-friendship.webp",
