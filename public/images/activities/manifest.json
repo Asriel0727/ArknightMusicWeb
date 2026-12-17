@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T06:10:56.107Z",
+  "generatedAt": "2026-12-17T13:31:27.542Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -120,13 +120,13 @@
       "syncedAt": "2026-07-17T03:49:54.718Z"
     },
     "wiki-critical-phase-transition": {
-      "publicPath": "/images/activities/wiki-critical-phase-transition.jpg",
-      "relativePath": "public/images/activities/wiki-critical-phase-transition.jpg",
-      "sourceUrl": "https://media.prts.wiki/f/fa/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%B8%83%E5%91%A8%E5%B9%B4%E5%BA%86%E5%85%B8_02.jpg",
-      "contentType": "image/jpeg",
-      "size": 300849,
-      "hash": "5c780614bf405e1b1f478e8b08680776f49361e9fd889c1b71423941814098cf",
-      "syncedAt": "2026-10-09T06:22:09.553Z"
+      "publicPath": "/images/activities/wiki-critical-phase-transition.webp",
+      "relativePath": "public/images/activities/wiki-critical-phase-transition.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Critical_Phase_Transition_banner.png?ad1099",
+      "contentType": "image/webp",
+      "size": 897002,
+      "hash": "20b351dda8bbcd3177410533a397d01331e8bc251e4823ae2fff96ff2e967364",
+      "syncedAt": "2026-12-17T13:31:24.926Z"
     },
     "prts-4ig3b4": {
       "publicPath": "/images/activities/prts-4ig3b4.jpg",
@@ -147,13 +147,13 @@
       "syncedAt": "2026-07-17T03:49:55.849Z"
     },
     "wiki-duel-channel-ivy-vine": {
-      "publicPath": "/images/activities/wiki-duel-channel-ivy-vine.jpg",
-      "relativePath": "public/images/activities/wiki-duel-channel-ivy-vine.jpg",
-      "sourceUrl": "https://media.prts.wiki/9/99/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%B8%83%E5%91%A8%E5%B9%B4%E5%BA%86%E5%85%B8_13.jpg",
-      "contentType": "image/jpeg",
-      "size": 426691,
-      "hash": "0b2677546a761e1132c981ede6749ca269c5bba12b74db2196c54401fb4ac599",
-      "syncedAt": "2026-09-20T16:17:58.436Z"
+      "publicPath": "/images/activities/wiki-duel-channel-ivy-vine.webp",
+      "relativePath": "public/images/activities/wiki-duel-channel-ivy-vine.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Duel_Channel_Ivy_Vine_banner.png?ec762f",
+      "contentType": "image/webp",
+      "size": 255826,
+      "hash": "f15b310feed9ce0c2692e236bafa8e12a9696562df0885d3e71a170bb3776d5d",
+      "syncedAt": "2026-12-17T13:31:24.991Z"
     },
     "prts-1jw493z": {
       "publicPath": "/images/activities/prts-1jw493z.jpg",
@@ -174,13 +174,13 @@
       "syncedAt": "2026-07-17T03:49:56.715Z"
     },
     "wiki-people-a-people": {
-      "publicPath": "/images/activities/wiki-people-a-people.jpg",
-      "relativePath": "public/images/activities/wiki-people-a-people.jpg",
-      "sourceUrl": "https://media.prts.wiki/a/a7/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%BA%BA%E4%BB%AC%EF%BC%8C%E6%88%91%E4%BB%AC_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 285012,
-      "hash": "8a53b4040abf3f805c793e0beac84f3b3de40a4c84f93eeacc3dcfa18413a82f",
-      "syncedAt": "2026-09-12T10:58:54.651Z"
+      "publicPath": "/images/activities/wiki-people-a-people.webp",
+      "relativePath": "public/images/activities/wiki-people-a-people.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_People%2C_A_People_banner.png?f1791f",
+      "contentType": "image/webp",
+      "size": 772342,
+      "hash": "69c4267e939619e37897883de8cb78daf8bc63baf034e51ee673b696095a7d87",
+      "syncedAt": "2026-12-17T13:31:25.101Z"
     },
     "prts-11g20zq": {
       "publicPath": "/images/activities/prts-11g20zq.png",
@@ -210,13 +210,13 @@
       "syncedAt": "2026-07-17T03:49:57.942Z"
     },
     "wiki-crossing": {
-      "publicPath": "/images/activities/wiki-crossing.png",
-      "relativePath": "public/images/activities/wiki-crossing.png",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Crossing_banner.png?51dbf8",
-      "contentType": "image/png",
-      "size": 1260096,
-      "hash": "a5987cbff31bc74ff5ac24f8cce7522f7b824087d89d3d4ba83cdf5b61dfce4d",
-      "syncedAt": "2026-12-06T07:51:38.829Z"
+      "publicPath": "/images/activities/wiki-crossing.jpg",
+      "relativePath": "public/images/activities/wiki-crossing.jpg",
+      "sourceUrl": "https://media.prts.wiki/7/79/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3_01.jpg",
+      "contentType": "image/jpeg",
+      "size": 471348,
+      "hash": "8be10006032610874d92f735b46283b4e5e95509c3e8973ec4f53c89ab78437e",
+      "syncedAt": "2026-12-17T13:31:27.542Z"
     },
     "prts-1m42naa": {
       "publicPath": "/images/activities/prts-1m42naa.jpg",
@@ -3545,13 +3545,13 @@
       "syncedAt": "2026-08-07T06:26:15.067Z"
     },
     "wiki-till-the-lands-become-an-orange": {
-      "publicPath": "/images/activities/wiki-till-the-lands-become-an-orange.jpg",
-      "relativePath": "public/images/activities/wiki-till-the-lands-become-an-orange.jpg",
-      "sourceUrl": "https://media.prts.wiki/d/dc/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%A4%8F%E6%B4%BB2026_02.jpg",
-      "contentType": "image/jpeg",
-      "size": 425729,
-      "hash": "461001915ae35f0ec823bfd894f610d4f0a39a697356b1e79e12f335025eeecd",
-      "syncedAt": "2026-11-27T08:50:08.237Z"
+      "publicPath": "/images/activities/wiki-till-the-lands-become-an-orange.webp",
+      "relativePath": "public/images/activities/wiki-till-the-lands-become-an-orange.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Till_the_Lands_Become_an_Orange_banner.png?c39c28",
+      "contentType": "image/webp",
+      "size": 1025456,
+      "hash": "5f3e01a27db2b978bda94b796ba95f3fc5af0571458ff96afdd00506457022b6",
+      "syncedAt": "2026-12-17T13:31:24.764Z"
     },
     "prts-s9wqxn": {
       "publicPath": "/images/activities/prts-s9wqxn.jpg",
