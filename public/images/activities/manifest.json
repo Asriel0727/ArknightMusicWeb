@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T21:48:17.967Z",
+  "generatedAt": "2026-12-21T05:57:54.757Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -120,13 +120,13 @@
       "syncedAt": "2026-07-17T03:49:54.718Z"
     },
     "wiki-critical-phase-transition": {
-      "publicPath": "/images/activities/wiki-critical-phase-transition.webp",
-      "relativePath": "public/images/activities/wiki-critical-phase-transition.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Critical_Phase_Transition_banner.png?ad1099",
-      "contentType": "image/webp",
-      "size": 897002,
-      "hash": "20b351dda8bbcd3177410533a397d01331e8bc251e4823ae2fff96ff2e967364",
-      "syncedAt": "2026-12-20T21:48:15.654Z"
+      "publicPath": "/images/activities/wiki-critical-phase-transition.jpg",
+      "relativePath": "public/images/activities/wiki-critical-phase-transition.jpg",
+      "sourceUrl": "https://media.prts.wiki/f/fa/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%B8%83%E5%91%A8%E5%B9%B4%E5%BA%86%E5%85%B8_02.jpg",
+      "contentType": "image/jpeg",
+      "size": 300849,
+      "hash": "5c780614bf405e1b1f478e8b08680776f49361e9fd889c1b71423941814098cf",
+      "syncedAt": "2026-12-21T05:57:54.398Z"
     },
     "prts-4ig3b4": {
       "publicPath": "/images/activities/prts-4ig3b4.jpg",
@@ -147,13 +147,13 @@
       "syncedAt": "2026-07-17T03:49:55.849Z"
     },
     "wiki-duel-channel-ivy-vine": {
-      "publicPath": "/images/activities/wiki-duel-channel-ivy-vine.webp",
-      "relativePath": "public/images/activities/wiki-duel-channel-ivy-vine.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Duel_Channel_Ivy_Vine_banner.png?ec762f",
-      "contentType": "image/webp",
-      "size": 255826,
-      "hash": "f15b310feed9ce0c2692e236bafa8e12a9696562df0885d3e71a170bb3776d5d",
-      "syncedAt": "2026-12-20T21:48:15.682Z"
+      "publicPath": "/images/activities/wiki-duel-channel-ivy-vine.jpg",
+      "relativePath": "public/images/activities/wiki-duel-channel-ivy-vine.jpg",
+      "sourceUrl": "https://media.prts.wiki/9/99/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%B8%83%E5%91%A8%E5%B9%B4%E5%BA%86%E5%85%B8_13.jpg",
+      "contentType": "image/jpeg",
+      "size": 426691,
+      "hash": "0b2677546a761e1132c981ede6749ca269c5bba12b74db2196c54401fb4ac599",
+      "syncedAt": "2026-12-21T05:57:54.486Z"
     },
     "prts-1jw493z": {
       "publicPath": "/images/activities/prts-1jw493z.jpg",
@@ -174,13 +174,13 @@
       "syncedAt": "2026-07-17T03:49:56.715Z"
     },
     "wiki-people-a-people": {
-      "publicPath": "/images/activities/wiki-people-a-people.webp",
-      "relativePath": "public/images/activities/wiki-people-a-people.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_People%2C_A_People_banner.png?f1791f",
-      "contentType": "image/webp",
-      "size": 772342,
-      "hash": "69c4267e939619e37897883de8cb78daf8bc63baf034e51ee673b696095a7d87",
-      "syncedAt": "2026-12-20T21:48:15.712Z"
+      "publicPath": "/images/activities/wiki-people-a-people.jpg",
+      "relativePath": "public/images/activities/wiki-people-a-people.jpg",
+      "sourceUrl": "https://media.prts.wiki/a/a7/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E4%BA%BA%E4%BB%AC%EF%BC%8C%E6%88%91%E4%BB%AC_01.jpg",
+      "contentType": "image/jpeg",
+      "size": 285012,
+      "hash": "8a53b4040abf3f805c793e0beac84f3b3de40a4c84f93eeacc3dcfa18413a82f",
+      "syncedAt": "2026-12-21T05:57:54.547Z"
     },
     "prts-11g20zq": {
       "publicPath": "/images/activities/prts-11g20zq.png",
@@ -210,13 +210,13 @@
       "syncedAt": "2026-07-17T03:49:57.942Z"
     },
     "wiki-crossing": {
-      "publicPath": "/images/activities/wiki-crossing.jpg",
-      "relativePath": "public/images/activities/wiki-crossing.jpg",
-      "sourceUrl": "https://media.prts.wiki/7/79/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 471348,
-      "hash": "8be10006032610874d92f735b46283b4e5e95509c3e8973ec4f53c89ab78437e",
-      "syncedAt": "2026-12-20T21:48:16.282Z"
+      "publicPath": "/images/activities/wiki-crossing.webp",
+      "relativePath": "public/images/activities/wiki-crossing.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Crossing_banner.png?51dbf8",
+      "contentType": "image/webp",
+      "size": 937546,
+      "hash": "e02ea03bd5b74af9cf529ee70acbb002e97fdcaf59e4a02780c090b5a6b8a16e",
+      "syncedAt": "2026-12-21T05:57:54.596Z"
     },
     "prts-1m42naa": {
       "publicPath": "/images/activities/prts-1m42naa.jpg",
@@ -237,13 +237,13 @@
       "syncedAt": "2026-07-17T03:49:58.701Z"
     },
     "wiki-first-of-a-thousand-autumns": {
-      "publicPath": "/images/activities/wiki-first-of-a-thousand-autumns.jpg",
-      "relativePath": "public/images/activities/wiki-first-of-a-thousand-autumns.jpg",
-      "sourceUrl": "https://media.prts.wiki/d/d4/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E8%BE%9E%E5%B2%81%E8%A1%8C_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 432667,
-      "hash": "121524b8cb3c3aab55cfd041ce5ecc002389f0f67307440eee0206e5b66480c7",
-      "syncedAt": "2026-12-20T21:48:16.363Z"
+      "publicPath": "/images/activities/wiki-first-of-a-thousand-autumns.webp",
+      "relativePath": "public/images/activities/wiki-first-of-a-thousand-autumns.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_First_of_A_Thousand_Autumns_banner.png?72d32f",
+      "contentType": "image/webp",
+      "size": 1285088,
+      "hash": "a345cc93d50c3b7da92bfb9f20c64428e3e70169d2f735fa4e64ac16ff5c11dc",
+      "syncedAt": "2026-12-21T05:57:54.649Z"
     },
     "prts-1cqt5uv": {
       "publicPath": "/images/activities/prts-1cqt5uv.jpg",
@@ -3234,13 +3234,13 @@
       "syncedAt": "2026-12-06T07:51:40.320Z"
     },
     "wiki-babel-event-rerun": {
-      "publicPath": "/images/activities/wiki-babel-event-rerun.jpg",
-      "relativePath": "public/images/activities/wiki-babel-event-rerun.jpg",
-      "sourceUrl": "https://media.prts.wiki/2/2a/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%B7%B4%E5%88%AB%E5%A1%94_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 330324,
-      "hash": "58abeeb904a6107c0a5ad81a73f9c31b00fc05f1fbae2448a0bead2f4707df4e",
-      "syncedAt": "2026-12-20T21:48:16.973Z"
+      "publicPath": "/images/activities/wiki-babel-event-rerun.webp",
+      "relativePath": "public/images/activities/wiki-babel-event-rerun.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Babel_Rerun_banner.png?b0dc17",
+      "contentType": "image/webp",
+      "size": 793802,
+      "hash": "78c21c9cbd263d4b46c34b6e40b0c3a570491b19e5b5b7ade70c3cb6f537e06a",
+      "syncedAt": "2026-12-21T05:57:54.672Z"
     },
     "wiki-icebreaker-games-1": {
       "publicPath": "/images/activities/wiki-icebreaker-games-1.jpg",
@@ -3252,31 +3252,31 @@
       "syncedAt": "2026-12-09T11:44:42.580Z"
     },
     "wiki-stronghold-protocol-event": {
-      "publicPath": "/images/activities/wiki-stronghold-protocol-event.jpg",
-      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.jpg",
-      "sourceUrl": "https://media.prts.wiki/f/f4/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%EF%BC%9A%E7%9B%9F%E7%BA%A6_%E4%B8%8B%E5%8D%8A_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 244822,
-      "hash": "fc0cf14d60bbb5ba2410a4e812d9ec37dbfd7f9a2024cb50aa1b8b05fa752031",
-      "syncedAt": "2026-12-20T21:48:17.094Z"
+      "publicPath": "/images/activities/wiki-stronghold-protocol-event.webp",
+      "relativePath": "public/images/activities/wiki-stronghold-protocol-event.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Stronghold_Protocol_banner.png?a4b4e2",
+      "contentType": "image/webp",
+      "size": 552298,
+      "hash": "f3211da4446c2beaf1e9cc607aa14e79e9c3baf3c76078c34b7736877cc6fbaf",
+      "syncedAt": "2026-12-21T05:57:54.698Z"
     },
     "wiki-ending-a-grand-overture": {
-      "publicPath": "/images/activities/wiki-ending-a-grand-overture.jpg",
-      "relativePath": "public/images/activities/wiki-ending-a-grand-overture.jpg",
-      "sourceUrl": "https://media.prts.wiki/1/1f/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E8%BF%BD%E8%BF%B9%E6%97%A5%E8%90%BD%E4%BB%A5%E8%A5%BF_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 280529,
-      "hash": "e565c07f4af19d886d6d5173f5335fd5060caecfba788de7420e6c2d26fe8885",
-      "syncedAt": "2026-12-20T21:48:17.213Z"
+      "publicPath": "/images/activities/wiki-ending-a-grand-overture.webp",
+      "relativePath": "public/images/activities/wiki-ending-a-grand-overture.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Ending_a_Grand_Overture_banner.png?e80c0c",
+      "contentType": "image/webp",
+      "size": 847718,
+      "hash": "4527335cd9b23ecc2df1c83a0b12bd3fb37fbb4d745804e14b6c46f17110a11f",
+      "syncedAt": "2026-12-21T05:57:54.721Z"
     },
     "wiki-vector-breakthrough-event": {
-      "publicPath": "/images/activities/wiki-vector-breakthrough-event.jpg",
-      "relativePath": "public/images/activities/wiki-vector-breakthrough-event.jpg",
-      "sourceUrl": "https://media.prts.wiki/f/f1/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E7%9F%A2%E9%87%8F%E7%AA%81%E7%A0%B402_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 268285,
-      "hash": "ff713d7f63678c88f76b577bf7bf1637a61907b3c8c32c4a8c11b4c7621de3f6",
-      "syncedAt": "2026-12-20T21:48:17.967Z"
+      "publicPath": "/images/activities/wiki-vector-breakthrough-event.webp",
+      "relativePath": "public/images/activities/wiki-vector-breakthrough-event.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Vector_Breakthrough_banner.png?2aec9d",
+      "contentType": "image/webp",
+      "size": 704954,
+      "hash": "d4f64bc65b796d6e53f800a1feafb3434dc356a274df765273d8b40923415f4c",
+      "syncedAt": "2026-12-21T05:57:54.757Z"
     },
     "wiki-reclamation-algorithm-mission-event": {
       "publicPath": "/images/activities/wiki-reclamation-algorithm-mission-event.png",
