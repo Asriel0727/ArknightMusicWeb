@@ -4,8 +4,8 @@
   "locales": {
     "zh-CN": {
       "path": "summaries/zh-CN.json",
-      "count": 2075,
-      "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e"
+      "count": 2098,
+      "sourceCommit": "c9e02612fd2129653135c27b6e4409440caf14cf"
     },
     "en": {
       "path": "summaries/en.json",
@@ -24,10 +24,10 @@
     },
     "zh-TW": {
       "path": "summaries/zh-TW.json",
-      "count": 2075,
+      "count": 2098,
       "sourceLocale": "zh-CN",
       "conversion": "opencc-cn-twp",
-      "sourceCommit": "9aeb1e8b025ba6719a299dd915161b92a989af3e"
+      "sourceCommit": "c9e02612fd2129653135c27b6e4409440caf14cf"
     }
   }
 }

@@ -3677,7 +3677,7 @@
     },
     "40306": {
       "title": "EP10/ENTRY",
-      "revision": 458072
+      "revision": 458855
     },
     "40996": {
       "title": "SN-1 中心广场/END",
@@ -4405,7 +4405,7 @@
     },
     "46815": {
       "title": "EP11/ENTRY",
-      "revision": 458073
+      "revision": 458854
     },
     "47730": {
       "title": "IS-ST-1 沉疴/NBT",
@@ -5069,7 +5069,7 @@
     },
     "53789": {
       "title": "EP12/ENTRY",
-      "revision": 458074
+      "revision": 458853
     },
     "53921": {
       "title": "莱恩哈特/干员密录/1",
@@ -9299,95 +9299,97 @@
     },
     "101122": {
       "title": "DS-1 小仙女/BEG",
-      "revision": 457179
+      "revision": 458757
     },
     "101124": {
       "title": "DS-2 藏宝屋/BEG",
-      "revision": 457178
+      "revision": 458758
     },
     "101125": {
       "title": "DS-1 小仙女/END",
-      "revision": 457177
+      "revision": 458759
     },
     "101127": {
       "title": "DS-2 藏宝屋/END",
-      "revision": 457182
+      "revision": 458760
     },
     "101130": {
       "title": "DS-3 兔子洞/END",
-      "revision": 457181
+      "revision": 458761
     },
     "101131": {
       "title": "DS-3 兔子洞/BEG",
-      "revision": 457180
+      "revision": 458762
     },
     "101132": {
       "title": "DS-4 忘忧乡/BEG",
-      "revision": 457183
+      "revision": 458763
     },
     "101134": {
       "title": "DS-4 忘忧乡/END",
-      "revision": 457184
+      "revision": 458764
     },
     "101135": {
       "title": "DS-5 告别日/END",
-      "revision": 457186
+      "revision": 458765
     },
     "101137": {
       "title": "DS-5 告别日/BEG",
-      "revision": 457185
+      "revision": 458766
     },
     "101138": {
       "title": "DS-6 旧回忆/BEG",
-      "revision": 457189
+      "revision": 458767
     },
     "101139": {
       "title": "DS-6 旧回忆/END",
-      "revision": 457188
+      "revision": 458768
     },
     "101141": {
       "title": "DS-7 冒险记/BEG",
-      "revision": 457187
+      "revision": 458769
     },
     "101142": {
       "title": "DS-7 冒险记/END",
-      "revision": 457190
+      "revision": 458770
     },
     "101145": {
       "title": "DS-8 奇妙夜/END",
-      "revision": 457192
+      "revision": 458771
     },
     "101146": {
       "title": "DS-ST-1 童话伊始/NBT",
-      "revision": 457193
+      "revision": 458772
     },
     "101147": {
       "title": "DS-8 奇妙夜/BEG",
-      "revision": 457191
+      "revision": 458773
     },
     "101150": {
       "title": "DS-ST-2 遗失的心/NBT",
-      "revision": 457194
+      "revision": 458774
     },
     "101151": {
       "title": "DS-ST-3 天明以后/NBT",
-      "revision": 457195
+      "revision": 458775
     },
     "101152": {
       "title": "青枳/干员密录/2",
-      "revision": 457196
+      "revision": 458776
     },
     "101153": {
       "title": "晓歌/干员密录/2",
-      "revision": 457197
+      "revision": 458806,
+      "dependencyTitle": "晓歌/干员密录/2/data",
+      "dependencyRevision": 458807
     },
     "101154": {
       "title": "初旬/干员密录/1",
-      "revision": 457199
+      "revision": 458778
     },
     "101156": {
       "title": "掠风/干员密录/2",
-      "revision": 457198
+      "revision": 458779
     }
   }
 }
