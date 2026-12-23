@@ -1,6 +1,7 @@
 <template>
   <div id="app" :class="{ 'album-page': currentPage === 'albums' }">
     <ParticleBackground />
+    <ChristmasEasterEgg />
     <Navbar :currentPage="currentPage" @change-page="handlePageChange" />
 
     <template v-if="currentPage === 'auth'">
@@ -69,6 +70,7 @@
 import { defineAsyncComponent, ref, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ParticleBackground from './components/ParticleBackground.vue';
+import ChristmasEasterEgg from './components/ChristmasEasterEgg.vue';
 import Navbar from './components/Navbar.vue';
 import TopBar from './components/TopBar.vue';
 import Modal from './components/Modal.vue';
