@@ -6,25 +6,35 @@ const SOURCE_URL = 'https://poploongwiki.pages.dev/assets/f1/f1cdd9fe49f5c3c1536
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const outputPath = resolve(scriptDir, '../public/merch/catalogue-cn.json');
 
-let response;
-let lastError;
-for (let attempt = 1; attempt <= 3; attempt += 1) {
-  try {
-    response = await fetch(SOURCE_URL);
-    if (response.ok) break;
-    const error = new Error(`Unable to download CN catalogue: ${response.status}`);
-    if (response.status !== 429 && response.status < 500) throw error;
-    lastError = error;
-  } catch (error) {
-    lastError = error;
+async function fetchJsonWithRetry(url, attempts = 5) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        cache: 'no-store',
+        headers: {
+          accept: 'application/json',
+          'user-agent': 'ArknightMusicWeb-merch-import/1.0',
+        },
+        signal: AbortSignal.timeout(30_000),
+      });
+      const body = await response.text();
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!contentType.includes('json') || /^\s*</u.test(body)) {
+        throw new Error(`Expected JSON but received ${contentType || 'unknown content'} (${body.slice(0, 80).replace(/\s+/gu, ' ')})`);
+      }
+      return JSON.parse(body);
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, Math.min(10_000, attempt * 2_000)));
+    }
   }
-  if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
-}
-if (!response?.ok) {
-  throw lastError || new Error('Unable to download CN catalogue');
+  throw new Error(`Unable to download a valid CN catalogue after ${attempts} attempts: ${lastError?.message || 'unknown error'}`);
 }
 
-const source = await response.json();
+const source = await fetchJsonWithRetry(SOURCE_URL);
+
 const periods = new Map((source.periods || []).map((period) => [period.id, period]));
 
 function mapCategory(category = '') {

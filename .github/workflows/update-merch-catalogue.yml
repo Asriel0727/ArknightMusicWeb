@@ -31,8 +31,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Import all merchandise catalogues
-        run: npm run merch:import-all
+      - name: Import mainland China catalogue
+        id: import-cn
+        # CN is an external snapshot. A transient HTML/error response should
+        # not prevent TW/JP/US/KR from refreshing or overwrite the old CN file.
+        continue-on-error: true
+        run: npm run merch:import-cn
+
+      - name: Import Taiwan, US, Korea, and Japan catalogues
+        run: npm run merch:import-markets && npm run merch:import-jp
+
+      - name: Report mainland China import warning
+        if: steps.import-cn.outcome == 'failure'
+        run: echo '::warning::Mainland China catalogue was not refreshed; the previous snapshot was kept.'
 
       - name: Commit changed catalogues
         shell: bash
