@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T23:06:53.221Z",
+  "generatedAt": "2026-12-24T23:03:08.512Z",
   "assets": {
     "avatars": {
       "char_4179_monstr": {
@@ -57425,6 +57425,105 @@
             "height": 1440
           }
         }
+      },
+      "char_4133_logos:char_4133_logos_sale#21": {
+        "id": "char_4133_logos_sale#21",
+        "type": "portrait",
+        "label": "逻各斯 - 逻各斯 - 栖玄羽",
+        "publicPath": "/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
+        "relativePath": "public/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
+        "hash": "53641b8c43410e7e8203a596ad118677e40244ec7c6aaa0c0f11e8ba19f6b6f3",
+        "size": 10097677,
+        "contentType": "image/png",
+        "sourceUrl": "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4133_logos_sale%2321.png",
+        "syncedAt": "2026-12-24T23:02:11.247Z",
+        "operatorId": "char_4133_logos",
+        "portraitId": "char_4133_logos_sale#21",
+        "skinId": "char_4133_logos@sale#21",
+        "category": "skin",
+        "phase": null,
+        "variants": {
+          "thumbnail": {
+            "publicPath": "/images/operators/optimized/portraits/char_4133_logos_sale_21-ca180d37-53641b8c43410e7e-v1-thumbnail.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_4133_logos_sale_21-ca180d37-53641b8c43410e7e-v1-thumbnail.webp",
+            "size": 26322,
+            "width": 256,
+            "height": 256
+          },
+          "display": {
+            "publicPath": "/images/operators/optimized/portraits/char_4133_logos_sale_21-ca180d37-53641b8c43410e7e-v1-display.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_4133_logos_sale_21-ca180d37-53641b8c43410e7e-v1-display.webp",
+            "size": 397804,
+            "width": 1440,
+            "height": 1440
+          }
+        }
+      },
+      "char_4132_ascln:char_4132_ascln_sale#21": {
+        "id": "char_4132_ascln_sale#21",
+        "type": "portrait",
+        "label": "阿斯卡纶 - 阿斯卡纶 - 驻玉台",
+        "publicPath": "/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
+        "relativePath": "public/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
+        "hash": "2ed761c681b4bb227db55fef40e3f9849b55e7aabbdcd1d30e0d96003ababd8c",
+        "size": 7529813,
+        "contentType": "image/png",
+        "sourceUrl": "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4132_ascln_sale%2321.png",
+        "syncedAt": "2026-12-24T23:02:14.060Z",
+        "operatorId": "char_4132_ascln",
+        "portraitId": "char_4132_ascln_sale#21",
+        "skinId": "char_4132_ascln@sale#21",
+        "category": "skin",
+        "phase": null,
+        "variants": {
+          "thumbnail": {
+            "publicPath": "/images/operators/optimized/portraits/char_4132_ascln_sale_21-f225724f-2ed761c681b4bb22-v1-thumbnail.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_4132_ascln_sale_21-f225724f-2ed761c681b4bb22-v1-thumbnail.webp",
+            "size": 28634,
+            "width": 256,
+            "height": 256
+          },
+          "display": {
+            "publicPath": "/images/operators/optimized/portraits/char_4132_ascln_sale_21-f225724f-2ed761c681b4bb22-v1-display.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_4132_ascln_sale_21-f225724f-2ed761c681b4bb22-v1-display.webp",
+            "size": 429960,
+            "width": 1440,
+            "height": 1440
+          }
+        }
+      },
+      "char_002_amiya:char_002_amiya_sale#21": {
+        "id": "char_002_amiya_sale#21",
+        "type": "portrait",
+        "label": "阿米娅 - 阿米娅 - 溶溶月",
+        "publicPath": "/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png",
+        "relativePath": "public/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png",
+        "hash": "0f32b0c194fe017c668140763022e67fd6f59044019631dc50308228cf41cd2a",
+        "size": 6159813,
+        "contentType": "image/png",
+        "sourceUrl": "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_002_amiya_sale%2321.png",
+        "syncedAt": "2026-12-24T23:02:16.649Z",
+        "operatorId": "char_002_amiya",
+        "portraitId": "char_002_amiya_sale#21",
+        "skinId": "char_002_amiya@sale#21",
+        "category": "skin",
+        "phase": null,
+        "variants": {
+          "thumbnail": {
+            "publicPath": "/images/operators/optimized/portraits/char_002_amiya_sale_21-08e588b5-0f32b0c194fe017c-v1-thumbnail.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_002_amiya_sale_21-08e588b5-0f32b0c194fe017c-v1-thumbnail.webp",
+            "size": 25332,
+            "width": 256,
+            "height": 256
+          },
+          "display": {
+            "publicPath": "/images/operators/optimized/portraits/char_002_amiya_sale_21-08e588b5-0f32b0c194fe017c-v1-display.webp",
+            "relativePath": "public/images/operators/optimized/portraits/char_002_amiya_sale_21-08e588b5-0f32b0c194fe017c-v1-display.webp",
+            "size": 310108,
+            "width": 1440,
+            "height": 1440
+          }
+        }
       }
     },
     "items": {
@@ -77631,7 +77730,7 @@
     "avatars": 441,
     "factions": 44,
     "classes": 8,
-    "portraits": 1384,
+    "portraits": 1387,
     "items": 87,
     "skills": 909,
     "modules": 474

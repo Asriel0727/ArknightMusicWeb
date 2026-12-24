@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T23:05:47.301Z",
+  "generatedAt": "2026-12-24T23:02:00.567Z",
   "output": "public/images/manifest/operator-assets-audit.json",
   "options": {
     "apiBase": "https://arknights-recruit-api.molly27molly.workers.dev",
@@ -36,9 +36,9 @@
       "missing": 0
     },
     "portraits": {
-      "total": 1384,
+      "total": 1387,
       "existing": 1384,
-      "missing": 0
+      "missing": 3
     },
     "items": {
       "total": 87,
@@ -60,7 +60,11 @@
     "avatars": [],
     "factions": [],
     "classes": [],
-    "portraits": [],
+    "portraits": [
+      "public/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
+      "public/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
+      "public/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png"
+    ],
     "items": [],
     "skills": [],
     "modules": [
@@ -24001,6 +24005,31 @@
       },
       {
         "type": "portrait",
+        "id": "char_4133_logos_sale#21",
+        "label": "逻各斯 - 逻各斯 - 栖玄羽",
+        "publicPath": "/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
+        "relativePath": "public/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
+        "exists": false,
+        "sourceUrls": [
+          "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4133_logos_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4133_logos_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/characters/char_4133_logos_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/ArknightsAssets/ArknightsAssets@cn/assets/torappu/dynamicassets/arts/charportraits/char_4133_logos_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/ak-cn-archive/arknights-operator-image@main/portraits/char_4133_logos_sale%2321.png",
+          "https://raw.githubusercontent.com/PuppiizSunniiz/Arknight-Images/main/characters/char_4133_logos_sale%2321.png",
+          "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/charportraits/char_4133_logos_sale%2321.png",
+          "https://raw.githubusercontent.com/Aceship/Arknight-Images/main/characters/char_4133_logos_sale%2321.png",
+          "https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets/cn/assets/torappu/dynamicassets/arts/charportraits/char_4133_logos_sale%2321.png",
+          "https://raw.githubusercontent.com/ak-cn-archive/arknights-operator-image/main/portraits/char_4133_logos_sale%2321.png"
+        ],
+        "operatorId": "char_4133_logos",
+        "skinId": "char_4133_logos@sale#21",
+        "portraitId": "char_4133_logos_sale#21",
+        "category": "skin",
+        "phase": null
+      },
+      {
+        "type": "portrait",
         "id": "char_4133_logos_ambienceSynesthesia#6",
         "label": "逻各斯 - 逻各斯 - 辉煌的静谧",
         "publicPath": "/images/operators/portraits/char_4133_logos_ambienceSynesthesia_6-13166386.png",
@@ -25003,6 +25032,31 @@
         "portraitId": "char_4132_ascln_2",
         "category": "elite",
         "phase": 2
+      },
+      {
+        "type": "portrait",
+        "id": "char_4132_ascln_sale#21",
+        "label": "阿斯卡纶 - 阿斯卡纶 - 驻玉台",
+        "publicPath": "/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
+        "relativePath": "public/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
+        "exists": false,
+        "sourceUrls": [
+          "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4132_ascln_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4132_ascln_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/characters/char_4132_ascln_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/ArknightsAssets/ArknightsAssets@cn/assets/torappu/dynamicassets/arts/charportraits/char_4132_ascln_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/ak-cn-archive/arknights-operator-image@main/portraits/char_4132_ascln_sale%2321.png",
+          "https://raw.githubusercontent.com/PuppiizSunniiz/Arknight-Images/main/characters/char_4132_ascln_sale%2321.png",
+          "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/charportraits/char_4132_ascln_sale%2321.png",
+          "https://raw.githubusercontent.com/Aceship/Arknight-Images/main/characters/char_4132_ascln_sale%2321.png",
+          "https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets/cn/assets/torappu/dynamicassets/arts/charportraits/char_4132_ascln_sale%2321.png",
+          "https://raw.githubusercontent.com/ak-cn-archive/arknights-operator-image/main/portraits/char_4132_ascln_sale%2321.png"
+        ],
+        "operatorId": "char_4132_ascln",
+        "skinId": "char_4132_ascln@sale#21",
+        "portraitId": "char_4132_ascln_sale#21",
+        "category": "skin",
+        "phase": null
       },
       {
         "type": "portrait",
@@ -44386,6 +44440,31 @@
         "operatorId": "char_002_amiya",
         "skinId": "char_1001_amiya2@sale#16",
         "portraitId": "char_1001_amiya2_sale#16",
+        "category": "skin",
+        "phase": null
+      },
+      {
+        "type": "portrait",
+        "id": "char_002_amiya_sale#21",
+        "label": "阿米娅 - 阿米娅 - 溶溶月",
+        "publicPath": "/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png",
+        "relativePath": "public/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png",
+        "exists": false,
+        "sourceUrls": [
+          "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_002_amiya_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_002_amiya_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/Aceship/Arknight-Images@main/characters/char_002_amiya_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/ArknightsAssets/ArknightsAssets@cn/assets/torappu/dynamicassets/arts/charportraits/char_002_amiya_sale%2321.png",
+          "https://cdn.jsdelivr.net/gh/ak-cn-archive/arknights-operator-image@main/portraits/char_002_amiya_sale%2321.png",
+          "https://raw.githubusercontent.com/PuppiizSunniiz/Arknight-Images/main/characters/char_002_amiya_sale%2321.png",
+          "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/main/charportraits/char_002_amiya_sale%2321.png",
+          "https://raw.githubusercontent.com/Aceship/Arknight-Images/main/characters/char_002_amiya_sale%2321.png",
+          "https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets/cn/assets/torappu/dynamicassets/arts/charportraits/char_002_amiya_sale%2321.png",
+          "https://raw.githubusercontent.com/ak-cn-archive/arknights-operator-image/main/portraits/char_002_amiya_sale%2321.png"
+        ],
+        "operatorId": "char_002_amiya",
+        "skinId": "char_002_amiya@sale#21",
+        "portraitId": "char_002_amiya_sale#21",
         "category": "skin",
         "phase": null
       },
