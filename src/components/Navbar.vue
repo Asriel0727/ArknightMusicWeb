@@ -55,6 +55,10 @@
           <i class="fas fa-book-open"></i>
           <span>{{ storyLabel }}</span>
         </button>
+        <button class="nav-tab" :class="{ active: currentPage === 'merch' }" @click="changePage('merch')">
+          <i class="fas fa-box-open" aria-hidden="true"></i>
+          <span>{{ $t('merch.title') }}</span>
+        </button>
         <button
           v-if="authState.user"
           class="nav-tab"
@@ -184,8 +188,15 @@ onMounted(() => {
 .navbar-left {
   display: flex;
   align-items: center;
+  flex: 1 1 auto;
   gap: 16px;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navbar-left::-webkit-scrollbar {
+  display: none;
 }
 
 .mobile-utility-toggle {
@@ -426,21 +437,10 @@ onMounted(() => {
 
 /* Keep the tab strip from painting underneath the account and locale controls
    at laptop widths where the desktop labels no longer fit side by side. */
-@media (max-width: 1350px) {
+@media (max-width: 1530px) {
   .main-navbar {
     padding: 12px 15px;
     gap: 8px;
-  }
-
-  .navbar-left {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .navbar-left::-webkit-scrollbar {
-    display: none;
   }
 
   .nav-tabs {
@@ -480,9 +480,6 @@ onMounted(() => {
   }
 
   .navbar-left {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow-x: auto;
     padding: 2px 0;
   }
 

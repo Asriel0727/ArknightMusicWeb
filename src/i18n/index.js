@@ -6,6 +6,7 @@ import en from './locales/en.json';
 import ja from './locales/ja.json';
 import ko from './locales/ko.json';
 import { userLibraryMessages } from './userLibraryMessages.js';
+import { merchMessages } from './merchMessages.js';
 import { setGameDataFolderFromUiLocale } from '../services/gameDataSource.js';
 import { APP_LOCALE_STORAGE_KEY } from './constants.js';
 
@@ -31,10 +32,10 @@ export const i18n = createI18n({
   locale: initialLocale,
   fallbackLocale: 'en',
   messages: {
-    'zh-TW': { ...zhTW, ...userLibraryMessages['zh-TW'], ...storyProgressMessages['zh-TW'] },
-    'zh-CN': { ...zhCN, ...userLibraryMessages['zh-CN'], ...storyProgressMessages['zh-CN'] },
-    en: { ...en, ...userLibraryMessages.en, ...storyProgressMessages.en },
-    ja: { ...ja, ...userLibraryMessages.ja, ...storyProgressMessages.ja },
-    ko: { ...ko, ...userLibraryMessages.ko, ...storyProgressMessages.ko },
+    'zh-TW': { ...zhTW, ...userLibraryMessages['zh-TW'], ...storyProgressMessages['zh-TW'], merch: merchMessages['zh-TW'] },
+    'zh-CN': { ...zhCN, ...userLibraryMessages['zh-CN'], ...storyProgressMessages['zh-CN'], merch: merchMessages['zh-CN'] },
+    en: { ...en, ...userLibraryMessages.en, ...storyProgressMessages.en, merch: merchMessages.en },
+    ja: { ...ja, ...userLibraryMessages.ja, ...storyProgressMessages.ja, merch: merchMessages.ja },
+    ko: { ...ko, ...userLibraryMessages.ko, ...storyProgressMessages.ko, merch: merchMessages.ko },
   },
 });

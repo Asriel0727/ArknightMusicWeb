@@ -50,6 +50,8 @@
       <Modal @close="handleModalClose" />
     </template>
 
+    <MerchCatalogueView v-else-if="currentPage === 'merch'" />
+
     <template v-else-if="currentPage === 'story'">
       <StoryStage @sign-in="handlePageChange('auth')" />
     </template>
@@ -92,6 +94,7 @@ const CharacterList = defineAsyncComponent(() => import('./components/CharacterL
 const RecruitCardMaker = defineAsyncComponent(() => import('./components/RecruitCardMaker.vue'));
 const RecruitmentCalculator = defineAsyncComponent(() => import('./components/RecruitmentCalculator.vue'));
 const ActivityList = defineAsyncComponent(() => import('./components/ActivityList.vue'));
+const MerchCatalogueView = defineAsyncComponent(() => import('./components/MerchCatalogueView.vue'));
 const StoryStage = defineAsyncComponent(() => import('./components/StoryStage.vue'));
 const UserLibraryView = defineAsyncComponent(() => import('./components/UserLibraryView.vue'));
 const AuthView = defineAsyncComponent(() => import('./components/AuthView.vue'));
@@ -118,7 +121,8 @@ watch(
 const audioPlayerRef = ref(null);
 const albumListRef = ref(null);
 const topBarRef = ref(null);
-const currentPage = ref('albums');
+const initialUrl = new URL(window.location.href);
+const currentPage = ref(initialUrl.searchParams.get('view') === 'merch' ? 'merch' : 'albums');
 const audioPreloadMode = window.matchMedia('(hover: none) and (pointer: coarse)').matches
   ? 'metadata'
   : 'auto';
@@ -157,6 +161,15 @@ const clearSharedCharacterUrl = () => {
 const handlePageChange = (page) => {
   if (albumTransition.value.active) closeAlbumTransition();
   clearSharedCharacterUrl();
+  const url = new URL(window.location.href);
+  if (page === 'merch') {
+    url.searchParams.set('view', 'merch');
+  } else if (url.searchParams.get('view') === 'merch') {
+    url.searchParams.delete('view');
+  }
+  if (url.href !== window.location.href) {
+    window.history.replaceState(window.history.state, '', url);
+  }
   currentPage.value = page;
 };
 
