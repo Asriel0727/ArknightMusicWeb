@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T23:02:00.567Z",
+  "generatedAt": "2026-12-25T23:01:26.475Z",
   "output": "public/images/manifest/operator-assets-audit.json",
   "options": {
     "apiBase": "https://arknights-recruit-api.molly27molly.workers.dev",
@@ -37,8 +37,8 @@
     },
     "portraits": {
       "total": 1387,
-      "existing": 1384,
-      "missing": 3
+      "existing": 1387,
+      "missing": 0
     },
     "items": {
       "total": 87,
@@ -60,11 +60,7 @@
     "avatars": [],
     "factions": [],
     "classes": [],
-    "portraits": [
-      "public/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
-      "public/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
-      "public/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png"
-    ],
+    "portraits": [],
     "items": [],
     "skills": [],
     "modules": [
@@ -24009,7 +24005,7 @@
         "label": "逻各斯 - 逻各斯 - 栖玄羽",
         "publicPath": "/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
         "relativePath": "public/images/operators/portraits/char_4133_logos_sale_21-ca180d37.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4133_logos_sale%2321.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4133_logos_sale%2321.png",
@@ -25039,7 +25035,7 @@
         "label": "阿斯卡纶 - 阿斯卡纶 - 驻玉台",
         "publicPath": "/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
         "relativePath": "public/images/operators/portraits/char_4132_ascln_sale_21-f225724f.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_4132_ascln_sale%2321.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_4132_ascln_sale%2321.png",
@@ -44449,7 +44445,7 @@
         "label": "阿米娅 - 阿米娅 - 溶溶月",
         "publicPath": "/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png",
         "relativePath": "public/images/operators/portraits/char_002_amiya_sale_21-08e588b5.png",
-        "exists": false,
+        "exists": true,
         "sourceUrls": [
           "https://cdn.jsdelivr.net/gh/PuppiizSunniiz/Arknight-Images@main/characters/char_002_amiya_sale%2321.png",
           "https://cdn.jsdelivr.net/gh/yuanyan3060/ArknightsGameResource@main/charportraits/char_002_amiya_sale%2321.png",
