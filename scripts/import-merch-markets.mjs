@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,9 +26,13 @@ const browserHeaders = {
 
 async function fetchResponse(url) {
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= 5; attempt += 1) {
     try {
-      const response = await fetch(url, { headers: browserHeaders });
+      const response = await fetch(url, {
+        cache: 'no-store',
+        headers: browserHeaders,
+        signal: AbortSignal.timeout(30_000),
+      });
       if (response.ok) return response;
       const error = new Error(`${response.status} ${response.statusText} for ${url}`);
       if (response.status !== 429 && response.status < 500) throw error;
@@ -36,13 +40,32 @@ async function fetchResponse(url) {
     } catch (error) {
       lastError = error;
     }
-    if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+    if (attempt < 5) await new Promise((resolve) => setTimeout(resolve, Math.min(10_000, attempt * 2_000)));
   }
   throw lastError;
 }
 
 async function fetchText(url) {
   return (await fetchResponse(url)).text();
+}
+
+async function fetchJson(url) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetchResponse(url);
+      const body = await response.text();
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('json') || /^\s*</u.test(body)) {
+        throw new Error(`Expected JSON but received ${contentType || 'unknown content'} (${body.slice(0, 80).replace(/\s+/gu, ' ')})`);
+      }
+      return JSON.parse(body);
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, Math.min(10_000, attempt * 2_000)));
+    }
+  }
+  throw new Error(`Unable to download a valid JSON response after 3 attempts: ${lastError?.message || 'unknown error'}`);
 }
 
 function decodeEntities(value = '') {
@@ -117,7 +140,7 @@ function makePoploongEntry(source, product, periods, market, lang) {
 }
 
 async function importTaiwan() {
-  const source = await (await fetchResponse(poploongUrl)).json();
+  const source = await fetchJson(poploongUrl);
   const periods = new Map((source.periods || []).map((period) => [period.id, period]));
   const entries = (source.products || [])
     .filter((product) => product.region === '中国台湾' || product.region === '中国台湾 / 中国香港')
@@ -213,6 +236,14 @@ async function writeCatalogue(market, payload) {
   console.log(`${market}: ${payload.entries.length} entries`);
 }
 
+async function readPreviousCatalogue(market) {
+  try {
+    return JSON.parse(await readFile(resolve(outputDir, `catalogue-${market.toLowerCase()}.json`), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function assertMinimumEntries(market, payload, minimum) {
   if (payload.entries.length < minimum) {
     throw new Error(`${market} catalogue unexpectedly contains only ${payload.entries.length} entries; refusing to overwrite the previous snapshot.`);
@@ -221,6 +252,17 @@ function assertMinimumEntries(market, payload, minimum) {
 }
 
 await mkdir(outputDir, { recursive: true });
-await writeCatalogue('TW', assertMinimumEntries('TW', await importTaiwan(), 20));
-await writeCatalogue('US', assertMinimumEntries('US', await importUnitedStates(), 100));
-await writeCatalogue('KR', assertMinimumEntries('KR', await importKorea(), 50));
+
+async function updateMarket(market, importer, minimum) {
+  try {
+    await writeCatalogue(market, assertMinimumEntries(market, await importer(), minimum));
+  } catch (error) {
+    const previous = await readPreviousCatalogue(market);
+    if (!previous || !Array.isArray(previous.entries) || previous.entries.length < minimum) throw error;
+    console.warn(`::warning::${market} catalogue was not refreshed; keeping ${previous.entries.length} previous entries. ${error.message}`);
+  }
+}
+
+await updateMarket('TW', importTaiwan, 20);
+await updateMarket('US', importUnitedStates, 100);
+await updateMarket('KR', importKorea, 50);
