@@ -1,8 +1,5 @@
 <template>
   <section class="timeline" :class="{ 'timeline-preview': preview }" :aria-label="label">
-    <header class="timeline-toolbar">
-      <div><span class="timeline-eyebrow">{{ preview ? text.preview : text.archive }}</span><p>{{ text.hint }}</p></div>
-    </header>
     <div ref="viewport" class="timeline-viewport" :class="{ 'is-dragging': isDragging }" tabindex="0" :aria-label="text.hint"
       @pointerdown="startDrag" @pointermove="drag" @pointerup="endDrag" @pointercancel="endDrag" @lostpointercapture="endDrag"
       @pointerleave="leaveDrag" @click.capture="suppressDragClick" @dragstart.prevent
@@ -133,9 +130,6 @@ onBeforeUnmount(() => {
 <style scoped>
 .timeline{--timeline-accent:var(--ticket-accent,#83d8dd);min-width:0;border-top:1px solid #7ba5ad50;border-bottom:1px solid #7ba5ad30;background:radial-gradient(ellipse at 50% 50%,#142f3d70,transparent 72%)}
 .timeline-preview{--timeline-accent:#d4b65c}
-.timeline-toolbar{position:static;z-index:auto;box-sizing:border-box;width:auto;margin:0;background:transparent;backdrop-filter:none;box-shadow:none;text-align:left;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:16px;padding:18px 8px 0}
-.timeline-eyebrow{color:var(--timeline-accent);font: .68rem/1.5 ui-monospace,monospace;letter-spacing:.16em;font-weight:500}
-.timeline-toolbar p{margin:7px 0 0;color:var(--text-secondary);font-size:.72rem}
 .timeline-viewport{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--timeline-accent) transparent;overscroll-behavior-x:contain}
 .timeline-viewport:focus-visible{outline:2px solid var(--timeline-accent);outline-offset:3px}
 @media(min-width:701px){
@@ -159,7 +153,6 @@ onBeforeUnmount(() => {
 .event-visible .timeline-card,.timeline-event:focus-within .timeline-card{opacity:1;transform:none}
 .timeline-footer{display:flex;justify-content:space-between;gap:12px;padding:16px 8px;color:#96b6bd;font:.65rem/1.5 ui-monospace,monospace;letter-spacing:.1em;border-top:1px solid #7ba5ad30}
 @media(max-width:700px){
-  .timeline-toolbar{padding:18px 0}.timeline-toolbar p{display:none}
   .timeline-viewport{overflow:visible}.timeline-track{display:block;width:auto;padding:0;overflow:hidden}
   .timeline-event{width:100%;height:auto;min-height:260px;padding:36px 0 24px 34px;box-sizing:border-box}
   .wave-desktop{display:none}.wave-mobile{display:block;left:0;top:0;width:36px;height:100%}

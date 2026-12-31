@@ -21,7 +21,7 @@ export default defineConfig({
     // Build outputs are generated artifacts and can be locked by a preview or file explorer on Windows.
     // They must not be part of the development server's HMR watcher.
     watch: {
-      ignored: ['**/dist/**', '**/dist-portable/**'],
+      ignored: ['**/dist/**', '**/dist-portable/**', '**/.codex-merch-preview-dist/**'],
     },
   },
   build: {

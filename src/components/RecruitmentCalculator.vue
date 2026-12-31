@@ -3,7 +3,7 @@
     <div class="recruitment-header">
       <div>
         <span class="section-code">RECRUIT / TAG ANALYSIS</span>
-        <h1>{{ copy.title }}</h1>
+        <h1 class="standard-page-title">{{ copy.title }}</h1>
         <p>{{ copy.subtitle }}</p>
       </div>
       <label class="server-control">

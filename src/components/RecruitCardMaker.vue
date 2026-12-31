@@ -1,7 +1,7 @@
 <template>
   <div class="recruit-maker" :key="locale">
     <header class="recruit-header">
-      <h1 class="recruit-title">{{ t('recruit.pageTitle') }}</h1>
+      <h1 class="recruit-title standard-page-title">{{ t('recruit.pageTitle') }}</h1>
       <div class="recruit-header-actions">
         <button type="button" class="btn-secondary" :disabled="isLoadingChars" @click="pickRandomOperator">
           {{ t('recruit.random') }}

@@ -2,7 +2,7 @@
   <main class="auth-page">
     <section class="auth-panel">
       <div class="auth-header">
-        <h1>{{ t('auth.title') }}</h1>
+        <h1 class="standard-page-title">{{ t('auth.title') }}</h1>
         <p>{{ t('auth.description') }}</p>
       </div>
 

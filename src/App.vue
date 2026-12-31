@@ -1,7 +1,8 @@
 <template>
-  <div id="app" :class="{ 'album-page': currentPage === 'albums' }">
+  <div id="app" :class="{ 'album-page': currentPage === 'albums', 'merch-page-shell': currentPage === 'merch' }">
     <ParticleBackground />
     <ChristmasEasterEgg />
+    <NewYearEasterEgg />
     <Navbar :currentPage="currentPage" @change-page="handlePageChange" />
 
     <template v-if="currentPage === 'auth'">
@@ -73,6 +74,7 @@ import { defineAsyncComponent, ref, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ParticleBackground from './components/ParticleBackground.vue';
 import ChristmasEasterEgg from './components/ChristmasEasterEgg.vue';
+import NewYearEasterEgg from './components/NewYearEasterEgg.vue';
 import Navbar from './components/Navbar.vue';
 import TopBar from './components/TopBar.vue';
 import Modal from './components/Modal.vue';
@@ -409,9 +411,44 @@ onMounted(() => {
 
 <style>
 /* Global styles are loaded from the existing CSS entry. */
+#app .standard-page-title {
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-align: left;
+  transform: none;
+}
+@media (min-width: 1400px) {
+  #app .standard-page-title { font-size: clamp(1.45rem, 1.5vw, 1.9rem); }
+}
+@media (max-width: 700px) {
+  #app .standard-page-title { font-size: 1.2rem; }
+}
 #app.album-page {
   height: 100dvh;
   min-height: 0;
+}
+#app.merch-page-shell {
+  height: 100dvh;
+  min-height: 0;
+}
+#app.merch-page-shell > :is(.main-navbar, .topbar-section, footer) {
+  flex: none;
+}
+#app.merch-page-shell > footer {
+  padding: 6px 12px;
+  font-size: .75rem;
+}
+@media (max-height: 720px) {
+  #app.merch-page-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
 }
 @media (min-height: 540px) {
   #app:has(> .story-page.archive-console),

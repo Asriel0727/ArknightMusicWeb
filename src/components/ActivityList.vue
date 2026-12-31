@@ -2,9 +2,7 @@
   <main class="activity-page">
     <header class="activity-header">
       <div>
-        <span class="archive-kicker">EVENT / TICKET ARCHIVE</span>
-        <h1>{{ ticketCopy.title }}</h1>
-        <p>{{ ticketCopy.subtitle }}</p>
+        <h1 class="standard-page-title">{{ ticketCopy.title }}</h1>
       </div>
       <div class="activity-controls">
         <label class="search-control">
@@ -689,7 +687,6 @@ onMounted(loadActivities);
 /* Ticket archive page shell. */
 .activity-page{width:min(1440px,calc(100% - 64px));padding:32px 0 64px}
 .activity-header{align-items:end;gap:28px;margin-bottom:24px}
-.archive-kicker{display:block;color:#88bdc3;font: .62rem/1.4 ui-monospace,monospace;letter-spacing:.24em;margin-bottom:10px}
 .activity-header h1{font-family:Georgia,'Noto Serif TC','Songti TC',serif;font-weight:600;font-size:clamp(2rem,3vw,3rem);letter-spacing:.12em;color:#eeeee5}
 .activity-header p{font-size:.8rem;letter-spacing:.12em;color:#a6bfc1}
 .activity-controls{gap:10px;justify-content:flex-end;max-width:760px}

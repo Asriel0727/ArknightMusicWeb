@@ -1,128 +1,119 @@
 <template>
   <main class="merch-page">
-    <header class="merch-hero">
-      <div class="merch-intro">
-        <h1>{{ t('merch.title') }}</h1>
-        <p>{{ t('merch.intro') }}</p>
+    <header class="merch-exhibition-header">
+      <h1 class="merch-page-title">泰拉周邊圖鑑</h1>
+      <div class="merch-header-tools">
+        <input v-model.trim="query" type="search" :placeholder="t('merch.search')" :aria-label="t('merch.search')" />
+        <button type="button" class="merch-filter-toggle" :aria-expanded="filtersOpen" @click="filtersOpen = !filtersOpen">進階篩選</button>
       </div>
-      <button class="merch-feature" type="button" @click="showFeatured">
-        <img :src="imageUrl(featuredDisplay)" alt="" @error="hideBrokenImage" />
-        <span class="merch-feature-text">
-          <small>{{ t('merch.featured') }} · {{ t('merch.TW') }}</small>
-          <strong :lang="locale">{{ featuredDisplay.title }}</strong>
-          <span aria-hidden="true">↗</span>
-        </span>
-      </button>
     </header>
 
-    <section class="merch-list" :aria-label="t('merch.markets')">
-      <div class="merch-markets" role="group" :aria-label="t('merch.markets')">
-        <button
-          v-for="market in markets"
-          :key="market"
-          type="button"
-          :aria-pressed="selectedMarket === market"
-          @click="selectedMarket = market"
-        >
-          {{ t('merch.' + market) }}
-        </button>
-      </div>
-      <div class="merch-tools">
-        <input
-          v-model.trim="query"
-          type="search"
-          :placeholder="t('merch.search')"
-          :aria-label="t('merch.search')"
-        />
-        <select v-model="selectedCategory" :aria-label="t('merch.categories')">
-          <option v-for="category in categories" :key="category" :value="category">
-            {{ t('merch.' + category) }}
-          </option>
-        </select>
-        <select v-model="selectedCharacter" :aria-label="t('merch.characters')">
-          <option value="allCharacters">{{ t('merch.allCharacters') }}</option>
-          <option v-for="character in characterOptions" :key="character" :value="character">
-            {{ character }}
-          </option>
-        </select>
-        <select v-model="selectedSeries" :aria-label="t('merch.series')">
-          <option value="allSeries">{{ t('merch.allSeries') }}</option>
-          <option v-for="series in seriesOptions" :key="series" :value="series">
-            {{ series }}
-          </option>
-        </select>
-        <span class="merch-sort-note">{{ t('merch.sortByTime') }}</span>
-        <p aria-live="polite">
-          {{ isLoading ? t('merch.loading') : t('merch.results', { count: visibleEntries.length }) }}
-        </p>
-      </div>
-
-      <div v-if="visibleEntries.length" class="merch-grid">
-        <article v-for="entry in pagedEntries" :id="'merch-' + entry.id" :key="entry.id" class="merch-card" tabindex="-1">
-          <div class="merch-cover">
-            <i :class="icons[entry.category]" aria-hidden="true"></i>
-            <img v-if="entry.image" :src="imageUrl(entry)" alt="" loading="lazy" @error="hideBrokenImage" />
-            <span>{{ t('merch.' + entry.market) }}</span>
+    <div v-if="filtersOpen" class="merch-filter-panel">
+      <select v-model="selectedCategory" :aria-label="t('merch.categories')"><option v-for="category in categories" :key="category" :value="category">{{ t('merch.' + category) }}</option></select>
+      <details class="merch-filter-picker">
+        <summary>{{ selectedCharacter === 'allCharacters' ? t('merch.allCharacters') : selectedCharacter }}</summary>
+        <div class="merch-filter-options">
+          <input v-model.trim="characterSearch" type="search" :placeholder="t('merch.characters')" :aria-label="t('merch.characters')" />
+          <div class="merch-filter-options-list">
+            <button type="button" @click="chooseFilter($event, 'character', 'allCharacters')">{{ t('merch.allCharacters') }}</button>
+            <button v-for="character in filteredCharacterOptions" :key="character" type="button" @click="chooseFilter($event, 'character', character)">{{ character }}</button>
           </div>
-          <div class="merch-card-body">
-            <span
-              v-if="entry.description"
-              class="merch-info-button"
-              role="img"
-              tabindex="0"
-              :title="entry.description"
-              :aria-label="entry.description"
-            >
-              <i class="fas fa-info-circle" aria-hidden="true"></i>
-            </span>
-            <p class="merch-meta">
-              <span>{{ t('merch.' + entry.category) }}</span>
-              <span :lang="locale" :title="entry.brand">{{ entry.brand }}</span>
+        </div>
+      </details>
+      <details class="merch-filter-picker">
+        <summary>{{ selectedSeries === 'allSeries' ? t('merch.allSeries') : selectedSeries }}</summary>
+        <div class="merch-filter-options">
+          <input v-model.trim="seriesSearch" type="search" :placeholder="t('merch.series')" :aria-label="t('merch.series')" />
+          <div class="merch-filter-options-list">
+            <button type="button" @click="chooseFilter($event, 'series', 'allSeries')">{{ t('merch.allSeries') }}</button>
+            <button v-for="series in filteredSeriesOptions" :key="series" type="button" @click="chooseFilter($event, 'series', series)">{{ series }}</button>
+          </div>
+        </div>
+      </details>
+      <button type="button" @click="resetFilters">{{ t('merch.reset') }}</button>
+    </div>
+
+    <nav class="merch-market-tabs" :aria-label="t('merch.markets')">
+      <button v-for="market in markets" :key="market" type="button" :class="{ 'is-active': selectedMarket === market }" :aria-pressed="selectedMarket === market" @click="selectedMarket = market">{{ t('merch.' + market) }}</button>
+    </nav>
+
+    <section class="merch-stage" :aria-label="t('merch.featured')">
+      <div class="merch-stage-main">
+        <div class="merch-stage-heading">
+          <span>{{ isLoading ? t('merch.loading') : t('merch.results', { count: visibleEntries.length }) }}</span>
+        </div>
+        <div v-if="!visibleEntries.length" class="merch-empty"><p>{{ t('merch.empty') }}</p><button type="button" @click="resetFilters">{{ t('merch.reset') }}</button></div>
+        <template v-else>
+        <div class="merch-exhibit">
+          <div class="merch-exhibit-image">
+            <span class="merch-exhibit-stamp">{{ exhibitDisplay.market }}</span>
+            <span class="merch-exhibit-index">{{ selectedExhibitNumber }} / {{ visibleEntries.length }}</span>
+            <i :class="icons[exhibitDisplay.category]" aria-hidden="true"></i>
+            <img v-if="exhibitDisplay.image" :src="imageUrl(exhibitDisplay)" alt="" @error="hideBrokenImage" />
+            <span class="merch-exhibit-glow" aria-hidden="true"></span>
+          </div>
+          <div class="merch-exhibit-copy">
+            <div class="merch-exhibit-type">
+              <span>{{ t('merch.' + exhibitDisplay.category) }}</span>
+              <span>{{ exhibitDisplay.brand }}</span>
+            </div>
+            <h2 :lang="locale">{{ exhibitDisplay.title }}</h2>
+            <p v-if="exhibitDisplay.characters?.length" class="merch-exhibit-characters">{{ exhibitDisplay.characters.join(' · ') }}</p>
+            <p class="merch-exhibit-date">
+              <i class="fas fa-calendar-day" aria-hidden="true"></i>
+              <time v-if="exhibitDisplay.startsOn" :datetime="exhibitDisplay.startsOn">{{ formatDate(exhibitDisplay.startsOn) }}</time>
+              <span v-else>—</span>
             </p>
-            <h2 :lang="locale" :title="entry.title">{{ entry.title }}</h2>
-            <p class="merch-offer">
-              <span v-if="entry.price">
-                <small v-if="entry.price.kind === 'addOn'">{{ t('merch.addOn') }}</small>
-                <strong>{{ formatPrice(entry.price) }}</strong>
-              </span>
-              <span v-if="entry.startsOn" class="merch-date">
-                <time :datetime="entry.startsOn">{{ formatDate(entry.startsOn) }}</time>
-                <template v-if="entry.endsOn">
-                  <span aria-hidden="true"> – </span><time :datetime="entry.endsOn">{{ formatDate(entry.endsOn) }}</time>
-                </template>
-              </span>
-            </p>
-            <div class="merch-card-details">
-              <ul class="merch-sources">
-                <li v-for="source in entry.sources" :key="source.url">
-                  <a class="merch-source-link" :href="source.url" target="_blank" rel="noopener noreferrer">
-                    {{ t('merch.source') }} · {{ sourceLabel(source) }} <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              </ul>
+            <div class="merch-exhibit-rule" aria-hidden="true"></div>
+            <p class="merch-exhibit-caption">{{ exhibitDisplay.description || t('merch.priceNote') }}</p>
+            <dl class="merch-facts"><div><dt>{{ t('merch.categories') }}</dt><dd>{{ t('merch.' + exhibitDisplay.category) }}</dd></div><div v-if="exhibitDisplay.series"><dt>{{ t('merch.series') }}</dt><dd>{{ exhibitDisplay.series }}</dd></div><div><dt>{{ t('merch.markets') }}</dt><dd>{{ t('merch.' + exhibitDisplay.market) }}</dd></div></dl>
+            <div class="merch-exhibit-actions">
+              <a
+                v-if="exhibitDisplay.sources?.[0]"
+                class="merch-exhibit-source"
+                :href="exhibitDisplay.sources[0].url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="sourceLabel(exhibitDisplay.sources[0])"
+                :title="sourceLabel(exhibitDisplay.sources[0])"
+              >查看來源 ↗</a>
             </div>
           </div>
-        </article>
-      </div>
+        </div>
 
-      <nav v-if="pageCount > 1" class="merch-pagination" :aria-label="t('merch.results')">
-        <button type="button" :disabled="currentPage === 1" @click="currentPage -= 1">{{ t('merch.previous') }}</button>
-        <span>{{ t('merch.page', { current: currentPage, total: pageCount }) }}</span>
-        <button type="button" :disabled="currentPage === pageCount" @click="currentPage += 1">{{ t('merch.next') }}</button>
-      </nav>
-
-      <div v-if="!visibleEntries.length" class="merch-empty">
-        <p>{{ t('merch.empty') }}</p>
-        <button type="button" @click="resetFilters">{{ t('merch.reset') }}</button>
+        <div class="merch-strip-navigation">
+          <button type="button" class="merch-strip-arrow" aria-label="上一組商品" :disabled="stripStart === 0" @click="moveStrip(-1)">‹</button>
+        <div class="merch-exhibit-strip" role="list" :aria-label="t('merch.results')">
+          <button
+            v-for="entry in stripEntries"
+            :key="entry.id"
+            type="button"
+            class="merch-strip-item"
+            :class="{ 'is-selected': entry.id === selectedExhibitId }"
+            :aria-label="localizedTexts[entry.id]?.title || entry.title"
+            @click="selectExhibit(entry)"
+          >
+            <span class="merch-strip-image">
+              <img v-if="entry.image" :src="imageUrl(entry)" alt="" @error="hideBrokenImage" />
+            </span>
+            <span class="merch-strip-copy">
+              <small>{{ t('merch.' + entry.market) }}</small>
+              <strong :lang="locale">{{ localizedTexts[entry.id]?.title || entry.title }}</strong>
+            </span>
+          </button>
+        </div>
+          <button type="button" class="merch-strip-arrow" aria-label="下一組商品" :disabled="stripStart + stripSize >= visibleEntries.length" @click="moveStrip(1)">›</button>
+        </div>
+        </template>
       </div>
-      <p v-if="loadError" class="merch-load-error">{{ loadError }}</p>
-      <p class="merch-note">{{ t('merch.priceNote') }}</p>
     </section>
+
+    <p v-if="loadError" class="merch-load-error">{{ loadError }}</p>
   </main>
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { merchCatalogue } from '../data/merchCatalogue.js';
 import { classifyMerchEntries, loadMerchCharacterAliases } from '../services/merchTaxonomy.js';
@@ -139,19 +130,23 @@ const icons = {
   apparel: 'fas fa-shirt',
   other: 'fas fa-gift',
 };
-const featured = merchCatalogue.find((entry) => entry.id === 'tw-ippudo');
+const featured = merchCatalogue.find((entry) => entry.id === 'tw-ippudo') || merchCatalogue[0];
 const entries = shallowRef(classifyMerchEntries(merchCatalogue));
 const isLoading = ref(true);
 const loadError = ref('');
+const selectedExhibitId = ref(featured?.id || '');
 const selectedMarket = ref('all');
 const selectedCategory = ref('allCategories');
 const selectedCharacter = ref('allCharacters');
 const selectedSeries = ref('allSeries');
+const characterSearch = ref('');
+const seriesSearch = ref('');
 const query = ref('');
-const currentPage = ref(1);
+const filtersOpen = ref(false);
+const stripStart = ref(0);
+const stripSize = 8;
 const localizedTexts = ref({});
 let translationRequest = 0;
-const pageSize = 48;
 const characterAliasesPromise = loadMerchCharacterAliases();
 
 const entryTime = (entry) => {
@@ -179,6 +174,7 @@ const visibleEntries = computed(() => {
 const characterOptions = computed(() => [...new Set(
   entries.value.flatMap((entry) => entry.characters || []),
 )].sort((left, right) => left.localeCompare(right, locale.value)));
+const filteredCharacterOptions = computed(() => characterOptions.value.filter((character) => character.normalize('NFKC').toLowerCase().includes(characterSearch.value.normalize('NFKC').toLowerCase())));
 
 const seriesOptions = computed(() => {
   const counts = new Map();
@@ -190,36 +186,36 @@ const seriesOptions = computed(() => {
     .map(([series]) => series)
     .sort((left, right) => left.localeCompare(right, locale.value));
 });
+const filteredSeriesOptions = computed(() => seriesOptions.value.filter((series) => series.normalize('NFKC').toLowerCase().includes(seriesSearch.value.normalize('NFKC').toLowerCase())));
 
-const pageCount = computed(() => Math.max(1, Math.ceil(visibleEntries.value.length / pageSize)));
-const pagedEntries = computed(() => {
-  const start = (currentPage.value - 1) * pageSize;
-  return visibleEntries.value.slice(start, start + pageSize).map((entry) => ({
+const selectedExhibit = computed(() => visibleEntries.value.find((entry) => entry.id === selectedExhibitId.value)
+  || visibleEntries.value[0] || featured);
+const selectedExhibitNumber = computed(() => Math.max(1, visibleEntries.value.findIndex((entry) => entry.id === selectedExhibitId.value) + 1));
+const stripEntries = computed(() => visibleEntries.value.slice(stripStart.value, stripStart.value + stripSize));
+
+const exhibitDisplay = computed(() => {
+  const entry = selectedExhibit.value || featured;
+  const localized = localizedTexts.value[entry.id];
+  return {
     ...entry,
-    title: localizedTexts.value[entry.id]?.title || entry.title,
-    brand: localizedTexts.value[entry.id]?.brand || entry.brand,
-    description: localizedTexts.value[entry.id]?.description || entry.description,
-  }));
+    title: localized?.title || entry.title,
+    brand: localized?.brand || entry.brand,
+    description: localized?.description || entry.description,
+  };
 });
 
-const featuredDisplay = computed(() => ({
-  ...featured,
-  title: localizedTexts.value[featured.id]?.title || featured.title,
-  brand: localizedTexts.value[featured.id]?.brand || featured.brand,
-  description: localizedTexts.value[featured.id]?.description || featured.description,
-}));
+watch(visibleEntries, (nextEntries) => {
+  stripStart.value = 0;
+  if (nextEntries.length && !nextEntries.some((entry) => entry.id === selectedExhibitId.value)) {
+    selectedExhibitId.value = nextEntries[0].id;
+  }
+}, { immediate: true });
 
-watch([selectedMarket, selectedCategory, selectedCharacter, selectedSeries, query], () => {
-  currentPage.value = 1;
-});
-
-watch([visibleEntries, locale, currentPage], async ([nextVisibleEntries, nextLocale]) => {
+watch([visibleEntries, locale, selectedExhibitId, stripStart], async ([nextVisibleEntries, nextLocale]) => {
   const request = ++translationRequest;
-  const start = (currentPage.value - 1) * pageSize;
-  const nextEntries = nextVisibleEntries.slice(start, start + pageSize);
-  const translationEntries = nextEntries.some((entry) => entry.id === featured.id)
-    ? nextEntries
-    : [...nextEntries, featured];
+  const nextEntries = nextVisibleEntries.slice(stripStart.value, stripStart.value + stripSize);
+  const selected = nextVisibleEntries.find((entry) => entry.id === selectedExhibitId.value);
+  const translationEntries = selected && !nextEntries.some((entry) => entry.id === selected.id) ? [...nextEntries, selected] : nextEntries;
   const translated = await translateMerchEntries(translationEntries, nextLocale);
   if (request === translationRequest) {
     localizedTexts.value = { ...localizedTexts.value, ...translated };
@@ -241,6 +237,9 @@ onMounted(async () => {
     .flatMap((result) => result.value.entries || [])
     .filter((entry) => !existingIds.has(entry.id) && !existingKeys.has(normalizeTitle(entry)));
   entries.value = classifyMerchEntries([...entries.value, ...importedEntries]);
+  if (!entries.value.some((entry) => entry.id === selectedExhibitId.value)) {
+    selectedExhibitId.value = entries.value[0]?.id || featured.id;
+  }
   const failedMarkets = results
     .map((result, index) => result.status === 'rejected' ? files[index].toUpperCase() : '')
     .filter(Boolean);
@@ -251,9 +250,13 @@ onMounted(async () => {
   isLoading.value = false;
   const aliases = await characterAliasesPromise;
   entries.value = classifyMerchEntries(entries.value, aliases);
+  if (!entries.value.some((entry) => entry.id === selectedExhibitId.value)) {
+    selectedExhibitId.value = entries.value[0]?.id || featured.id;
+  }
 });
 
 function imageUrl(entry) {
+  if (!entry?.image) return '';
   return entry.image.startsWith('https://') ? entry.image : import.meta.env.BASE_URL + entry.image;
 }
 
@@ -278,6 +281,7 @@ function sourceLabel(source) {
   if (name.includes('amnibus')) return t('merch.sourceAmnibus');
   if (name.includes('official store us') || name.includes('us official store')) return t('merch.sourceUsStore');
   if (name.includes('요스타') || name.includes('yostar korea') || name.includes('cafe24')) return t('merch.sourceKrStore');
+  if (name.includes('明日方舟繁中官方公告') || name.includes('繁體中文官方公告') || name.includes('繁体中文官方公告') || name.includes('traditional chinese official announcement') || name.includes('繁体字版公式お知らせ') || name.includes('번체판 공식 공지')) return t('merch.sourceTwOfficial');
   if (name.includes('原始公告') || name.includes('原文のお知らせ') || name.includes('original announcement') || name.includes('원문 공지')) return t('merch.sourceAnnouncement');
   if (name.includes('原始圖片來源') || name.includes('原画像') || name.includes('image source') || name.includes('원본 이미지')) return t('merch.sourceImage');
   return source?.name || t('merch.source');
@@ -288,172 +292,340 @@ function resetFilters() {
   selectedCategory.value = 'allCategories';
   selectedCharacter.value = 'allCharacters';
   selectedSeries.value = 'allSeries';
+  characterSearch.value = '';
+  seriesSearch.value = '';
   query.value = '';
 }
 
-async function showFeatured() {
-  resetFilters();
-  selectedMarket.value = featured.market;
-  await nextTick();
-  const card = document.getElementById('merch-' + featured.id);
-  card?.focus({ preventScroll: true });
-  card?.scrollIntoView({ block: 'start' });
+function chooseFilter(event, kind, value) {
+  if (kind === 'character') selectedCharacter.value = value;
+  else selectedSeries.value = value;
+  event.currentTarget.closest('details').open = false;
 }
+
+function selectExhibit(entry) {
+  selectedExhibitId.value = entry.id;
+}
+
+function moveStrip(direction) {
+  stripStart.value = Math.max(0, Math.min(stripStart.value + direction * stripSize, Math.max(0, visibleEntries.value.length - stripSize)));
+}
+
 </script>
 
 <style scoped>
 .merch-page {
-  --merch-ink: #eff0e8;
-  --merch-muted: #afbcb6;
-  --merch-accent: #e3bd76;
-  --merch-line: #3a4843;
-  width: min(100% - 2.5rem, 1240px);
-  margin: clamp(0.75rem, 2vw, 1.5rem) auto 4rem;
+  --ink: #e6edf0;
+  --muted: #829da8;
+  --cyan: #66c8d7;
+  --gold: #c4a46a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  width: min(calc(100% - 2.5rem), 1500px);
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  max-width: 1500px;
   padding: 0;
-  color: var(--merch-ink);
+  margin: .8rem auto 0;
+  color: var(--ink);
+  isolation: isolate;
 }
-
-.merch-hero {
+.merch-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: -.8rem -5vw;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(rgba(102,200,215,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(102,200,215,.025) 1px,transparent 1px),
+    radial-gradient(circle at 45% 42%,rgba(55,120,136,.13),transparent 52%),#080f14;
+  background-size: 48px 48px,48px 48px,auto,auto;
+}
+.merch-exhibition-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: none;
+  min-height: 44px;
+  width: 100%;
+  padding: 0;
   position: static;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.merch-page-title { margin: 0; color: var(--ink); font-size: 1.35rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; white-space: nowrap; transform: none; }
+.merch-header-tools { display: flex; gap: .6rem; width: min(42%,450px); }
+.merch-header-tools input, .merch-filter-panel select, .merch-filter-options input {
+  min-width: 0;
+  height: 40px;
+  padding: .5rem .8rem;
+  border: 1px solid rgba(102,200,215,.43);
+  border-radius: 3px;
+  color: var(--ink);
+  background: #0d1d26;
+  font: inherit;
+}
+.merch-header-tools input { flex: 1; }
+.merch-header-tools input::placeholder { color: var(--muted); }
+.merch-filter-toggle, .merch-filter-panel button, .merch-empty button {
+  padding: .5rem .9rem;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  color: #e4cc99;
+  background: rgba(196,164,106,.08);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.merch-filter-panel {
+  position: absolute;
+  z-index: 5;
+  top: 51px;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr)) auto;
+  gap: .5rem;
+  width: min(100%,680px);
+  padding: .7rem;
+  border: 1px solid rgba(102,200,215,.45);
+  background: #0d1d26;
+  box-shadow: 0 14px 30px rgba(0,0,0,.3);
+}
+.merch-filter-picker { position: relative; min-width: 0; }
+.merch-filter-picker summary {
+  height: 40px;
+  overflow: hidden;
+  padding: .55rem 1.5rem .55rem .7rem;
+  border: 1px solid rgba(102,200,215,.43);
+  border-radius: 3px;
+  color: var(--ink);
+  background: #0d1d26;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.merch-filter-picker summary::-webkit-details-marker { display: none; }
+.merch-filter-picker summary::after { position: absolute; right: .65rem; content: '⌄'; }
+.merch-filter-options {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 2px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: max(100%, 180px);
+  max-width: min(260px, 80vw);
+  max-height: min(290px, calc(100dvh - 280px));
+  padding: .35rem;
+  border: 1px solid rgba(102,200,215,.55);
+  background: #0b2029;
+  box-shadow: 0 12px 24px rgba(0,0,0,.3);
+}
+.merch-filter-options input { flex: none; width: 100%; height: 34px; margin-bottom: .3rem; }
+.merch-filter-options-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.merch-filter-options-list button {
+  display: block;
+  width: 100%;
+  padding: .4rem .5rem;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.merch-filter-options-list button:hover, .merch-filter-options-list button:focus-visible { background: #224451; }
+.merch-market-tabs {
+  display: flex;
+  gap: .4rem;
+  flex: none;
+  min-height: 40px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(102,200,215,.32);
+}
+.merch-market-tabs button {
+  min-width: 76px;
+  padding: .5rem .8rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.merch-market-tabs button.is-active {
+  border-color: var(--gold);
+  color: #f2dfb6;
+  background: rgba(196,164,106,.13);
+}
+.merch-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(102,200,215,.46);
+  background: #0d1d26;
+}
+.merch-stage-main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: .7rem;
+}
+.merch-stage-heading {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 0 0 16px;
-  border: 0;
-  background: transparent;
-  text-align: start;
-  box-shadow: none;
+  flex: none;
+  min-height: 24px;
+  padding: 0 .2rem .4rem;
+  color: var(--muted);
+  font-size: .75rem;
 }
-
-.merch-intro { min-width: 0; flex: 1; }
-
-.merch-intro h1 {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--text-color, var(--merch-ink));
-}
-
-.merch-intro p {
-  margin: 5px 0 0;
-  color: var(--merch-muted);
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
-.merch-feature {
+.merch-exhibit {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  align-items: center;
-  width: min(100%, 350px);
+  grid-template-columns: minmax(0,55fr) minmax(0,45fr);
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
-  padding: 0;
-  border: 1px solid var(--merch-line);
-  border-radius: 4px;
-  color: var(--merch-ink);
-  text-align: start;
-  background: #35453e;
+  border: 1px solid rgba(102,200,215,.3);
 }
-
-.merch-feature img {
-  width: 100%;
-  height: 64px;
-  object-fit: cover;
-  object-position: center 37%;
-}
-
-.merch-feature-text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.15rem 0.6rem;
-  padding: 0.4rem 0.7rem;
-}
-
-.merch-feature-text small { grid-column: 1 / -1; color: var(--merch-accent); font-size: 0.72rem; }
-.merch-feature-text strong { font-size: 0.95rem; overflow-wrap: anywhere; }
-.merch-feature-text span { align-self: center; font-size: 1rem; }
-.merch-feature img[hidden] + .merch-feature-text { grid-column: 1 / -1; }
-.merch-list { margin-top: 0; }
-.merch-markets, .merch-tools { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-.merch-tools { align-items: center; margin: 1rem 0 1.4rem; }
-.merch-tools p { margin: 0 0 0 auto; color: var(--merch-muted); font-size: 0.875rem; }
-.merch-sort-note { color: var(--merch-muted); font-size: 0.8rem; }
-
-.merch-markets button,
-.merch-empty button,
-.merch-tools input,
-.merch-tools select {
-  min-height: 44px;
-  padding: 0.55rem 0.8rem;
-  font: inherit;
-  color: var(--merch-ink);
-  border: 1px solid var(--merch-line);
-  border-radius: 4px;
-  background: #182321;
-}
-
-.merch-markets button[aria-pressed='true'] { color: #202219; background: var(--merch-accent); border-color: var(--merch-accent); }
-.merch-tools input { flex: 1 1 15rem; max-width: 26rem; min-width: 0; }
-.merch-tools input::placeholder { color: var(--merch-muted); }
-.merch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 1rem; align-items: start; }
-.merch-card { min-width: 0; overflow: hidden; scroll-margin-top: 8rem; background: #182321; border: 1px solid var(--merch-line); border-radius: 5px; }
-
-.merch-cover {
+.merch-exhibit-image {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 9;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  color: #93a39a;
-  background: #26342f;
+  background: radial-gradient(circle at center,rgba(102,200,215,.18),transparent 55%),#122b35;
 }
-
-.merch-cover i { font-size: 2rem; }
-.merch-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #24312d; }
-.merch-cover span { position: absolute; top: 0.65rem; left: 0.65rem; padding: 0.2rem 0.5rem; color: #eff0e8; background: #14201c; border-radius: 3px; font-size: 0.75rem; }
-.merch-card-body { position: relative; padding: 1rem; }
-.merch-meta, .merch-card h2 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  min-block-size: 2lh;
-  overflow: hidden;
-  overflow-wrap: anywhere;
+.merch-exhibit-image::before {
+  position: absolute;
+  inset: 14px;
+  content: '';
+  pointer-events: none;
+  border: 1px solid rgba(102,200,215,.14);
 }
-.merch-meta, .merch-card h2 { padding-inline-end: 1.6rem; }
-.merch-info-button { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 1; display: grid; width: 1.35rem; height: 1.35rem; place-items: center; color: var(--merch-muted); font-size: 0.9rem; cursor: help; }
-.merch-info-button:hover, .merch-info-button:focus-visible { color: var(--merch-accent); }
-.merch-meta { margin: 0; font-size: 0.8rem; line-height: 1.35; color: var(--merch-muted); }
-.merch-meta span:first-child { margin-inline-end: 0.5rem; color: var(--merch-accent); }
-.merch-card h2 { margin: 0.35rem 0; font-size: 1.02rem; line-height: 1.35; }
-.merch-offer { display: grid; align-content: start; gap: 0.25rem; min-block-size: 3.25rem; margin: 0.45rem 0; line-height: 1.3; }
-.merch-offer small { margin-inline-end: 0.35rem; color: var(--merch-muted); }
-.merch-date { font-size: 0.8rem; color: var(--merch-muted); }
-.merch-date time { white-space: nowrap; }
-.merch-card-details { margin-top: 0.55rem; padding-top: 0.5rem; border-top: 1px solid var(--merch-line); }
-.merch-sources { display: flex; justify-content: flex-end; gap: 0.45rem; padding: 0; margin: 0.3rem 0 0; list-style: none; }
-.merch-sources li { min-width: 0; }
-.merch-source-link { display: block; max-width: 100%; overflow: hidden; color: var(--merch-accent); font-size: 0.65rem; line-height: 1.25; text-align: end; text-overflow: ellipsis; white-space: nowrap; }
-.merch-empty { padding: 2rem 1rem; text-align: center; border: 1px solid var(--merch-line); background: #182321; }
-.merch-pagination { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin: 1.5rem 0; color: var(--merch-muted); }
-.merch-pagination button { min-height: 40px; padding: 0.45rem 0.8rem; font: inherit; color: var(--merch-ink); border: 1px solid var(--merch-line); border-radius: 4px; background: #182321; cursor: pointer; }
-.merch-pagination button:disabled { cursor: not-allowed; opacity: 0.45; }
-.merch-load-error { color: #f4a5a5; font-size: 0.85rem; }
-.merch-note { color: var(--merch-muted); font-size: 0.85rem; }
-.merch-page :focus-visible { outline: 2px solid var(--merch-accent); outline-offset: 2px; }
-
-@media (max-width: 650px) {
-  .merch-page { width: calc(100% - 1.5rem); }
-  .merch-hero { flex-direction: column; align-items: stretch; gap: 10px; }
-  .merch-feature { width: 100%; grid-template-columns: 82px minmax(0, 1fr); }
-  .merch-feature img { height: 52px; }
-  .merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-  .merch-card-body { padding: 0.7rem; }
-  .merch-offer { min-block-size: 5rem; }
+.merch-exhibit-image img {
+  position: absolute;
+  z-index: 1;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.26));
 }
-
-@media (max-width: 350px) {
-  .merch-grid { grid-template-columns: 1fr; }
+.merch-exhibit-image i { position: absolute; color: rgba(102,200,215,.3); font-size: 3.5rem; }
+.merch-exhibit-glow { position: absolute; width: 45%; height: 16%; border-radius: 50%; background: rgba(102,200,215,.15); filter: blur(25px); transform: translateY(120px); }
+.merch-exhibit-stamp, .merch-exhibit-index {
+  position: absolute;
+  z-index: 2;
+  color: var(--gold);
+  font-size: .72rem;
+}
+.merch-exhibit-stamp { top: 1.4rem; left: 1.4rem; padding: .3rem .5rem; border: 1px solid var(--gold); background: #0d1d26; }
+.merch-exhibit-index { right: 1.4rem; bottom: 1.4rem; color: var(--muted); }
+.merch-exhibit-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(.9rem,2.2vw,2rem);
+  border-left: 1px solid rgba(102,200,215,.25);
+}
+.merch-exhibit-type { display: flex; flex-wrap: wrap; gap: .35rem .8rem; color: var(--muted); font-size: .78rem; }
+.merch-exhibit-type span:first-child { color: var(--gold); }
+.merch-exhibit-copy h2 { margin: .6rem 0 .4rem; font-size: clamp(1.3rem,2.3vw,2.25rem); font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.merch-exhibit-characters { margin: 0 0 .55rem; color: #c6d6da; font-size: .9rem; }
+.merch-exhibit-date { display: flex; align-items: center; gap: .4rem; margin: 0; color: var(--cyan); font-size: .8rem; }
+.merch-exhibit-rule { height: 1px; margin: .8rem 0; background: rgba(102,200,215,.25); }
+.merch-exhibit-caption { display: -webkit-box; overflow: hidden; margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.merch-facts { margin: .8rem 0 0; font-size: .82rem; }
+.merch-facts div { display: grid; grid-template-columns: 5rem 1fr; gap: .5rem; padding: .34rem 0; border-bottom: 1px solid rgba(102,200,215,.16); }
+.merch-facts dt { color: var(--muted); }
+.merch-facts dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.merch-exhibit-actions { display: flex; margin-top: .9rem; }
+.merch-exhibit-source { padding: .5rem .8rem; border: 1px solid var(--gold); color: #e4cc99; background: rgba(196,164,106,.08); font-size: .82rem; text-decoration: none; }
+.merch-strip-navigation { display: flex; align-items: center; gap: .35rem; flex: 0 0 86px; min-width: 0; margin-top: .65rem; }
+.merch-strip-arrow { flex: 0 0 30px; height: 60px; border: 1px solid rgba(102,200,215,.3); color: var(--ink); background: #122b35; font-size: 1.5rem; cursor: pointer; }
+.merch-strip-arrow:disabled { opacity: .35; cursor: default; }
+.merch-exhibit-strip {
+  display: flex;
+  flex: 1;
+  gap: .55rem;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .15rem 0 .55rem;
+  scrollbar-width: thin;
+  scrollbar-color: #41626b transparent;
+}
+.merch-strip-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0,1fr);
+  align-items: center;
+  gap: .55rem;
+  flex: 0 0 200px;
+  height: 69px;
+  padding: .35rem;
+  border: 1px solid rgba(102,200,215,.35);
+  color: var(--ink);
+  background: #122b35;
+  text-align: left;
+  cursor: pointer;
+}
+.merch-strip-item:hover, .merch-strip-item.is-selected { border-color: var(--gold); background: #1b3840; }
+.merch-strip-image { display: grid; width: 56px; height: 56px; place-items: center; overflow: hidden; background: #0d1d26; }
+.merch-strip-image img { width: 100%; height: 100%; object-fit: contain; }
+.merch-strip-copy { display: grid; min-width: 0; gap: .25rem; }
+.merch-strip-copy small { color: var(--cyan); font-size: .7rem; }
+.merch-strip-copy strong { overflow: hidden; font-size: .75rem; font-weight: 500; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.merch-empty { display: grid; flex: 1; place-content: center; gap: .5rem; text-align: center; }
+.merch-load-error { position: absolute; right: 0; bottom: 0; margin: 0; color: #f4a5a5; font-size: .75rem; }
+.merch-page :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 1400px) {
+  .merch-page-title { font-size: clamp(1.45rem,1.5vw,1.9rem); }
+}
+@media (max-width: 700px) {
+  .merch-page { width: calc(100% - 1rem); margin-top: .5rem; gap: .45rem; }
+  .merch-exhibition-header { flex-wrap: wrap; gap: .4rem; }
+  .merch-page-title { font-size: 1.2rem; }
+  .merch-header-tools { width: 100%; }
+  .merch-header-tools input { height: 36px; }
+  .merch-filter-panel { top: 88px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .merch-filter-panel button { grid-column: 1 / -1; }
+  .merch-market-tabs { min-height: 35px; }
+  .merch-market-tabs button { min-width: 62px; padding: .35rem .55rem; font-size: .8rem; }
+  .merch-stage-main { padding: .45rem; }
+  .merch-exhibit { display: flex; flex-direction: column; }
+  .merch-exhibit-image { flex: 1 1 45%; min-height: 0; }
+  .merch-exhibit-copy { flex: 1 1 55%; padding: .7rem; border-top: 1px solid rgba(102,200,215,.25); border-left: 0; }
+  .merch-exhibit-copy h2 { margin: .3rem 0; font-size: 1.1rem; }
+  .merch-exhibit-rule { margin: .4rem 0; }
+  .merch-exhibit-caption { font-size: .72rem; }
+  .merch-facts { margin-top: .4rem; font-size: .72rem; }
+  .merch-facts div { padding: .2rem 0; }
+  .merch-strip-navigation { flex-basis: 74px; margin-top: .4rem; }
+  .merch-strip-arrow { flex-basis: 22px; padding: 0; }
+  .merch-strip-item { flex-basis: 166px; height: 58px; }
+  .merch-strip-image { width: 48px; height: 48px; }
+}
+@media (max-height: 720px) {
+  .merch-page { flex: none; height: auto; min-height: 460px; margin-bottom: 1rem; }
+  .merch-stage { flex: none; height: 420px; }
+  .merch-exhibit-copy { justify-content: flex-start; }
 }
 </style>

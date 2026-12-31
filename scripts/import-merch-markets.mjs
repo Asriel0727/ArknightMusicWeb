@@ -1,10 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractPoploongCatalogueUrl, POPLOONG_HOME_URL } from './poploong-source.mjs';
+import { fetchOfficialTwMerchNews } from './official-tw-news.mjs';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const outputDir = resolve(scriptDir, '../public/merch');
-const poploongUrl = 'https://poploongwiki.pages.dev/assets/f1/f1cdd9fe49f5c3c153635df4977d388d.json';
 const usReaderUrl = 'https://r.jina.ai/http://us.yostar.store/collections/arknights?page=';
 const krBaseUrl = 'https://yostarkorea.cafe24.com';
 const krCategoryPaths = [
@@ -84,6 +85,49 @@ function slugId(market, value) {
   return `${market.toLowerCase()}-${value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 }
 
+function normalizeMerchTitle(value = '') {
+  return value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s\p{P}\p{S}]+/gu, '');
+}
+
+function normalizeMerchBrand(value = '') {
+  return normalizeMerchTitle(value).replace(/明日方舟繁中官方|明日方舟官方周邊|明日方舟官方周边/gu, '');
+}
+
+function canMergeTaiwanEntries(left, right) {
+  const leftTitle = normalizeMerchTitle(left.title);
+  const rightTitle = normalizeMerchTitle(right.title);
+  if (!leftTitle || !rightTitle) return false;
+  if (leftTitle === rightTitle) return true;
+
+  const leftBrand = normalizeMerchBrand(left.brand);
+  const rightBrand = normalizeMerchBrand(right.brand);
+  if (leftBrand && rightBrand && !leftBrand.includes(rightBrand) && !rightBrand.includes(leftBrand)) return false;
+  if (Math.min(leftTitle.length, rightTitle.length) < 4) return false;
+  return leftTitle.includes(rightTitle) || rightTitle.includes(leftTitle);
+}
+
+function mergeTaiwanEntries(poploongEntries, officialEntries) {
+  const merged = [];
+  for (const entry of [...poploongEntries, ...officialEntries]) {
+    const existing = merged.find((candidate) => canMergeTaiwanEntries(candidate, entry));
+    if (!existing) {
+      merged.push({ ...entry, sources: [...(entry.sources || [])] });
+      continue;
+    }
+
+    existing.sources = [...new Map([...(existing.sources || []), ...(entry.sources || [])]
+      .map((source) => [source.url, source])).values()];
+    existing.keywords = [existing.keywords, entry.keywords].filter(Boolean).join(' ');
+    if (!existing.image && entry.image) existing.image = entry.image;
+    if (!existing.startsOn && entry.startsOn) existing.startsOn = entry.startsOn;
+    if (existing.sourceType !== entry.sourceType) existing.sourceType = 'official+community-enrichment';
+  }
+  return merged;
+}
+
 function mapCategory(value = '') {
   const text = value.toLowerCase();
   if (/圖書|画集|漫畫|漫画|設定集|小说|book|art book|artbook|illustration|일러스트북|서적|도서/.test(text)) return 'book';
@@ -121,7 +165,7 @@ function makePoploongEntry(source, product, periods, market, lang) {
   const category = String(product.category || product.type || '其他');
   const title = String(product.name || '未命名商品');
   const partners = Array.isArray(product.partners) ? product.partners.filter(Boolean) : [];
-  const date = product.published || product.date || periods.get(product.period)?.published || periods.get(product.period)?.date || '';
+  const date = product.date || product.published || periods.get(product.period)?.date || periods.get(product.period)?.published || '';
   const price = getPrice(product);
   return {
     id: `${market.toLowerCase()}-${product.id}`,
@@ -135,17 +179,54 @@ function makePoploongEntry(source, product, periods, market, lang) {
     ...(date ? { startsOn: date.slice(0, 10) } : {}),
     ...(price ? { price } : {}),
       ...(getPoploongImage(source, product) ? { image: getPoploongImage(source, product) } : {}),
+      sourceType: 'community-enrichment',
     sources: getPeriodSource(product, periods),
   };
 }
 
 async function importTaiwan() {
-  const source = await fetchJson(poploongUrl);
-  const periods = new Map((source.periods || []).map((period) => [period.id, period]));
-  const entries = (source.products || [])
-    .filter((product) => product.region === '中国台湾' || product.region === '中国台湾 / 中国香港')
-    .map((product) => makePoploongEntry(source, product, periods, 'TW', 'zh-Hant'));
-  return { sourceUrls: [poploongUrl], entries };
+  const officialNews = await fetchOfficialTwMerchNews();
+  console.log(`Official TW news source is healthy: scanned ${officialNews.scannedCount} announcements; matched ${officialNews.matchedAnnouncementCount} merchandise announcements; imported ${officialNews.announcements.length} official entries.`);
+
+  let sourceUrl = '';
+  let source;
+  let poploongEntries = [];
+  try {
+    sourceUrl = extractPoploongCatalogueUrl(await fetchText(POPLOONG_HOME_URL));
+    source = await fetchJson(sourceUrl);
+    if (!Array.isArray(source.products)) throw new Error(`Poploong catalogue is missing products: ${sourceUrl}`);
+    const periods = new Map((source.periods || []).map((period) => [period.id, period]));
+    poploongEntries = source.products
+      .filter((product) => product.region === '中国台湾' || product.region === '中国台湾 / 中国香港')
+      .map((product) => makePoploongEntry(source, product, periods, 'TW', 'zh-Hant'));
+  } catch (error) {
+    try {
+      const previous = JSON.parse(await readFile(resolve(outputDir, 'catalogue-tw.json'), 'utf8'));
+      poploongEntries = (previous.entries || []).map((entry) => ({
+        ...entry,
+        sourceType: entry.sourceType || 'community-enrichment',
+      }));
+      sourceUrl = previous.sourceUrl || `${POPLOONG_HOME_URL} (unavailable)`;
+      console.warn(`::warning::Poploong enrichment was not refreshed; keeping ${poploongEntries.length} previous detailed entries. ${error.message}`);
+    } catch {
+      console.warn(`::warning::Poploong enrichment was not refreshed and no previous snapshot is available. ${error.message}`);
+    }
+  }
+
+  const entries = mergeTaiwanEntries(poploongEntries, officialNews.announcements);
+  return {
+    sourceUrl,
+    sourceUrls: [
+      ...officialNews.sourceUrls,
+      ...(sourceUrl ? [sourceUrl] : []),
+    ],
+    officialSourceUrls: officialNews.sourceUrls,
+    officialAnnouncementsScanned: officialNews.scannedCount,
+    officialMerchandiseAnnouncements: officialNews.matchedAnnouncementCount,
+    officialArticleFetchFailures: officialNews.articleFetchFailures,
+    sourceNote: '繁中官方公告為主；Poploong 僅作歷史商品、圖片與分類補充。',
+    entries,
+  };
 }
 
 function parseUsProducts(markdown) {
@@ -236,14 +317,6 @@ async function writeCatalogue(market, payload) {
   console.log(`${market}: ${payload.entries.length} entries`);
 }
 
-async function readPreviousCatalogue(market) {
-  try {
-    return JSON.parse(await readFile(resolve(outputDir, `catalogue-${market.toLowerCase()}.json`), 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
 function assertMinimumEntries(market, payload, minimum) {
   if (payload.entries.length < minimum) {
     throw new Error(`${market} catalogue unexpectedly contains only ${payload.entries.length} entries; refusing to overwrite the previous snapshot.`);
@@ -254,13 +327,8 @@ function assertMinimumEntries(market, payload, minimum) {
 await mkdir(outputDir, { recursive: true });
 
 async function updateMarket(market, importer, minimum) {
-  try {
-    await writeCatalogue(market, assertMinimumEntries(market, await importer(), minimum));
-  } catch (error) {
-    const previous = await readPreviousCatalogue(market);
-    if (!previous || !Array.isArray(previous.entries) || previous.entries.length < minimum) throw error;
-    console.warn(`::warning::${market} catalogue was not refreshed; keeping ${previous.entries.length} previous entries. ${error.message}`);
-  }
+  const payload = assertMinimumEntries(market, await importer(), minimum);
+  await writeCatalogue(market, payload);
 }
 
 await updateMarket('TW', importTaiwan, 20);
