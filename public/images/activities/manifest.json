@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T20:12:54.890Z",
+  "generatedAt": "2026-12-31T06:54:28.916Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -126,7 +126,7 @@
       "contentType": "image/jpeg",
       "size": 300849,
       "hash": "5c780614bf405e1b1f478e8b08680776f49361e9fd889c1b71423941814098cf",
-      "syncedAt": "2026-12-29T20:12:52.015Z"
+      "syncedAt": "2026-12-30T19:46:42.257Z"
     },
     "prts-4ig3b4": {
       "publicPath": "/images/activities/prts-4ig3b4.jpg",
@@ -153,7 +153,7 @@
       "contentType": "image/jpeg",
       "size": 426691,
       "hash": "0b2677546a761e1132c981ede6749ca269c5bba12b74db2196c54401fb4ac599",
-      "syncedAt": "2026-12-29T20:12:52.699Z"
+      "syncedAt": "2026-12-30T19:46:42.899Z"
     },
     "prts-1jw493z": {
       "publicPath": "/images/activities/prts-1jw493z.jpg",
@@ -180,7 +180,7 @@
       "contentType": "image/jpeg",
       "size": 285012,
       "hash": "8a53b4040abf3f805c793e0beac84f3b3de40a4c84f93eeacc3dcfa18413a82f",
-      "syncedAt": "2026-12-29T20:12:53.079Z"
+      "syncedAt": "2026-12-30T19:46:43.003Z"
     },
     "prts-11g20zq": {
       "publicPath": "/images/activities/prts-11g20zq.png",
@@ -216,7 +216,7 @@
       "contentType": "image/webp",
       "size": 937546,
       "hash": "e02ea03bd5b74af9cf529ee70acbb002e97fdcaf59e4a02780c090b5a6b8a16e",
-      "syncedAt": "2026-12-29T20:12:53.413Z"
+      "syncedAt": "2026-12-30T19:46:43.203Z"
     },
     "prts-1m42naa": {
       "publicPath": "/images/activities/prts-1m42naa.jpg",
@@ -3231,7 +3231,7 @@
       "contentType": "image/jpeg",
       "size": 499320,
       "hash": "049f6021c182183cb441414851082d8628de9588a2649385d6e9439bc0301165",
-      "syncedAt": "2026-12-29T20:12:54.484Z"
+      "syncedAt": "2026-12-30T19:46:44.680Z"
     },
     "wiki-babel-event-rerun": {
       "publicPath": "/images/activities/wiki-babel-event-rerun.webp",
@@ -3240,7 +3240,7 @@
       "contentType": "image/webp",
       "size": 793802,
       "hash": "78c21c9cbd263d4b46c34b6e40b0c3a570491b19e5b5b7ade70c3cb6f537e06a",
-      "syncedAt": "2026-12-29T20:12:54.624Z"
+      "syncedAt": "2026-12-30T19:46:44.816Z"
     },
     "wiki-icebreaker-games-1": {
       "publicPath": "/images/activities/wiki-icebreaker-games-1.jpg",
@@ -3258,7 +3258,7 @@
       "contentType": "image/webp",
       "size": 552298,
       "hash": "f3211da4446c2beaf1e9cc607aa14e79e9c3baf3c76078c34b7736877cc6fbaf",
-      "syncedAt": "2026-12-29T20:12:54.736Z"
+      "syncedAt": "2026-12-30T19:46:44.941Z"
     },
     "wiki-ending-a-grand-overture": {
       "publicPath": "/images/activities/wiki-ending-a-grand-overture.webp",
@@ -3267,7 +3267,7 @@
       "contentType": "image/webp",
       "size": 847718,
       "hash": "4527335cd9b23ecc2df1c83a0b12bd3fb37fbb4d745804e14b6c46f17110a11f",
-      "syncedAt": "2026-12-29T20:12:54.770Z"
+      "syncedAt": "2026-12-30T19:46:45.274Z"
     },
     "wiki-vector-breakthrough-event": {
       "publicPath": "/images/activities/wiki-vector-breakthrough-event.webp",
@@ -3276,7 +3276,7 @@
       "contentType": "image/webp",
       "size": 704954,
       "hash": "d4f64bc65b796d6e53f800a1feafb3434dc356a274df765273d8b40923415f4c",
-      "syncedAt": "2026-12-29T20:12:54.889Z"
+      "syncedAt": "2026-12-30T19:46:45.531Z"
     },
     "wiki-reclamation-algorithm-mission-event": {
       "publicPath": "/images/activities/wiki-reclamation-algorithm-mission-event.png",
@@ -3876,6 +3876,15 @@
       "size": 283683,
       "hash": "5f8dac36ad7effc0c4ab860549585c1b53ee10dd179c1347909caa54f1cd4d0f",
       "syncedAt": "2026-12-23T23:17:14.277Z"
+    },
+    "wiki-balor-saca-redux": {
+      "publicPath": "/images/activities/wiki-balor-saca-redux.webp",
+      "relativePath": "public/images/activities/wiki-balor-saca-redux.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Balor%27sa%C4%8Da_Redux_banner.png?a85add",
+      "contentType": "image/webp",
+      "size": 914502,
+      "hash": "0bf70945c34876d28f3a3c72e603aa02c4bef7db5774f8852fe0f275fddfcdfe",
+      "syncedAt": "2026-12-31T06:54:28.916Z"
     }
   }
 }
