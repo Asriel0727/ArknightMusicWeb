@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T19:46:45.531Z",
+  "generatedAt": "2026-12-31T06:54:28.916Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -3876,6 +3876,15 @@
       "size": 283683,
       "hash": "5f8dac36ad7effc0c4ab860549585c1b53ee10dd179c1347909caa54f1cd4d0f",
       "syncedAt": "2026-12-23T23:17:14.277Z"
+    },
+    "wiki-balor-saca-redux": {
+      "publicPath": "/images/activities/wiki-balor-saca-redux.webp",
+      "relativePath": "public/images/activities/wiki-balor-saca-redux.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Balor%27sa%C4%8Da_Redux_banner.png?a85add",
+      "contentType": "image/webp",
+      "size": 914502,
+      "hash": "0bf70945c34876d28f3a3c72e603aa02c4bef7db5774f8852fe0f275fddfcdfe",
+      "syncedAt": "2026-12-31T06:54:28.916Z"
     }
   }
 }
