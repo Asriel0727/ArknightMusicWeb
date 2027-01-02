@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T20:07:17.276Z",
+  "generatedAt": "2027-01-02T06:52:39.241Z",
   "assets": {
     "prts-123fgas": {
       "publicPath": "/images/activities/prts-123fgas.jpg",
@@ -3225,22 +3225,22 @@
       "syncedAt": "2026-07-17T09:56:38.783Z"
     },
     "wiki-contingency-contract-arclight": {
-      "publicPath": "/images/activities/wiki-contingency-contract-arclight.jpg",
-      "relativePath": "public/images/activities/wiki-contingency-contract-arclight.jpg",
-      "sourceUrl": "https://media.prts.wiki/0/0e/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%8D%B1%E6%9C%BA%E5%90%88%E7%BA%A6%E6%B6%A4%E5%A2%A8%E4%BD%9C%E6%88%98_01.jpg",
-      "contentType": "image/jpeg",
-      "size": 499320,
-      "hash": "049f6021c182183cb441414851082d8628de9588a2649385d6e9439bc0301165",
-      "syncedAt": "2027-01-01T20:07:17.160Z"
+      "publicPath": "/images/activities/wiki-contingency-contract-arclight.webp",
+      "relativePath": "public/images/activities/wiki-contingency-contract-arclight.webp",
+      "sourceUrl": "https://arknights.wiki.gg/images/CN_Contingency_Contract_Arclight_banner.png?58ee45",
+      "contentType": "image/webp",
+      "size": 303800,
+      "hash": "3e665cb4832a701f24069d67e3079261a6d67bab9f3c3c03865d0d2bd2b2de04",
+      "syncedAt": "2027-01-02T06:52:37.731Z"
     },
     "wiki-babel-event-rerun": {
-      "publicPath": "/images/activities/wiki-babel-event-rerun.webp",
-      "relativePath": "public/images/activities/wiki-babel-event-rerun.webp",
-      "sourceUrl": "https://arknights.wiki.gg/images/CN_Babel_Rerun_banner.png?b0dc17",
-      "contentType": "image/webp",
-      "size": 793802,
-      "hash": "78c21c9cbd263d4b46c34b6e40b0c3a570491b19e5b5b7ade70c3cb6f537e06a",
-      "syncedAt": "2027-01-01T20:07:17.185Z"
+      "publicPath": "/images/activities/wiki-babel-event-rerun.jpg",
+      "relativePath": "public/images/activities/wiki-babel-event-rerun.jpg",
+      "sourceUrl": "https://media.prts.wiki/2/2a/%E6%B4%BB%E5%8A%A8%E9%A2%84%E5%91%8A_%E5%B7%B4%E5%88%AB%E5%A1%94_01.jpg",
+      "contentType": "image/jpeg",
+      "size": 330324,
+      "hash": "58abeeb904a6107c0a5ad81a73f9c31b00fc05f1fbae2448a0bead2f4707df4e",
+      "syncedAt": "2027-01-02T06:52:37.938Z"
     },
     "wiki-icebreaker-games-1": {
       "publicPath": "/images/activities/wiki-icebreaker-games-1.jpg",
